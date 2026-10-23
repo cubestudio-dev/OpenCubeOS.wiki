@@ -1,37 +1,38 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Ring 3: syscalls, ELF loading, processes
+> 语言：简体中文 ｜ [[Architecture-Ring3-EN|English]]
 
-## The syscall ABI
+# Ring 3：系统调用、ELF 加载与进程
 
-`kernel/core/core_syscall.h`: `rax` = syscall number, `rdi`/`rsi`/
-`rdx`/`r10` = arguments, `rax` = result (>= 0 success, < 0 error).
-53 syscall numbers are defined (verify:
-`grep -c '#define SYS_' kernel/core/core_syscall.h`).
+## 系统调用 ABI
 
-## User programs
+`kernel/core/core_syscall.h`：`rax` = 系统调用号，`rdi`/`rsi`/
+`rdx`/`r10` = 参数，`rax` = 返回值（>= 0 成功，< 0 错误）。
+定义了 53 个系统调用号（验证：
+`grep -c '#define SYS_' kernel/core/core_syscall.h`）。
 
-`kernel/core/core_usermode.c` + assembly trampolines: ring-3 entry,
-fork (`arch_enter_ring3_fork.S`), the ELF loader, the process table,
-signals. `userprogs/` ships the test fleet - hello, fork, exec, pipe,
-signal, select, mmap variants, and the dynamic-linking family.
+## 用户程序
 
-## Dynamic linking - a real in-tree ld.so
+`kernel/core/core_usermode.c` + 汇编跳板：ring-3 入口，
+fork (`arch_enter_ring3_fork.S`)、ELF 加载器、进程表、
+信号。`userprogs/` 提供测试程序集 - hello、fork、exec、pipe、
+signal、select、mmap 变体，以及动态链接系列。
 
-`libs/ld_so.c` is a shared-object loader: `run so_test`, `run
-dlsym_test`, `run pie_test`, `run reloc_test`, `run dyn_hello`,
-`run g7mmap` all exercise it. L1 modules load the same way at
-runtime - see ../l1/solib-loader.md.
+## 动态链接 - 一个真正的树内 ld.so
 
-## How a user program runs
+`libs/ld_so.c` 是一个共享对象加载器：`run so_test`、`run
+dlsym_test`、`run pie_test`、`run reloc_test`、`run dyn_hello`、
+`run g7mmap` 都在使用它。L1 模块以相同方式在运行时加载 -
+见 ../l1/solib-loader.md。
 
-`run <name>` looks up the embedded program header (built from
-`userprogs/` at kernel build time through `tools/embed_userprog.py` /
-`tools/build_c_userprog.py`) or a file on a mounted filesystem, loads
-the ELF, and enters ring 3. The program syscalls back for I/O;
-when it exits, its slot returns to the process table.
+## 用户程序如何运行
 
-## Faults from ring 3
+`run <name>` 查找嵌入式程序头（通过 `tools/embed_userprog.py` /
+`tools/build_c_userprog.py` 在内核构建时从 `userprogs/` 构建）
+或挂载文件系统上的文件，加载 ELF，并进入 ring 3。程序通过系统调用进行 I/O；
+当它退出时，其槽位返回到进程表。
 
-A user-mode #PF that is not growth escalates to a per-process kill
-(not a kernel panic); a user-mode #DE/#UD likewise. The E2E suites
-cover all of this (`int3_user` runs from the shell as a test).
+## 来自 Ring 3 的故障
+
+用户模式的 #PF 如果不是增长则会升级为按进程终止（不是内核崩溃）；
+用户模式的 #DE/#UD 同样如此。E2E 套件覆盖了所有这些内容
+（`int3_user` 从 shell 作为测试运行）。

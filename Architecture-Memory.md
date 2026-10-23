@@ -1,41 +1,24 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Memory management
+> 语言：简体中文 ｜ [[Architecture-Memory-EN|English]]
 
-## PMM - the physical page store
+# 内存管理
 
-`kernel/mem/mem_pmm.{c,h}`: a bitmap over 4 KiB page frames built
-from the multiboot2 memory map. Reserved regions (kernel image,
-framebuffer, the mbi itself) are marked used at init. O(1) alloc and
-free. `memtest` / `pmmrace` exercise it in-guest.
+## PMM - 物理页存储
 
-## VMM - four-level paging
+`kernel/mem/mem_pmm.{c,h}`：基于 multiboot2 内存映射构建的 4 KiB 页框位图。保留区域（内核镜像、帧缓冲、MBI 本身）在初始化时被标记为已使用。O(1) 分配和释放。`memtest` / `pmmrace` 在客户机内对其进行测试。
 
-`kernel/mem/mem_vmm.{c,h}`: the kernel keeps boot.S's identity map of
-the low 4 GiB; VMM creates and edits additional address spaces for
-user processes. Protection flags map to read/write/nx/user bits.
-`vmtest`, `vmmap`, `vmkernelpt`, `cr3test` inspect it live.
+## VMM - 四级分页
 
-## Heap - kmalloc/kfree
+`kernel/mem/mem_vmm.{c,h}`：内核保留 boot.S 对低 4 GiB 的恒等映射；VMM 为用户进程创建和编辑额外的地址空间。保护标志映射到读/写/nx/用户位。`vmtest`、`vmmap`、`vmkernelpt`、`cr3test` 实时检查它。
 
-`kernel/mem/mem_heap.{c,h}`: free-list, first-fit, coalescing; blocks
-are 16-byte aligned (the header is exactly 32 bytes - a historical
-alternating-parity bug made payload alignment depend on allocation
-parity, which then shifted ATA-DMA PRDT windows and broke FAT32
-mounts; the header size is now static-asserted). 16 MiB fail-fast
-ceiling; `heaptest` + `heapbounds` are the tests, `heap`/`frag` the
-inspectors.
+## 堆 - kmalloc/kfree
 
-## Growth by fault
+`kernel/mem/mem_heap.{c,h}`：空闲链表、首次适配、合并；块按 16 字节对齐（头文件恰好 32 字节 - 一个历史性的交替奇偶校验错误导致负载对齐依赖于分配奇偶性，这进而移动了 ATA-DMA PRDT 窗口并破坏了 FAT32 挂载；头文件大小现在是静态断言的）。16 MiB 快速失败上限；`heaptest` + `heapbounds` 是测试，`heap`/`frag` 是检查工具。
 
-Stack-growth and heap-growth #PF are handled in the exception path:
-a fault below a task's stack pointer within its stack region maps a
-new page; heap growth maps backing pages; anything else escalates to
-the crash path. `exc` proves the trap machinery each boot.
+## 通过异常实现增长
 
-## DMA constraints
+栈增长和堆增长 #PF 在异常路径中处理：任务栈指针下方且在其栈区域内的故障会映射一个新页面；堆增长会映射支持页面；其他任何情况都会升级到崩溃路径。`exc` 每次启动都证明陷阱机制。
 
-Drivers that program physical addresses into device structures
-validate alignment and, for 32-bit DMA masks, that the address is
-below 4 GiB (xHCI refuses above-4GiB DMA at probe AND per-transfer;
-ATA-DMA masks the PRDT). This is why the heap's alignment guarantees
-are load-bearing.
+## DMA 约束
+
+将物理地址编程到设备结构中的驱动程序验证对齐，并且对于 32 位 DMA 掩码，验证地址低于 4 GiB（xHCI 在探测和每次传输时都拒绝高于 4GiB 的 DMA；ATA-DMA 掩蔽 PRDT）。这就是为什么堆的对齐保证是承重的。

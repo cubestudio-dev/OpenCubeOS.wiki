@@ -1,37 +1,26 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The TUI engine
+> 语言：简体中文 ｜ [[Architecture-TUI-EN|English]]
 
-`tui/` is a windowing system on the framebuffer console:
+# TUI 引擎
 
-## Core
+`tui/` 是一个在帧缓冲控制台上的窗口系统：
 
-`tui_core.c` (the event loop + window manager), `tui_win.c`
-(windows), `tui_menu.c`, `tui_form.c`, `tui_panel.c`, `tui_text.c`
-(widgets), `tui_input.c` (keyboard routing), `tui_hw.c` (render
-diagnostics).
+## 核心
 
-## Desktop
+`tui_core.c`（事件循环 + 窗口管理器）、`tui_win.c`（窗口）、`tui_menu.c`、`tui_form.c`、`tui_panel.c`、`tui_text.c`（控件）、`tui_input.c`（键盘路由）、`tui_hw.c`（渲染诊断）。
 
-`tui_desktop.c` + `tui_dt_*`: taskbar, launcher, the apps (files,
-editor, process/system monitor, network status, sysinfo, clock).
+## 桌面
 
-## The command bridge
+`tui_desktop.c` + `tui_dt_*`：任务栏、启动器、应用程序（文件、编辑器、进程/系统监控器、网络状态、系统信息、时钟）。
 
-`tui_cmd.c` enumerates the shell command table through the L1 API
-(any L1 module may enumerate - `l1_ext_shell_list_commands_a_z`) and
-renders it as the launcher: the reference consumer of the extension
-surface.
+## 命令桥
 
-## Extension surface
+`tui_cmd.c` 通过 L1 API 枚举 shell 命令表（任何 L1 模块均可枚举 - `l1_ext_shell_list_commands_a_z`），并将其渲染为启动器：扩展接口面的参考消费者。
 
-`tui_ext.h` - 37 callable declarations (windows, menus, forms,
-panels, text). L1 modules build UI through it; the CN variants
-(`tui_cn_*.c`) show the pattern with the Chinese layer under them.
+## 扩展接口面
 
-## Rendering path
+`tui_ext.h` - 37 个可调用声明（窗口、菜单、表单、面板、文本）。L1 模块通过它构建 UI；CN 变体（`tui_cn_*.c`）展示了中文层在其下的模式。
 
-Framebuffer geometry comes from the multiboot2 framebuffer tag; the
-console grid and the 8x16 font engine come up before the IDT does
-(the boot log order matters - the TUI draws with the same primitives
-the kernel banner used). `tui-test` is the in-guest regression suite
-for all of it.
+## 渲染路径
+
+帧缓冲几何信息来自 multiboot2 帧缓冲标签；控制台网格和 8x16 字体引擎在 IDT 之前初始化（启动日志顺序很重要 - TUI 使用内核横幅使用的相同原语进行绘制）。`tui-test` 是针对所有这些的客内回归测试套件。

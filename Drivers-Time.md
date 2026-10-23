@@ -1,15 +1,14 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Time sources
+> 语言：简体中文 ｜ [[Drivers-Time-EN|English]]
 
-| Source | Driver | Command | Role |
+# 时钟源
+
+| 源 | 驱动 | 命令 | 角色 |
 |--------|--------|---------|------|
-| PIT | `kernel/core/core_timer.c` | `timer` | THE tick: 100 Hz, scheduler, soft timers |
-| HPET | `drivers/time/driver_hpet.c` | `hpet` | high-res counter |
-| ACPI PM timer | `drivers/time/driver_pmtimer.c` | `pmtimer` | legacy fallback |
-| TSC | `drivers/time/driver_tsc.c` | `tsc` | cycle counter |
-| CMOS RTC | `drivers/time/driver_cmos_rtc.c` | `rtc` | wall clock |
+| PIT | `kernel/core/core_timer.c` | `timer` | THE 节拍：100 Hz，调度器，软定时器 |
+| HPET | `drivers/time/driver_hpet.c` | `hpet` | 高精度计数器 |
+| ACPI PM timer | `drivers/time/driver_pmtimer.c` | `pmtimer` | 传统后备 |
+| TSC | `drivers/time/driver_tsc.c` | `tsc` | 周期计数器 |
+| CMOS RTC | `drivers/time/driver_cmos_rtc.c` | `rtc` | 墙上时钟 |
 
-The tick stays PIT - one 10 ms heartbeat for the whole machine; the
-others are read-only precision sources (and `rtc` sets/reads wall
-time). The E2E timer suite verifies monotonicity and cross-source
-consistency.
+节拍保持为 PIT - 整台机器的一个 10 ms 心跳；其他都是只读精度源（且 `rtc` 用于设置/读取墙上时间）。E2E 定时器套件验证单调性和跨源一致性。

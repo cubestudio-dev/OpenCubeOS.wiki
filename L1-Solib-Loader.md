@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: the shared-object loader
+> 语言：简体中文 ｜ [[L1-Solib-Loader-EN|English]]
 
-`libs/ld_so.c` - a real dynamic loader for the kernel, used by L1
-modules and the dynamic-linking user programs alike.
+# L1 指南：共享对象加载器
 
-## The surface (l1/l1_wp8b.h)
+`libs/ld_so.c` - 一个真正的内核动态加载器，被 L1 模块和动态链接的用户程序共同使用。
+
+## 接口面（l1/l1_wp8b.h）
 
 ```
 elf_load_dynamic(elf_data, size, name)    -> load + relocate
@@ -16,24 +17,14 @@ reloc_apply(rela, count, base, ...)
 elf_get_needed(elf_data, size, ...)
 ```
 
-## What it handles
+## 处理内容
 
-ELF dynamic objects: DT_NEEDED chains (`elf_get_needed`), symbol
-tables, relocation processing (`reloc_apply` - R_X86_64_RELATIVE/
-GLOB_DAT/JUMP_SLOT/64 families), init arrays at `ldso_run`, and
-unload with reference handling.
+ELF 动态对象：DT_NEEDED 链表（`elf_get_needed`）、符号表、重定位处理（`reloc_apply` - R_X86_64_RELATIVE/GLOB_DAT/JUMP_SLOT/64 系列）、`ldso_run` 时的初始化数组，以及带引用处理的卸载功能。
 
-## The proof it works
+## 功能验证
 
-The `userprogs/` fleet exercises every corner from ring 3:
-`run dyn_hello`, `run so_test`, `run dlsym_test`, `run pie_test`,
-`run reloc_test` - and `ext_wp8b_selftest()` self-checks the loader
-in-kernel. If your module loads through this path, these are your
-regression anchors.
+`userprogs/` 目录下的程序在 ring 3 层面测试了每个角落：`run dyn_hello`、`run so_test`、`run dlsym_test`、`run pie_test`、`run reloc_test`，并且 `ext_wp8b_selftest()` 在内核中对加载器进行了自检。如果你的模块通过此路径加载，这些就是你的回归测试基准点。
 
-## Position independence
+## 位置无关性
 
-PIE objects relocate through the same `reloc_apply`; the loader's
-base assignment is what makes `-fno-pie` kernel code and PIE modules
-coexist - see the `pie_test` source for the exact relocation mix a
-module may carry.
+PIE 对象通过相同的 `reloc_apply` 进行重定位；加载器的基地址分配使得 `-fno-pie` 内核代码和 PIE 模块能够共存 - 具体的重定位组合请参见 `pie_test` 源码。

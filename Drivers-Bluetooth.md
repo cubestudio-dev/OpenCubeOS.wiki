@@ -1,19 +1,18 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Bluetooth
+> 语言：简体中文 ｜ [[Drivers-Bluetooth-EN|English]]
 
-## The stack
+# 蓝牙
 
-`drivers/bluetooth/`: HCI (`driver_bt_hci.c`), H4 transport
-(`driver_bt_h4.c`), L2CAP, RFCOMM, SDP, SPP (serial profile), HID
-(input devices), and USB-attached controllers (`driver_bt_usb.c`).
+## 协议栈
 
-## Command
+`drivers/bluetooth/`：HCI (`driver_bt_hci.c`)、H4 传输层 (`driver_bt_h4.c`)、L2CAP、RFCOMM、SDP、SPP（串行配置文件）、HID（输入设备）以及 USB 连接的控制器 (`driver_bt_usb.c`)。
+
+## 命令
 
 ```
 oc> bt    (controller status, inquiry, services)
 ```
 
-## Bring-up
+## 点亮流程
 
-HCI transport init (H4 UART or USB dongle), controller reset, then
-L2CAP/RFCOMM channels for SPP. The layered tests run through `bt`.
+HCI 传输层初始化（H4 UART 或 USB 适配器）、控制器复位，然后建立 SPP 的 L2CAP/RFCOMM 通道。分层测试通过 `bt` 命令运行。

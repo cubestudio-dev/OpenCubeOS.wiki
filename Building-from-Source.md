@@ -1,40 +1,34 @@
 
-Everything below is executable reality: the file names, targets and
-checks come from `Makefile`, `tools/build.sh`, `tools/build.ps1` and
-the CI pipeline (`.github/workflows/build.yml`).
+> 语言：简体中文 ｜ [[Building-from-Source-EN|English]]
 
-## What you get
+以下所有内容都是可执行的实体：文件名、目标及检查项均来自 `Makefile`、`tools/build.sh`、`tools/build.ps1` 和 CI 管道（`.github/workflows/build.yml`）。
 
-| Target      | Produces                                        |
-|-------------|-------------------------------------------------|
-| `make kernel` | `build/opencube.elf` - the kernel ELF (0 warnings, `-Wall -Wextra -Werror`) |
-| `make iso`  | `build/opencube.iso` - hybrid BIOS+UEFI bootable ISO |
-| `make src-zip` | `dist/OpenCubeOS-<version>-src.zip` - deterministic source zip |
-| `make ota`  | `dist/OpenCubeOS-<version>-update.tar.gz` - OTA update package |
-| `make all`  | kernel + ISO + SRC zip + OTA                    |
-| `make test` | host-side unit tests (`tools/run_host_tests.py`) |
-| `make reproducible-check` | two clean builds, byte-identical ELF |
-| `make api-docs` | real-tree documentation data (`docs/data/*.json`) |
+## 构建产物
 
-One-command entries: `tools/build.sh` (Linux; same target names plus
-dependency detection and `--install`), `build.ps1` (Windows via WSL2 /
-MSYS2).
+| 目标         | 产物                                                   |
+|--------------|--------------------------------------------------------|
+| `make kernel` | `build/opencube.elf` - 内核 ELF（0 警告，`-Wall -Wextra -Werror`） |
+| `make iso`    | `build/opencube.iso` - 混合 BIOS+UEFI 可启动 ISO      |
+| `make src-zip` | `dist/OpenCubeOS-<version>-src.zip` - 确定性源码压缩包 |
+| `make ota`    | `dist/OpenCubeOS-<version>-update.tar.gz` - OTA 更新包 |
+| `make all`    | 内核 + ISO + 源码压缩包 + OTA                         |
+| `make test`   | 宿主侧单元测试（`tools/run_host_tests.py`）           |
+| `make reproducible-check` | 两次干净构建，字节完全一致的 ELF |
+| `make api-docs` | 真实树文档数据（`docs/data/*.json`） |
+
+一键式入口：`tools/build.sh`（Linux；相同的目标名称，附带依赖检测和 `--install`）、`build.ps1`（通过 WSL2 / MSYS2 在 Windows 上运行）。
 
 ## Linux
 
-### Dependencies
+### 依赖项
 
 `gcc, ld (binutils), nasm, grub-mkimage (grub-common), xorriso,
-mtools (mformat/mcopy), python3, zip`.
+mtools (mformat/mcopy), python3, zip`。
 
-`tools/build.sh` checks all of them and prints the exact Debian package
-names for anything missing; `./build.sh --install` apt-installs them
-when you are root. Building the ISO additionally needs the GRUB module
-trees (`grub-pc-bin` for `i386-pc`, `grub-efi-amd64-bin` for
-`x86_64-efi`) and `unicode.pf2` from `grub-common`.
+`tools/build.sh` 会检查所有依赖项，并打印任何缺失依赖的确切 Debian 包名；当你是 root 用户时，`./build.sh --install` 会通过 apt 安装它们。构建 ISO 额外需要 GRUB 模块树（`i386-pc` 需要 `grub-pc-bin`，`x86_64-efi` 需要 `grub-efi-amd64-bin`）和来自 `grub-common` 的 `unicode.pf2`。
 
-For QEMU testing: `qemu-system-x86`, `seabios`, `ipxe-qemu`, `ovmf`
-(UEFI). On a Debian/Ubuntu host:
+用于 QEMU 测试：`qemu-system-x86`, `seabios`, `ipxe-qemu`, `ovmf`
+(UEFI)。在 Debian/Ubuntu 主机上：
 
 ```
 sudo apt-get install gcc nasm xorriso mtools \
@@ -42,7 +36,7 @@ sudo apt-get install gcc nasm xorriso mtools \
      qemu-system-x86 ovmf
 ```
 
-### Build
+### 构建
 
 ```
 git clone https://github.com/cubestudio-dev/OpenCubeOS.git
@@ -53,11 +47,9 @@ make -j"$(nproc)" kernel
 make iso
 ```
 
-The version banner comes from `git describe --tags` (override with
-`make OC_RELEASE_VERSION=WP-14-test1`). The build number is the commit
-count.
+版本横幅来自 `git describe --tags`（可通过 `make OC_RELEASE_VERSION=WP-14-test1` 覆盖）。构建号是提交计数。
 
-### Boot and test
+### 启动与测试
 
 ```
 make run-bios     # QEMU legacy BIOS boot
@@ -66,65 +58,47 @@ make test         # host unit tests
 make shot-bios    # boot screenshot capture
 ```
 
-Networking on: add `-netdev user,id=n1 -device e1000,netdev=n1` (the
-`run-bios` target already does) then `dhcp` inside the guest.
+启用网络：添加 `-netdev user,id=n1 -device e1000,netdev=n1`（`run-bios` 目标已添加），然后在客户机内执行 `dhcp`。
 
-### Reproducible verification
+### 确定性验证
 
 ```
 make reproducible-check
 # reproducible-check: PASS - ELF byte-identical across two clean builds
 ```
 
-Determinism sources (all verified in-tree): no `__DATE__`/`__TIME__`/
-`__TIMESTAMP__` macros, stable `grub-mkimage` output for identical
-inputs, fixed link order, `strip --strip-debug` removing path-bearing
-sections. The SRC zip is deterministic by construction (`git archive`:
-tree order, commit mtimes, index permissions). The OTA package contains
-the build day in UTC - it reproduces byte-identically within a day,
-which is the documented guarantee.
+确定性源码（全部在树内验证）：无 `__DATE__`/`__TIME__`/`__TIMESTAMP__` 宏，相同输入下稳定的 `grub-mkimage` 输出，固定的链接顺序，`strip --strip-debug` 移除带路径的段。源码压缩包通过构造保证确定性（`git archive`：树顺序、提交 mtimes、索引权限）。OTA 包包含 UTC 构建日期 - 在同一天内可字节完全复现，这是文档保证的。
 
-`SOURCE_DATE_EPOCH` is honoured when exported and forwarded to the
-packaging sub-tools.
+当导出并传递给打包子工具时，`SOURCE_DATE_EPOCH` 会被遵守。
 
-### Cross-compilation (ARM64 / RISC-V bring-up shells)
+### 交叉编译（ARM64 / RISC-V 点亮 Shell）
 
 ```
 make ARCH=arm64    # build/arch/arm64/opencube-arm64.elf (PL011 UART shell)
 make ARCH=riscv    # build/arch/riscv/opencube-riscv.elf (NS16550A UART shell)
 ```
 
-These are real bare-metal bring-up shells: PL011 / NS16550A UARTs with
-true divisor programming, the ARM generic timer / RISC-V CLINT mtime
-counter, and a 1-second heartbeat - banners and incrementing
-heartbeats verified live in QEMU (`qemu-system-aarch64 -M virt`,
-`qemu-system-riscv64 -M virt`). The full kernel feature set is x86_64
-only.
+这些是真实的裸机点亮 Shell：带有真实除数编程的 PL011 / NS16550A UART、ARM 通用定时器 / RISC-V CLINT mtime 计数器，以及 1 秒心跳 - 在 QEMU 中实时验证横幅和递增的心跳（`qemu-system-aarch64 -M virt`、`qemu-system-riscv64 -M virt`）。完整的内核功能集仅限 x86_64。
 
-Cross toolchain packages (Debian):
+交叉工具链包（Debian）：
 `gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu`,
 `gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu`,
-`qemu-system-arm`, `qemu-system-misc`.
+`qemu-system-arm`, `qemu-system-misc`。
 
 ## Windows
 
-`build.ps1` (PowerShell) forwards the build to the same Makefile from
-the best available environment, in this order:
+`build.ps1`（PowerShell）将构建转发给来自最佳可用环境的同一个 Makefile，顺序如下：
 
-1. **WSL2** (recommended) - a Debian/Ubuntu WSL distribution with the
-   Linux dependencies above. The script translates Windows paths with
-   `wslpath` and runs `make` inside WSL.
-2. **MSYS2** - a locally installed MSYS2 with `mingw-w64` gcc, nasm,
-   mtools, xorriso, grub packages on its PATH.
-3. Otherwise the script prints the exact packages to install and exits
-   non-zero.
+1. **WSL2**（推荐）- 一个包含上述 Linux 依赖项的 Debian/Ubuntu WSL 发行版。脚本使用 `wslpath` 转换 Windows 路径并在 WSL 内部运行 `make`。
+2. **MSYS2** - 本地安装的 MSYS2，其 PATH 上有 `mingw-w64` gcc、nasm、mtools、xorriso、grub 包。
+3. 否则脚本会打印确切的安装包并退出非零状态码。
 
 ```
 powershell -ExecutionPolicy Bypass -File build.ps1            # full pipeline
 powershell -ExecutionPolicy Bypass -File build.ps1 iso        # kernel + ISO
 ```
 
-## Multi-configuration builds
+## 多配置构建
 
 ```
 make defconfig          # write .config (all options on)
@@ -132,49 +106,26 @@ make menuconfig         # interactive configurator (tools/oc_menuconfig.sh)
 make CONFIG_TUI=n       # one-shot override
 ```
 
-Options: `CONFIG_TUI`, `CONFIG_CHINESE`, `CONFIG_NVME`, `CONFIG_AHCI`,
-`CONFIG_VIRTIO_BLK`. `CONFIG_CHINESE=n` forces `CONFIG_TUI=n`.
-A `CONFIG_TUI=n CONFIG_CHINESE=n` build boots with 216 commands
-(233 - 17 TUI/Chinese commands); the full configuration boots 233.
-The off-path is real code, not deleted code - the configurator's
-generated header maps disabled features to no-op equivalents.
+选项：`CONFIG_TUI`, `CONFIG_CHINESE`, `CONFIG_NVME`, `CONFIG_AHCI`,
+`CONFIG_VIRTIO_BLK`。`CONFIG_CHINESE=n` 会强制 `CONFIG_TUI=n`。
+`CONFIG_TUI=n CONFIG_CHINESE=n` 的构建启动时有 216 条命令（233 - 17 条 TUI/中文命令）；完整配置启动时有 233 条。禁用路径是真实代码，而非被删除的代码 - 配置器生成的头文件将禁用的功能映射为空操作等价物。
 
-## Build cache
+## 构建缓存
 
-The compile cache (`tools/oc_cc.sh`) is content-addressed: the key is
-the compiler identity + full flags + the content hash of the source and
-of every header dependency. Measured on the release tree: cold 46.6 s
--> warm 14.4 s (186/186 objects hit, 3.2x), warm output byte-identical
-to cold. Cache control: `make cache-stats`, `make cache-clear`.
+编译缓存（`tools/oc_cc.sh`）是内容寻址的：键是编译器身份 + 完整标志 + 源码及所有头文件依赖的内容哈希。在发布树上测量：冷启动 46.6 秒 -> 热启动 14.4 秒（186/186 个对象命中，3.2 倍加速），热启动输出字节与冷启动完全一致。缓存控制：`make cache-stats`, `make cache-clear`。
 
-## Scriptable build API
+## 可脚本化的构建 API
 
-`tools/build.sh` exposes its pipeline as sourceable functions
-(`build_all`, `build_iso`, `config_load`, `cache_lookup`,
-`cross_compile`, ...) with `tools/build.sh api-selftest` verifying the
-8 spec'd interfaces. Release scripts and CI compose these instead of
-parsing make output.
+`tools/build.sh` 将其管道暴露为可源化的函数（`build_all`, `build_iso`, `config_load`, `cache_lookup`,
+`cross_compile`, ...），并通过 `tools/build.sh api-selftest` 验证规定的 8 个接口。发布脚本和 CI 组合这些函数而非解析 make 输出。
 
 ## CI
 
-`.github/workflows/build.yml` runs on every push and PR to `main`:
-checkout (full history + tags so `git describe` feeds the version
-banner), dependency install, kernel (`-Wall -Wextra -Werror`), hybrid
-ISO, deterministic SRC zip, OTA package, host test suite, artifact
-digests + upload, and the reproducibility gate. QEMU boots and E2E
-suites are release-host activities (they need the persisted /etc
-volume fixture) - see `docs/release/` for the full release gate.
+`.github/workflows/build.yml` 在每次推送到 `main` 和 PR 时运行：检出（完整历史 + 标签以便 `git describe` 提供版本横幅）、依赖安装、内核（`-Wall -Wextra -Werror`）、混合 ISO、确定性源码压缩包、OTA 包、宿主测试套件、摘要 + 上传，以及可复现性门禁。QEMU 启动和 E2E 套件是发布主机活动（它们需要持久化的 /etc 卷固件）- 完整发布门禁见 `docs/release/`。
 
-## Troubleshooting
+## 故障排查
 
-- **`grub-mkimage: cannot open ... unicode.pf2`** - the font lives in
-  `grub-common`; if your distro splits it, point `OC_TOOLS` at a tree
-  containing `usr/share/grub/unicode.pf2`.
-- **`src-zip: not a git checkout`** - the deterministic source zip
-  needs git metadata; build from a clone, or use `make dist` for a
-  plain tar-based fallback.
-- **QEMU cannot find firmware** - `OC_TOOLS` relocates the whole
-  toolchain; QEMU's datadir is probed under `$OC_TOOLS/usr/share/qemu`
-  and `$OC_TOOLS/share/qemu`.
-- **`setc` / `packed-member` build errors on very new GCC/binutils** -
-  fixed in the tree; update past the CI-green commit `fc4e5a5`.
+- **`grub-mkimage: cannot open ... unicode.pf2`** - 字体位于 `grub-common`；如果发行版将其分割，请将 `OC_TOOLS` 指向包含 `usr/share/grub/unicode.pf2` 的目录树。
+- **`src-zip: not a git checkout`** - 确定性源码压缩包需要 git 元数据；从克隆构建，或使用 `make dist` 作为基于 tar 的后备方案。
+- **QEMU 找不到固件** - `OC_TOOLS` 会移动整个工具链；QEMU 的数据目录会在 `$OC_TOOLS/usr/share/qemu` 和 `$OC_TOOLS/share/qemu` 下探测。
+- **在非常新的 GCC/binutils 上出现 `setc` / `packed-member` 构建错误** - 已在树内修复；更新至 CI 通过的提交 `fc4e5a5` 之后。

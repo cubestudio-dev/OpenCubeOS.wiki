@@ -1,21 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Boot modes: BIOS, UEFI, and the A/B slot menu
+> 语言：简体中文 ｜ [[Boot-Modes-EN|English]]
 
-## The ISO is hybrid
+# 启动模式：BIOS、UEFI 与 A/B 槽位菜单
 
-`build/opencube.iso` (the release asset) carries two boot paths:
+## ISO 是混合启动镜像
 
-- **Legacy BIOS**: an El Torito boot image (GRUB i386-pc, built by
-  `tools/build_iso.sh` with `grub-mkimage` + `xorriso`).
-- **UEFI**: an EFI boot image (`x86_64-efi`) on the same ISO.
+`build/opencube.iso`（发布资源）包含两条启动路径：
 
-Both paths load the same kernel ELF and attach the kernel itself as a
-multiboot2 module tagged `self` - this is the mainstream installer
-pattern: the `install` and `abdisk` commands copy *the exact kernel
-that is currently running* onto a target disk, so an installed system
-always matches its installer.
+- **Legacy BIOS**：一个 El Torito 启动镜像（GRUB i386-pc，由
+  `tools/build_iso.sh` 通过 `grub-mkimage` + `xorriso` 构建）。
+- **UEFI**：同一个 ISO 上的一个 EFI 启动镜像（`x86_64-efi`）。
 
-## The GRUB menu
+两条路径都加载相同的内核 ELF，并将内核自身作为标记为 `self` 的 multiboot2 模块附加 - 这是主流的安装程序模式：`install` 和 `abdisk` 命令将*当前正在运行的精确内核*复制到目标磁盘，因此已安装的系统始终与其安装程序匹配。
+
+## GRUB 菜单
 
 ```
 * Open Cube OS (slot ISO)
@@ -23,18 +21,14 @@ always matches its installer.
   Open Cube OS (slot B, force)
 ```
 
-- **slot ISO** - the default. Boot the kernel from the boot medium and
-  read the A/B boot flag to decide which disk slot to chain (falls
-  back to the ISO kernel when no flag exists).
-- **slot A / slot B force** - ignore the flag and boot that disk slot
-  directly. This is the recovery path when a bad update leaves the
-  active slot unbootable: pick the other slot from the menu.
+- **slot ISO** - 默认选项。从启动介质引导内核，并读取 A/B 启动标志以决定要链接哪个磁盘槽位（当标志不存在时回退到 ISO 内核）。
+- **slot A / slot B 强制** - 忽略标志并直接引导该磁盘槽位。这是当糟糕的更新导致活动槽位无法启动时的恢复路径：从菜单中选择另一个槽位。
 
-The menu auto-boots the highlighted entry after 5 seconds.
+菜单在 5 秒后自动引导高亮条目。
 
-## What the kernel does after GRUB
+## GRUB 之后内核的操作
 
-Boot order (this is exactly the serial log):
+启动顺序（这确实是串行日志）：
 
 ```
 multiboot2 handshake OK
@@ -56,34 +50,20 @@ boot complete OK
 crash recovery armed (panic + dump + crashlog) OK
 ```
 
-The multiboot2 parser (`kernel/arch/x86_64/arch_multiboot2.c`) reads
-the framebuffer tag, the memory map, the command line and the ACPI
-RSDP tags (types 14/15) that GRUB forwards from firmware - on UEFI
-boots the RSDP comes through this path, on BIOS boots the ACPI driver
-can also scan memory.
+multiboot2 解析器（`kernel/arch/x86_64/arch_multiboot2.c`）读取 GRUB 从固件转发的帧缓冲标签、内存映射、命令行和 ACPI RSDP 标签（类型 14/15）- 在 UEFI 启动中 RSDP 通过此路径传递，在 BIOS 启动中 ACPI 驱动也可以扫描内存。
 
-## Boot arguments
+## 启动参数
 
-GRUB passes the kernel command line; `grub.cfg` uses it to pass
-`BOOT_SLOT=ISO|A|B` plus console preferences. Inside a running system,
-`uname -a` shows the version and build, and `abcfg` prints the exact
-grub.cfg files that `abdisk`/`install` generate.
+GRUB 传递内核命令行；`grub.cfg` 使用它来传递 `BOOT_SLOT=ISO|A|B` 加上控制台偏好。在运行中的系统内部，`uname -a` 显示版本和构建信息，`abcfg` 打印 `abdisk`/`install` 生成的确切 grub.cfg 文件。
 
-## Persistence: the /etc volume
+## 持久化：/etc 卷
 
-The system looks for a FAT32 volume to mount at `/etc`. When you boot
-the plain ISO there is none - configuration is ephemeral. `install`
-creates one on the target disk (it holds `opencube.conf`, SSH host
-keys, `kernel.log*`, crash dumps). If you only want persistence
-without installing, create the volume by hand:
+系统查找要挂载到 `/etc` 的 FAT32 卷。当你引导普通 ISO 时不存在这样的卷-配置是临时的。`install` 在目标磁盘上创建一个（它包含 `opencube.conf`、SSH 主机密钥、`kernel.log*`、崩溃转储）。如果你只想获得持久性而不进行安装，请手动创建该卷：
 
 ```
 oc> abdisk <dev>       (A/B disk with /etc volume - destroys data!)
 ```
 
-## Booting real hardware
+## 引导真实硬件
 
-Write the ISO to a USB stick (`dd if=opencube.iso of=/dev/sdX` or your
-favourite tool). The requirements are modest: x86_64 CPU, 512 MiB RAM.
-Boot through BIOS or UEFI firmware as you prefer - both images are on
-the stick.
+将 ISO 写入 USB 闪存盘（`dd if=opencube.iso of=/dev/sdX` 或你喜欢的工具）。要求很简单：x86_64 CPU，512 MiB RAM。根据你的喜好通过 BIOS 或 UEFI 固件引导-两个镜像都在该闪存盘上。

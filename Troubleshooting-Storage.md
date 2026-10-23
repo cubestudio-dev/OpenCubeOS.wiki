@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Storage troubleshooting
+> 语言：简体中文 ｜ [[Troubleshooting-Storage-EN|English]]
 
-## Ordered triage
+# 存储故障排查
+
+## 有序故障分类
 
 ```
 oc> lspci / usb          (controller present?)
@@ -14,12 +16,12 @@ oc> fatmount <dev> /mnt  (mount)
 oc> fstest               (the VFS/fs assertion suite)
 ```
 
-## The classics
+## 经典问题
 
-| Symptom | Likely cause |
+| 症状 | 可能原因 |
 |---------|--------------|
-| valid FAT32 volume refused ('invalid BPB') | wrong device node, or the alignment-destroying heap regression (fixed; rerun `ata_dma_test` if you touched mem_heap.c) |
-| write lost after reboot | it lived on ramfs - only /etc and mounted volumes persist |
-| `usda` appears then vanishes | USB MSC detach path - `usb_hotplug_test` reproduces |
-| ext4 mount of an ext2 volume | supported (ext2 is a subset); check `fsck` first |
-| mkfs refuses | the literal `confirm` argument is required by design |
+| 有效的 FAT32 卷被拒绝（'invalid BPB'） | 错误的设备节点，或破坏对齐的堆回归（已修复；如果您修改了 mem_heap.c，请重新运行 `ata_dma_test`） |
+| 重启后写入丢失 | 它存在于 ramfs 上 - 只有 /etc 和已挂载的卷会持久化 |
+| `usda` 出现然后消失 | USB MSC 断开路径 - `usb_hotplug_test` 可复现 |
+| ext2 卷的 ext4 挂载 | 受支持（ext2 是子集）；先检查 `fsck` |
+| mkfs 拒绝执行 | 字面意义上的 `confirm` 参数是设计所必需的 |

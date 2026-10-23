@@ -1,40 +1,30 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Host-side unit tests
+> 语言：简体中文 ｜ [[Host-Tests-EN|English]]
 
-`make test` runs `tools/run_host_tests.py`: it compiles and executes
-the harnesses in `tests/host_*.c` *on the host*, against the real
-kernel source files they include.
+# 宿主侧单元测试
 
-## What runs
+`make test` 运行 `tools/run_host_tests.py`：它在宿主上编译并执行 `tests/host_*.c` 中的测试桩，使用它们包含的实际内核源文件。
 
-The runner extracts the documented gcc line from each harness header,
-remaps the pre-restructure paths (`kernel/aead.c` ->
-`kernel/crypto/crypto_aead.c`, ...), compiles with the host toolchain
-(ASAN where the harness asks for it) and executes it. Harnesses that
-need external fixtures (openssl-generated key files) compile but
-report SKIP-FIXTURE rather than failing.
+## 运行内容
 
-Coverage highlights (one harness per family):
+运行程序从每个测试桩的头文件中提取文档化的 gcc 命令行，重映射重构前的路径（`kernel/aead.c` -> `kernel/crypto/crypto_aead.c` 等），使用宿主工具链编译（测试桩要求时使用 ASAN），然后执行它。需要外部固件（openssl 生成的密钥文件）的测试桩会编译但报告 SKIP-FIXTURE 而非失败。
 
-- crypto: NIST AES/SHA/HMAC vectors, RSA, X.509 parsing, AEAD
-- tar / gzip / string: the lib_* primitives
-- FAT structures and LFN encoding
-- multiboot2 parsing (with malformed-mbi cases, ASAN)
-- heap and VMM invariants
+覆盖率亮点（每个族一个测试桩）：
 
-## When to run it
+- crypto：NIST AES/SHA/HMAC 向量、RSA、X.509 解析、AEAD
+- tar / gzip / string：lib_* 基础组件
+- FAT 结构与 LFN 编码
+- multiboot2 解析（包含损坏 MBI 情况，ASAN）
+- 堆与 VMM 不变性
 
-Always. It is the fastest signal in the loop - no boot required, and
-it catches pure-logic regressions (checksum chains, header
-alignment, bounds) in seconds.
+## 何时运行
 
-## Adding a harness
+随时运行。它是反馈循环中最快的信号 - 无需启动，能在几秒内捕获纯逻辑回归（校验和链、头文件对齐、边界）。
 
-1. Create `tests/host_<name>.c` with the standard header comment
-   including the exact compile line (flags + include paths).
-2. Count your checks and exit with the number of failures.
-3. `make test` picks it up automatically.
+## 添加测试桩
 
-The rule from CONTRIBUTING.md: never weaken
-a test to make it pass. If a test is wrong, fix the test *and say so
-in the commit*.
+1. 创建 `tests/host_<name>.c`，包含标准头文件注释，注明确切的编译命令行（标志 + 包含路径）。
+2. 统计检查次数，按失败数量退出。
+3. `make test` 会自动拾取它。
+
+来自 CONTRIBUTING.md 的规则：切勿削弱测试以使其通过。如果测试有误，修复测试 *并在提交中说明*。

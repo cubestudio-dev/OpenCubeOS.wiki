@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: sound drivers
+> 语言：简体中文 ｜ [[L1-Sound-Drivers-EN|English]]
 
-## The surface
+# L1 指南：声卡驱动
 
-`drivers/snd/driver_snd.h` (28 declarations; the numbered 26):
+## 接口面
+
+`drivers/snd/driver_snd.h`（28 个声明；其中编号的为 26 个）：
 
 ```
 driver_snd_register(name, ops, ctx)
@@ -14,19 +16,14 @@ driver_snd_set_volume(dev, pct)
 driver_snd_get_caps(dev, out)
 ```
 
-Plus `driver_snd_probe_all`, `driver_snd_make_tone`, the per-hw init
-entries (hda/ac97/sb16/es1370/virtio) and the lookup/listing
-helpers.
+外加 `driver_snd_probe_all`、`driver_snd_make_tone`、各硬件的初始化入口（hda/ac97/sb16/es1370/virtio）以及查找/列举辅助函数。
 
-## Bring-up notes per family
+## 各家族点亮要点
 
-- **HDA**: codecs + streams, the widget graph.
-- **AC97**: the mixer registers, the AC-link timing.
-- **SB16**: DSP commands + DMA16.
-- **ES1370**: the mixed playback channels.
-- **virtio-snd**: the virtqueue protocol (and `-device virtio-sound`
-  in QEMU).
+- **HDA**：编解码器 + 流，组件图。
+- **AC97**：混音器寄存器，AC-link 时序。
+- **SB16**：DSP 命令 + DMA16。
+- **ES1370**：混合播放通道。
+- **virtio-snd**：virtqueue 协议（以及 QEMU 中的 `-device virtio-sound`）。
 
-`play` (a tone), `sound` (status), the `*_test` commands, and
-`virtio_snd_test`/`sample_rate_test` are your gates. ISO endpoints
-zero-pad their tails (no OOB reads - the audio audit fixed that).
+`play`（播放音调）、`sound`（状态）、`*_test` 命令，以及 `virtio_snd_test`/`sample_rate_test` 是你的门禁。ISO 端点对其尾部进行零填充（无越界读取 - 音频审计已修复该问题）。

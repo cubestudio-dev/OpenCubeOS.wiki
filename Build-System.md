@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Building and packaging
+> 语言：简体中文 ｜ [[Build-System-EN|English]]
 
-The developer view of the build system. For the user-level guide see
-BUILDING.md at the repository root - this page
-adds the developer-workflow details.
+# 构建与打包
 
-## Targets you will actually use
+这里是构建系统的开发者视角。用户级指南见仓库根目录的
+BUILDING.md——本页补充开发者工作流的细节。
+
+## 你真正会用的目标
 
 ```
 make -j$(nproc) kernel     # fast inner loop: ELF only
@@ -16,42 +17,38 @@ make clean                 # start fresh
 make reproducible-check    # two clean builds -> byte-identical ELF
 ```
 
-## The compile cache makes the inner loop fast
+## 编译缓存让内循环飞快
 
-`tools/oc_cc.sh` wraps every compile rule with a content-addressed
-cache: key = compiler identity + full flag set + source content hash
-+ the content hashes of every header dependency (the dependency probe
-is a `gcc -MM -MG` pass with the -MMD/-MP flags stripped so the two
-never fight).
+`tools/oc_cc.sh` 给每条编译规则包了一层内容寻址缓存：
+键 = 编译器身份 + 完整旗标集 + 源文件内容哈希
++ 每个头文件依赖的内容哈希（依赖探测是一次 `gcc -MM -MG` 扫描，并剥掉
+-MMD/-MP 旗标，让两者互不打架）。
 
-- Cold build of the release tree: 46.6 s. Warm: 14.4 s (186/186 hits,
-  3.2x). Warm objects are byte-identical to cold ones.
-- `make cache-stats` / `make cache-clear` manage it.
-- A stale cache entry is impossible: any header edit changes the key.
+- 发布树冷构建：46.6 秒。热构建：14.4 秒（186/186 命中，
+  3.2 倍提速）。热对象与冷对象逐字节一致。
+- `make cache-stats` / `make cache-clear` 负责管理它。
+- 过期缓存条目不可能存在：任何头文件改动都会改变键。
 
-## Version and build number
+## 版本号与构建号
 
-- `OC_RELEASE_VERSION` defaults to `git describe --tags`; override on
-  the command line (`make OC_RELEASE_VERSION=WP-14-test1 iso`) or it
-  ends up in the banner, `uname -a`, the OTA manifest and the ISO
-  volume id.
-- The build number is the commit count (`git rev-list count`) - it
-  feeds `uname` and the update.json "build" field at release time.
+- `OC_RELEASE_VERSION` 默认取 `git describe --tags`；在命令行
+  覆盖（`make OC_RELEASE_VERSION=WP-14-test1 iso`），否则它会
+  进入横幅、`uname -a`、OTA 清单与 ISO 卷标。
+- 构建号是提交计数（`git rev-list count`）——它供给 `uname`
+  以及发布时 update.json 的 "build" 字段。
 
-## Packaging determinism
+## 打包确定性
 
-- **SRC zip** (`make src-zip`): a `git archive` - tree order, commit
-  mtimes, index permissions; byte-identical for the same commit.
-  Excludes the website/out/build/deliverables trees via
-  `SRC_EXCLUDE`.
-- **OTA** (`make ota`): kernel ELF + manifest; the manifest carries
-  the build day (UTC) so the package is byte-reproducible within a
-  day.
-- **ELF**: no __DATE__/__TIME__/__TIMESTAMP__ anywhere in the tree
-  (a make gate greps for them), fixed link order, `strip
-  --strip-debug` removes path-bearing sections.
+- **SRC zip**（`make src-zip`）：一次 `git archive`——目录树
+  顺序、提交时间戳、索引权限全固定；同一提交产出逐字节一致。
+  经由 `SRC_EXCLUDE` 排除 website/out/build/deliverables 树。
+- **OTA**（`make ota`）：内核 ELF + 清单；清单携带构建日
+  （UTC），使包在同一天内逐字节可复现。
+- **ELF**：全树任何位置都没有 __DATE__/__TIME__/__TIMESTAMP__
+  （一道 make 门禁专门 grep 它们）、链接顺序固定、`strip
+  --strip-debug` 移除携带路径的节。
 
-## Multi-config and cross builds (developer notes)
+## 多配置与交叉构建（开发者须知）
 
 ```
 make defconfig          # .config with everything on
@@ -61,16 +58,15 @@ make ARCH=arm64         # PL011 bring-up shell ELF
 make ARCH=riscv         # NS16550A bring-up shell ELF
 ```
 
-The configurator generates `kernel/generated/config_gen.h` with
-compare-guarded macros; disabled features route to real ASCII
-equivalents (console_cn -> screen_console), never to deleted code.
-The GNU make `%` wildcard limitation (only the first `%` in a pattern
-matches) is why the TUI/Chinese source filters look the way they do -
-do not "simplify" them.
+配置器生成带比较保护的宏到 `kernel/generated/config_gen.h`；
+被关闭的特性会路由到真正的 ASCII 等价物（console_cn ->
+screen_console），而不是删代码。GNU make 的 `%` 通配符限制
+（一条模式里只有第一个 `%` 生效）正是 TUI/中文源码过滤器长成
+那个样子的原因——不要去"简化"它们。
 
-## Scriptable API
+## 可脚本化 API
 
-`tools/build.sh` doubles as a function library:
+`tools/build.sh` 同时是一个函数库：
 
 ```
 source tools/build.sh
@@ -78,5 +74,5 @@ build_all; build_iso; config_load; cache_lookup; cross_compile ...
 tools/build.sh api-selftest     # verifies the 8 spec'd interfaces
 ```
 
-Release automation (see ../release/process.md)
-composes these instead of parsing make output.
+发布自动化（见 ../release/process.md）
+直接组合这些函数，而不是去解析 make 输出。

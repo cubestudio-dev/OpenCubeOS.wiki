@@ -1,29 +1,24 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Input devices
+> 语言：简体中文 ｜ [[Drivers-Input-EN|English]]
 
-## PS/2 keyboard
+# 输入设备
 
-The primary input: scancode set 1 -> ASCII in the kernel
-(`drivers/input/driver_input_keyboard.c`), feeding the line editor
-directly. Always present in QEMU.
+## PS/2 键盘
 
-## COM1 serial
+主要输入设备：scancode set 1 -> 内核中的 ASCII（`drivers/input/driver_input_keyboard.c`），直接提供给行编辑器。在 QEMU 中始终存在。
 
-`screen_serial_in.c` - serial RX feeds the same keyboard queue, so
-`-serial mon:stdio` gives you a full console.
+## COM1 串口
+
+`screen_serial_in.c` - 串口 RX 输入到相同的键盘队列，因此 `-serial mon:stdio` 可提供完整控制台。
 
 ## USB HID
 
-`driver_usb_hid.c` - keyboards and mice through any host controller;
-`usb_kbd_test` / `usb_mouse_test` gate them.
+`driver_usb_hid.c` - 通过任何主机控制器的键盘和鼠标；`usb_kbd_test` / `usb_mouse_test` 门禁控制它们。
 
-## I2C HID + touchpads
+## I2C HID + 触控板
 
-`driver_input_i2chid.c` + the touchpad stack: `i2cdetect` finds the
-device, `touchpad`/`touchtest` exercise it (real hardware; QEMU has
-no model).
+`driver_input_i2chid.c` + 触控板栈：`i2cdetect` 查找设备，`touchpad`/`touchtest` 测试它（真实硬件；QEMU 无模型）。
 
-## The contract
+## 接口约定
 
-All input sources converge on the shell/TUI input queues - adding a
-source means feeding the same queue, not new input paths.
+所有输入源都汇聚到 shell/TUI 输入队列 - 添加源意味着输入到相同队列，而非新增输入路径。

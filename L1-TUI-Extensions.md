@@ -1,38 +1,28 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: tui_ext.h - building UI from modules
+> 语言：简体中文 ｜ [[L1-TUI-Extensions-EN|English]]
 
-`tui/tui_ext.h` is the TUI extension surface - 37 declarations in
-seven registries. All tables are static (freestanding kernel, no
-malloc dependency); registration returns 0 on success, -1 table
-full, -2 duplicate name/key. Every entry carries its owner
-("builtin" for in-kernel pages) so unregister works.
+# L1 指南：tui_ext.h——用模块搭建界面
 
-## The seven registries
+`tui/tui_ext.h` 是 TUI 扩展接口面——包含七个注册表中的 37 个声明。所有表都是静态的（独立的内核，无 malloc 依赖）；注册成功返回 0，表满返回 -1，重复名称/键返回 -2。每个条目都携带其所有者（内核内置页面为 "builtin"），因此注销功能可用。
 
-| Registry | API | What it adds |
-|----------|-----|--------------|
-| 7.1 menu | `tui_menu_register/unregister/list/sort` | a launcher entry: label, desc, ASCII icon `[T]`, group, hotkey, priority, action callback |
-| 7.2 page | `tui_page_register/unregister/list/render/input` + `tui_ext_page_main` | a full page: render(win, scroll) + input(key) -> 1 consumed; `tui_ext_page_main` is the generic runner |
-| 7.3 widget | `tui_widget_register/unregister/list/render/event` | a reusable widget type |
-| 7.4 command | `tui_cmd_register/unregister/list/execute` | a TUI command line hook; `tui_cmd_execute` returns fn's rc or -3 no-cmd |
-| 7.5 theme | `tui_theme_register/unregister/list/set` | colour themes |
-| 7.6 hotkey | `tui_key_register/unregister/list/conflict` | global hotkeys (conflict detection built in) |
-| 7.7 event | `tui_event_register/unregister/list/dispatch` | generic event subscribers |
+## 七个注册表
 
-Limits are named constants (`TUI_EXT_MENU_MAX 24`,
-`TUI_EXT_NAME_MAX 40`, ...) - bounded tables, refused loudly, never
-truncated.
+| 注册表 | API | 功能 |
+|--------|-----|------|
+| 7.1 菜单 | `tui_menu_register/unregister/list/sort` | 启动器条目：标签、描述、ASCII 图标 `[T]`、组、热键、优先级、动作回调 |
+| 7.2 页面 | `tui_page_register/unregister/list/render/input` + `tui_ext_page_main` | 完整页面：render(win, scroll) + input(key) -> 1 已消耗；`tui_ext_page_main` 是通用运行器 |
+| 7.3 组件 | `tui_widget_register/unregister/list/render/event` | 可重用组件类型 |
+| 7.4 命令 | `tui_cmd_register/unregister/list/execute` | TUI 命令行钩子；`tui_cmd_execute` 返回函数的返回码或 -3 无命令 |
+| 7.5 主题 | `tui_theme_register/unregister/list/set` | 颜色主题 |
+| 7.6 热键 | `tui_key_register/unregister/list/conflict` | 全局热键（内置冲突检测） |
+| 7.7 事件 | `tui_event_register/unregister/list/dispatch` | 通用事件订阅者 |
 
-## The pattern that works
+限制是命名常量（`TUI_EXT_MENU_MAX 24`、`TUI_EXT_NAME_MAX 40` 等）——有界表，拒绝时明确提示，永不截断。
 
-Register on module init; unregister on teardown; the owner tag makes
-re-registration idempotent across module reloads. The CN TUI apps
-(`tui_cn_hw/net/sysinfo`) and the TUI command bridge are the two
-in-tree reference implementations - read one before writing yours.
+## 有效模式
 
-## Rendering
+在模块初始化时注册；在拆除时注销；所有者标签使跨模块重注册具有幂等性。中文 TUI 应用（`tui_cn_hw/net/sysinfo`）和 TUI 命令桥是树内两个参考实现——编写自己的前先阅读其中一个。
 
-Pages render through the same framebuffer primitives as the desktop
-(`tui_win` windows); `tui_page_render` receives the window and a
-scroll offset. Input: return 1 when your page consumed the key, 0 to
-let it bubble.
+## 渲染
+
+页面通过与桌面（`tui_win` 窗口）相同的帧缓冲基元进行渲染；`tui_page_render` 接收窗口和滚动偏移量。输入：页面消耗按键时返回 1，否则返回 0 以便继续传递。

@@ -1,17 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Architecture deep dives
+> 语言：简体中文 ｜ [[Architecture-Guide-EN|English]]
 
-| Page | What it covers |
-|------|----------------|
-| boot-flow | GRUB -> boot.S -> mb2 -> kmain, the two-stage link |
-| memory | PMM, VMM, heap, growth-by-fault, DMA bounds |
-| scheduler | the model, ticks, policy watchdog, signals |
-| interrupts | IDT/IST, PIC/LAPIC, the exception path |
-| syscall-ring3 | ABI, ELF loading, processes, ld.so |
-| vfs | the VFS contract + each filesystem's real behaviour |
-| network-stack | layer by layer, NIC drivers to TLS/SSH |
-| driver-model | registration surfaces, PCI/USB cores |
-| tui-engine | windows, widgets, desktop, the bridge |
-| chinese-layer | font/encoding/IME pieces, both worlds |
-| crash-recovery | panic path, IST rationale, posture |
-| ota-ab | slots, flags, the update chain |
+# 架构深度解析
+
+| 页面 | 内容概要 |
+|------|----------|
+| boot-flow | GRUB -> boot.S -> mb2 -> kmain，两阶段链接 |
+| memory | PMM、VMM、堆、按缺页增长、DMA 边界 |
+| scheduler | 模型、节拍、策略看门狗、信号 |
+| interrupts | IDT/IST、PIC/LAPIC、异常处理路径 |
+| syscall-ring3 | ABI、ELF 加载、进程、ld.so |
+| vfs | VFS 契约 + 各文件系统的实际行为 |
+| network-stack | 分层架构，从网卡驱动到 TLS/SSH |
+| driver-model | 注册接口面、PCI/USB 核心 |
+| tui-engine | 窗口、控件、桌面、桥接 |
+| chinese-layer | 字体/编码/IME 组件，兼顾两种环境 |
+| crash-recovery | panic 路径、IST 设计原理、姿态 |
+| ota-ab | 槽位、标志位、更新链 |

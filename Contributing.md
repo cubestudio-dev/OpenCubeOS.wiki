@@ -1,60 +1,44 @@
 
-Thank you for your interest in contributing! Open Cube OS is a
-from-scratch x86_64 kernel, and every contribution - code, documentation,
-driver bring-up, bug reports - is welcome.
+> 语言：简体中文 ｜ [[Contributing-EN|English]]
 
-## Ground rules
+感谢您对做出贡献的兴趣！Open Cube OS 是一个从零开始的 x86_64 内核，每一份贡献——代码、文档、驱动点亮、错误报告——都受到欢迎。
 
-1. **Kernel strings are ASCII English.** Everything the system itself
-   prints (command names, prompts, boot messages, help text) must stay
-   plain ASCII. Non-ASCII text may appear in user data and in
-   documentation, never in kernel-visible strings.
-2. **The command surface only grows.** A shell command that has shipped
-   may be reworked internally, but its name and overall behaviour must
-   stay; removals break the interface contract. Register new commands
-   with `shell_register_command_ex()` and a work-package tag.
-3. **Zero warnings.** The build compiles with `-Wall -Wextra -Werror`.
-   A change that introduces a warning is a broken change, on your
-   machine and on CI.
-4. **No stubs, no fake data.** If a feature is partial, say so in the
-   code and the docs - never paper over it. A driver that only probes
-   and reports "not supported on this machine" is fine; a driver that
-   pretends to work is not.
-5. **Apache 2.0 everywhere.** Every new source file starts with the
-   SPDX header:
+## 基本规则
+
+1. **内核字符串必须是 ASCII 英文。** 系统自身打印的所有内容（命令名、提示符、启动消息、帮助文本）必须保持纯 ASCII。非 ASCII 文本可以出现在用户数据和文档中，绝不能出现在内核可见的字符串中。
+2. **命令接口面只增不减。** 已经发布的 Shell 命令可以在内部进行重构，但其名称和整体行为必须保持不变；删除会破坏接口契约。使用 `shell_register_command_ex()` 和工作包标签来注册新命令。
+3. **零警告。** 构建时使用 `-Wall -Wextra -Werror` 编译。引入警告的变更就是破坏性的变更，无论是在您的机器上还是在 CI 上。
+4. **无存根，无假数据。** 如果一个功能是部分的，请在代码和文档中明确说明——绝不要掩盖它。一个仅探测并报告"在此机器上不支持"的驱动是可以的；一个假装工作的驱动则不行。
+5. **全面使用 Apache 2.0。** 每个新的源文件都以 SPDX 头部开始：
 
    ```
    /* SPDX-License-Identifier: Apache-2.0 */
    /* Copyright 2026 cubestudio-dev <cubestudio@qq.com> */
    ```
 
-## Development flow
+## 开发流程
 
-### 1. Get a build going
+### 1. 开始构建
 
-Follow BUILDING.md. The short version on Linux:
+遵循 BUILDING.md。在 Linux 上的简短版本：
 
 ```
 ./build.sh iso          # kernel + bootable ISO
 make test               # host-side unit tests
 ```
 
-You need `gcc, nasm, grub-mkimage, xorriso, mtools, python3, zip`
-(`tools/build.sh` checks and tells you the exact missing ones, or
-installs them with `--install`).
+您需要 `gcc, nasm, grub-mkimage, xorriso, mtools, python3, zip`
+（`tools/build.sh` 会检查并告诉您具体缺少哪些，或使用 `--install` 安装它们）。
 
-### 2. Make your change
+### 2. 进行您的修改
 
-- Keep the change focused: one driver, one fix, one documentation
-  chapter per pull request.
-- Every kernel source file carries the SPDX header - keep it.
-- New commands: register in the matching `shell/shell_cmds_*.c`,
-  add the help line, and extend the regression expectations
-  (see `tools/run_fix4_regression.py`, the command-count baseline).
+- 保持修改的专注性：每个拉取请求只包含一个驱动、一个修复、一个文档章节。
+- 每个内核源文件都带有 SPDX 头部——请保留它。
+- 新命令：在相应的 `shell/shell_cmds_*.c` 中注册，添加帮助行，并扩展回归预期（见 `tools/run_fix4_regression.py`，命令计数基线）。
 
-### 3. Test before you push
+### 3. 推送前测试
 
-The minimum bar, all of it:
+最低要求，全部执行：
 
 ```
 make kernel             # 0 errors, 0 warnings (-Werror enforced)
@@ -63,73 +47,59 @@ make iso                # hybrid BIOS+UEFI ISO builds
 make reproducible-check # two clean builds -> byte-identical ELF
 ```
 
-Then boot it:
+然后启动它：
 
 ```
 make run-bios   # or: qemu-system-x86_64 -cdrom build/opencube.iso
 make run-uefi   # OVMF path
 ```
 
-If your change touches anything listed below, the matching deep test
-is also required:
+如果您的修改涉及以下任何内容，还需要运行相应的深度测试：
 
-| You touched...                  | Also run                                              |
-|---------------------------------|-------------------------------------------------------|
-| storage / filesystems           | `fstest`, `dhtest` in the guest                       |
-| crypto / TLS / SSH              | `cryptotest` in the guest, HTTPS E2E                  |
-| watchdog / klog / health        | `tools/wp12_watchdog_logging_e2e.py build/opencube.iso` |
-| the full boot path              | the regression suite (`tools/run_fix4_regression.py`) |
-| A/B slots or OTA                | `ab_partition_test`, OTA install test in the guest    |
+| 您修改了...                  | 还需运行                                                 |
+|-----------------------------|----------------------------------------------------------|
+| 存储 / 文件系统             | 客户机中的 `fstest`、`dhtest`                            |
+| 加密 / TLS / SSH            | 客户机中的 `cryptotest`、HTTPS E2E                       |
+| 看门狗 / klog / 健康        | `tools/wp12_watchdog_logging_e2e.py build/opencube.iso`   |
+| 完整启动路径                | 回归测试套件（`tools/run_fix4_regression.py`）           |
+| A/B 槽位或 OTA              | 客户机中的 `ab_partition_test`、OTA 安装测试            |
 
-CI (`.github/workflows/build.yml`) runs the build, packaging, host tests
-and reproducibility gate on every PR - it must be green before merge.
+CI（`.github/workflows/build.yml`）会对每个 PR 运行构建、打包、宿主测试和可复现门禁——合并前必须全部通过。
 
-### 4. Commit style
+### 4. 提交风格
 
-- One commit per logical step; each commit message answers *what* and
-  *why*, not just *what*.
-- Prefix with the area: `usb: ...`, `fs: fat32: ...`, `docs: ...`,
-  `build: ...`.
-- If you fixed a tracked audit bug, reference its number
-  (`BUG-0136`) in the message.
+- 每个逻辑步骤一个提交；每个提交信息回答*做了什么*和*为什么*，而不仅仅是*做了什么*。
+- 使用领域作为前缀：`usb: ...`、`fs: fat32: ...`、`docs: ...`、`build: ...`。
+- 如果您修复了被跟踪的审计错误，请在信息中引用其编号（`BUG-0136`）。
 
-### 5. Pull requests
+### 5. 拉取请求
 
-1. Fork or branch from `main`.
-2. Push your branch, open the PR against `cubestudio-dev/OpenCubeOS`.
-3. Fill in the checklist from the PR template:
-   - [ ] builds with 0 warnings (`-Wall -Wextra -Werror`)
-   - [ ] host tests pass (`make test`)
-   - [ ] booted in QEMU (BIOS and UEFI)
-   - [ ] relevant deep tests pass (table above)
-   - [ ] docs updated (manual pages under `docs/`, interface lists if
-         the L1 surface changed)
-4. Expect review comments about edge cases, DMA bounds and error
-   paths - that is normal for kernel code.
+1. 从 `main` 分叉或创建分支。
+2. 推送您的分支，针对 `cubestudio-dev/OpenCubeOS` 打开 PR。
+3. 填写 PR 模板中的检查清单：
+   - [ ] 使用 0 个警告构建（`-Wall -Wextra -Werror`）
+   - [ ] 宿主测试通过（`make test`）
+   - [ ] 在 QEMU 中启动（BIOS 和 UEFI）
+   - [ ] 相关深度测试通过（上表）
+   - [ ] 文档已更新（`docs/` 下的手册页，如果 L1 接口面有变化则更新接口列表）
+4. 期待关于边界情况、DMA 边界和错误路径的审查意见——这对于内核代码来说是正常的。
 
-## Reporting bugs
+## 报告错误
 
-Open an issue with:
+通过以下方式打开问题：
+- 客户机内 `uname -a` 的构建标识符，
+- 精确的命令序列，
+- 串口日志（`-serial file:log.txt` 是您的朋友），
+- 是否在 BIOS、UEFI 或两者上都能复现。
 
-- the build identifier from `uname -a` inside the guest,
-- the exact command sequence,
-- the serial log (`-serial file:log.txt` is your friend),
-- whether it reproduces on BIOS, UEFI, or both.
+安全敏感报告：见 README 中的 `SECURITY` 说明——不要公开打开问题；请通过电子邮件联系维护者。
 
-Security-sensitive reports: see `SECURITY` notes in the README - do not
-open a public issue; email the maintainers instead.
+## 文档贡献
 
-## Documentation contributions
+`docs/` 下的文档树是产品，而不是事后考虑。如果您添加了命令或接口，相应的手册/参考页必须包含在同一 PR 中。参考页从实际树生成（`make api-docs`）——不要手动编辑生成的表格。
 
-The documentation tree under `docs/` is the product, not an afterthought.
-If you add a command or an interface, the matching manual/reference page
-must land in the same PR.  Reference pages are generated from the real
-tree (`make api-docs`) - do not hand-edit generated tables.
+## 许可证
 
-## Licensing
+通过提交贡献，您同意将其根据 Apache 2.0 许可（存储库根目录的 `LICENSE` 文件）进行许可，并且版权行可以包含项目持有者。
 
-By submitting a contribution you agree it is licensed under
-Apache 2.0 (the `LICENSE` file at the repository root), and that the
-copyright line may carry the project's holder.
-
-Thank you for building Open Cube OS with us.
+感谢您与我们一同构建 Open Cube OS。

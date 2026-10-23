@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Sound bring-up manual
+> 语言：简体中文 ｜ [[Drivers-Sound-EN|English]]
 
-## Families
+# 声卡点亮手册
 
-| Driver | QEMU | Command | Test |
+## 家族
+
+| 驱动 | QEMU | 命令 | 测试 |
 |--------|------|---------|------|
 | HDA | `-device intel-hda -device hda-output` | `hda` | `hda_test` |
 | AC97 | `-device AC97` | `ac97` | `ac97_test` |
@@ -11,15 +13,14 @@
 | ES1370 | `-device es1370` | `es1370` | `es1370_test` |
 | virtio-snd | `-device virtio-sound` | `virtiosnd` | `virtio_snd_test` |
 
-## Bring-up order
+## 点亮顺序
 
-1. `sound` - the family status + registered devices.
-2. The per-family command shows codec/mixer/DSP state.
-3. `play` - a tone through the default device.
-4. Gates: the `*_test` per family + `sample_rate_test` +
-   `audio_rw_test`.
+1. `sound` - 家族状态 + 已注册设备。
+2. 各家族命令显示编解码器/混音器/DSP 状态。
+3. `play` - 通过默认设备播放一个音调。
+4. 门禁：各家族的 `*_test` + `sample_rate_test` + `audio_rw_test`。
 
-## The L1 surface
+## L1 接口面
 
-`driver_snd_register` + play/stop/set_rate/set_volume/get_caps; see
-l1/driver-snd.md.
+`driver_snd_register` + play/stop/set_rate/set_volume/get_caps；详见
+l1/driver-snd.md。

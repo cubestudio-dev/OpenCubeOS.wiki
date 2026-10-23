@@ -1,22 +1,22 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Display and the framebuffer
+> 语言：简体中文 ｜ [[Drivers-Display-EN|English]]
 
-## The chain
+# 显示与帧缓冲
 
-multiboot2 framebuffer tag (geometry + pitch + masks) ->
-`screen_fb.c` (the framebuffer primitives) -> `screen_font.c` +
-`screen_font_data.c` (the 8x16 engine) -> `screen_console.c` (the
-console grid) -> the shell line editor and the TUI.
+## 链路
 
-## The L1 surface
+multiboot2 帧缓冲标签（几何参数 + 跨度 + 掩码） ->
+`screen_fb.c`（帧缓冲基础） -> `screen_font.c` +
+`screen_font_data.c`（8x16 引擎） -> `screen_console.c`（控制台网格） ->
+Shell 行编辑器与 TUI。
 
-`l1_ext_fb_get_info()` (geometry for module renderers) and the
-font-engine protocol `l1_ext_register_font_engine` (the Chinese
-16x16 font registers through it) + the console hook
-(`l1_ext_set_console_hook`) that lets a module intercept output.
+## L1 接口面
 
-## Commands and tests
+`l1_ext_fb_get_info()`（供模块渲染器使用的几何参数）和字体引擎协议
+`l1_ext_register_font_engine`（中文 16x16 字体通过此协议注册）+
+控制台钩子（`l1_ext_set_console_hook`），允许模块拦截输出。
 
-`tui-hw` (render diagnostics), `font`/`font-test` (engines), the TUI
-suite `tui-test`. In QEMU the default `-vga std` gives 800x600x32 -
-the boot log prints the exact geometry and masks it found.
+## 命令与测试
+
+`tui-hw`（渲染诊断）、`font`/`font-test`（引擎）、TUI 套件 `tui-test`。
+在 QEMU 中，默认的 `-vga std` 提供 800x600x32 - 启动日志会打印其找到的确切几何参数和掩码。

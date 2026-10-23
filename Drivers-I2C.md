@@ -1,13 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
+> 语言：简体中文 ｜ [[Drivers-I2C-EN|English]]
+
 # I2C / SMBus
 
-## The drivers
+## 驱动
 
-`drivers/i2c/driver_i2c.c` (the core) + `driver_i2c_i801.c` (the
-Intel SMBus controller) + `driver_i2c_dw.c` (DesignWare) +
-`driver_smbus.c`.
+`drivers/i2c/driver_i2c.c`（核心）+ `driver_i2c_i801.c`（Intel SMBus 控制器）+ `driver_i2c_dw.c`（DesignWare）+ `driver_smbus.c`。
 
-## Commands
+## 命令
 
 ```
 oc> i2cdetect    (bus scan)
@@ -18,8 +18,6 @@ oc> smbus        (controller status)
 oc> smbustest    (SMBus protocol test)
 ```
 
-## What rides on it
+## 其上承载的设备
 
-I2C HID devices (touchpads), RTC chips, and board-specific
-controllers - `i2cdetect` is always the first probe on real
-hardware.
+I2C HID 设备（触摸板）、RTC 芯片以及特定于主板的控制器 - 在真实硬件上，`i2cdetect` 始终是首选的探测工具。

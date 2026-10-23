@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# QEMU debugging techniques
+> 语言：简体中文 ｜ [[Troubleshooting-QEMU-EN|English]]
 
-## Capture everything
+# QEMU 调试技巧
+
+## 捕获全部内容
 
 ```
 qemu-system-x86_64 -m 512 -cdrom build/opencube.iso \
@@ -9,16 +11,16 @@ qemu-system-x86_64 -m 512 -cdrom build/opencube.iso \
     -netdev user,id=n1 -device e1000,netdev=n1
 ```
 
-The serial log IS the boot narrative - one `OK` per subsystem.
+串行日志就是启动过程记录 - 每个子系统都会输出一个 `OK`。
 
-## Watch the machine, not just the guest
+## 观察宿主机，而不仅仅是虚拟机
 
 ```
 -d int,cpu_reset,guest_errors -D qemu.log    (interrupts/resets/errors)
 -monitor stdio                               (QEMU monitor alongside)
 ```
 
-## GDB into the kernel
+## 使用 GDB 调试内核
 
 ```
 qemu-system-x86_64 ... -s -S        # gdb stub, frozen at reset
@@ -28,18 +30,12 @@ gdb build/opencube_base.elf          # the pre-strip ELF has symbols
 (gdb) continue
 ```
 
-`build/opencube_base.elf` is kept by `make kernel` precisely for
-this - the final `build/opencube.elf` is stripped.
+`make kernel` 命令特意保留了 `build/opencube_base.elf` 文件，就是为了这个目的 - 最终的 `build/opencube.elf` 文件已被剥离调试符号。
 
-## Deterministic replays
+## 确定性回放
 
-The build is reproducible - the same tree produces byte-identical
-ELFs, so a crash you can reproduce twice is the same bytes both
-times. Combine with QEMU's own `-icount` for timing stability in
-network tests.
+构建是可复现的 - 相同的源代码树会产生字节完全相同的 ELF 文件，因此一个可以复现两次的崩溃，两次产生的字节也是相同的。在网络测试中，可以结合 QEMU 自身的 `-icount` 参数来获得时间稳定性。
 
-## Device matrix at a glance
+## 一目了然的设备矩阵
 
-The QEMU flags that light up each driver family are tabulated in the
-driver manuals - attach exactly the device
-you're debugging.
+点亮各个驱动家族所需的 QEMU 参数在驱动手册中已制表呈现 - 请精确附加你要调试的设备。

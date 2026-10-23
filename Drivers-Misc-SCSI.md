@@ -1,23 +1,20 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Misc devices and SCSI
+> 语言：简体中文 ｜ [[Drivers-Misc-SCSI-EN|English]]
+
+# 杂项设备与 SCSI
 
 ## SCSI
 
-`drivers/scsi/driver_scsi.c` + `driver_scsi_lsi.c` (the LSI 53C8xx
-family). QEMU: `-device lsi53c810`. Commands: `scsi` (bus/device
-status), `scsitest`. Devices register through the block family.
+`drivers/scsi/driver_scsi.c` + `driver_scsi_lsi.c`（LSI 53C8xx 系列）。QEMU：`-device lsi53c810`。命令：`scsi`（总线/设备状态）、`scsitest`。设备通过块设备家族注册。
 
-## Parallel port
+## 并行端口
 
-`drivers/misc/driver_parallel.c` - `parallel` (status) +
-`paralleltest`. The classic LP interface.
+`drivers/misc/driver_parallel.c` - `parallel`（状态）+ `paralleltest`。经典的 LP 接口。
 
-## Gameport
+## 游戏端口
 
-`drivers/misc/driver_gameport.c` - `gameport` + `gameporttest`
-(analog joysticks).
+`drivers/misc/driver_gameport.c` - `gameport` + `gameporttest`（模拟摇杆）。
 
-## Infrared
+## 红外线
 
-`drivers/misc/driver_ir.c` - `ir` + `irtest` (raw pulse capture and
-decode).
+`drivers/misc/driver_ir.c` - `ir` + `irtest`（原始脉冲捕获与解码）。

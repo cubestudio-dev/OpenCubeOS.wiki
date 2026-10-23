@@ -1,23 +1,25 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Wireless (Wi-Fi)
+> 语言：简体中文 ｜ [[Drivers-Wireless-EN|English]]
 
-## The layer
+# 无线（Wi-Fi）
 
-`drivers/wireless/driver_wireless.c` - the family core;
-`driver_ath.c` (Atheros), `driver_brcm.c` (Broadcom),
-`driver_iwlwifi.c` (Intel), `driver_rtlwifi.c` (Realtek) - the card
-families; SDIO-attached cards through the SD layer.
+## 层
 
-## Command
+`drivers/wireless/driver_wireless.c` - 系列核心；
+`driver_ath.c`（Atheros）、`driver_brcm.c`（Broadcom）、
+`driver_iwlwifi.c`（Intel）、`driver_rtlwifi.c`（Realtek）- 卡片系列；
+通过 SD 层连接的 SDIO 卡片。
+
+## 命令
 
 ```
 oc> wifi    (status / scan / test / sdio - the 802.11 families +
               the SDIO bus)
 ```
 
-## Honest state
+## 实际状态
 
-The layer covers status, scanning primitives and per-family probe
-paths; full association on real hardware depends on the card family
-(firmware handshake depth differs). In QEMU there is no Wi-Fi device
-model to attach - the commands report no-device and exit cleanly.
+该层涵盖状态、扫描原语和各系列的探测路径；
+真实硬件上的完整关联取决于卡片系列（固件握手深度不同）。
+在 QEMU 中没有可连接的 Wi-Fi 设备模型 -
+命令报告无设备并正常退出。

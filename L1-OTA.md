@@ -1,25 +1,27 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: OTA and A/B
+> 语言：简体中文 ｜ [[L1-OTA-EN|English]]
 
-## The two headers
+# L1 指南：OTA 与 A/B
 
-- `kernel/ota/ota_ab.h` (21 declarations): slot discovery, flags,
-  slot state, install-onto-slot, rollback - the numbered +7.
-- `kernel/ota/ota_update.h` (12 declarations): the chain - check,
-  download, verify (SHA256 + signature), install, set_boot,
-  get_status, rollback.
+## 两个头文件
 
-## The L1 mirror
+- `kernel/ota/ota_ab.h`（21 个声明）：槽位发现、标志、
+  槽位状态、安装到槽位、回滚 - 编号的 +7。
+- `kernel/ota/ota_update.h`（12 个声明）：链式操作 - 检查、
+  下载、验证（SHA256 + 签名）、安装、设置启动、
+  获取状态、回滚。
 
-`l1/l1_ext.h` mirrors the chain for module code:
-`l1_ext_check_update(_async)`, `l1_ext_update_check_pkg`,
-`l1_ext_update_download`, `l1_ext_update_verify`,
-`l1_ext_update_install`, `l1_ext_update_rollback`,
-`l1_ext_update_set_boot`, `l1_ext_update_get_status`.
+## L1 镜像
 
-## Using it from a module
+`l1/l1_ext.h` 为模块代码镜像了链式操作：
+`l1_ext_check_update(_async)`、`l1_ext_update_check_pkg`、
+`l1_ext_update_download`、`l1_ext_update_verify`、
+`l1_ext_update_install`、`l1_ext_update_rollback`、
+`l1_ext_update_set_boot`、`l1_ext_update_get_status`。
 
-The canonical flow (what the `update` command runs):
+## 从模块中使用
+
+标准流程（`update` 命令所运行的）：
 
 ```
 l1_ext_check_update(&info);            // manifest from /etc config
@@ -29,10 +31,10 @@ l1_ext_update_install(path, "B");      // inactive slot
 // next boot flips; l1_ext_update_rollback() flips back
 ```
 
-The `l1_ext_update_info_t.version[64]`/`changes[256]` mirror
-`ota_update_info_t` exactly (the 32->64 widening was a real bug:
-32 truncated the 44-char official version string).
+`l1_ext_update_info_t.version[64]`/`changes[256]`
+完全镜像了 `ota_update_info_t`（32 位到 64 位的扩展是一个真实 bug：
+32 位截断了 44 字符的官方版本字符串）。
 
-## In-guest tests
+## 客户机内测试
 
-`ab_partition_test`, the `update_*_test` battery, `checkupdate_test`.
+`ab_partition_test`、`update_*_test` 测试套件、`checkupdate_test`。

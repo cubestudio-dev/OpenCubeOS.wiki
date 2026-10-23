@@ -1,38 +1,27 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The driver model
+> 语言：简体中文 ｜ [[Architecture-Driver-Model-EN|English]]
 
-## Registration surfaces
+# 驱动模型
 
-Each family exposes an L1-registration API:
+## 注册接口面
 
-- `driver_block_register` + read/write/flush (+ set_ops) - block
-  devices, per-instance names (ata0, usda, nvme0...)
-- `driver_nic_register` + send/recv/link_status/get_mac
-- `driver_snd_register` + play/stop/set_rate/set_volume/get_caps
-- PCI: `driver_pci_find_class_exact/mask` for discovery
+每个家族都暴露了一个 L1 注册 API：
 
-A driver probes its bus (PCI IDs, USB descriptors, i2c addresses),
-claims the device, registers with its family, and from then on the
-family-level commands and the VFS/socket layers see it uniformly.
+- `driver_block_register` + 读/写/刷新 (+ set_ops) - 块设备，每个实例有名称（ata0、usda、nvme0...）
+- `driver_nic_register` + 发送/接收/链路状态/获取 MAC
+- `driver_snd_register` + 播放/停止/设置采样率/设置音量/获取能力
+- PCI：`driver_pci_find_class_exact/mask` 用于设备发现
 
-## The PCI core
+驱动程序探测其总线（PCI ID、USB 描述符、i2c 地址），声明设备，向其家族注册，从那时起，家族级命令和 VFS/套接字层就能统一地看到它。
 
-`drivers/pci/driver_pci.c` + pcie: config-space access, BAR decoding
-(`pcibars`), capabilities; MSI where devices use it. `lspci`,
-`pcidump`, `pcie` inspect from the shell.
+## PCI 核心
 
-## USB core
+`drivers/pci/driver_pci.c` + pcie：配置空间访问、BAR 解码（`pcibars`）、能力；MSI（当设备使用时）。`lspci`、`pcidump`、`pcie` 从 Shell 中检查。
 
-`drivers/usb/driver_usb.c` orchestrates four host-controller stacks
-(UHCI/OHCI/EHCI/xHCI) with device enumeration, hubs to
-USB_ENUM_DEPTH, and class drivers on top: MSC (mass storage), HID
-(keyboards/mice), serial, audio. DMA discipline: xHCI refuses
-above-4GiB addresses at probe and per-transfer.
+## USB 核心
 
-## Error-path discipline
+`drivers/usb/driver_usb.c` 协调四个主机控制器堆栈（UHCI/OHCI/EHCI/xHCI），包括设备枚举、最多到 USB_ENUM_DEPTH 层的集线器，以及上层的类驱动：MSC（大容量存储）、HID（键盘/鼠标）、串行、音频。DMA 规范：xHCI 在探测和每次传输时拒绝超过 4GiB 的地址。
 
-The audit history (BUG-0136..0238) made one thing non-negotiable: a
-device that lies (truncated table, stuck NAK, garbage response) must
-be met with a bounded, leak-free unwind. Every probe has a teardown
-path; every transfer validates its bounds. Bring-up manuals per
-family: [[Drivers-Index|../drivers/]].
+## 错误路径规范
+
+审计历史（BUG-0136..0238）让一件事变得不容协商：对于说谎的设备（截断的表、持续 NAK、垃圾响应），必须采用有界且无泄漏的回退机制。每个探测都有对应的清理路径；每次传输都会验证其边界。各家族的点亮手册：[[Drivers-Index|../drivers/]]。

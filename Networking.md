@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Networking
+> 语言：简体中文 ｜ [[Networking-EN|English]]
 
-A self-contained TCP/IP stack with everything from NIC drivers to an
-SSH server - no ported libc, no third-party code.
+# 网络
 
-## Bring-up
+一个自包含的 TCP/IP 协议栈，从网卡驱动到 SSH 服务器一应俱全——没有移植的 libc，也没有第三方代码。
+
+## 点亮
 
 ```
 oc> dhcp                  (request an address on nic0)
@@ -17,70 +18,52 @@ oc> tcpstats              (TCP counters + congestion state)
 oc> firewall              (stateful firewall rules)
 ```
 
-In QEMU the default `-device e1000` matches the e1000 driver
-out of the box:
+在 QEMU 中，默认的 `-device e1000` 能直接匹配 e1000 驱动：
 
 ```
 qemu-system-x86_64 -m 512 -cdrom opencube.iso \
     -netdev user,id=n1 -device e1000,netdev=n1
 ```
 
-## Supported NICs
+## 支持的网卡
 
-| Family | Cards | Driver |
+| 系列 | 卡片 | 驱动 |
 |--------|-------|--------|
 | Intel e1000 | e1000 (8254x) | `drivers/nic/driver_nic.c` |
-| Intel e1000e | 8257x ICH/PCH NICs | `driver_nic_e1000e.c` |
-| Intel igb | 82575/82576 (VFs included) | `driver_nic_igb.c` |
-| Intel ixgbe | 82598/82599 10 GbE | `driver_nic_ixgbe.c` |
-| Realtek rtl8139 | 8139/810x fast ethernet | `driver_nic_rtl8139.c` |
-| Realtek rtl8169 | 8168/8125/810x gigabit families | `driver_nic_rtl8169.c` |
-| Broadcom BCM57xx | 5708/5709/5714 era | `driver_nic_bcm57xx.c` |
+| Intel e1000e | 8257x ICH/PCH 网卡 | `driver_nic_e1000e.c` |
+| Intel igb | 82575/82576（含虚拟功能） | `driver_nic_igb.c` |
+| Intel ixgbe | 82598/82599 10 千兆以太网 | `driver_nic_ixgbe.c` |
+| Realtek rtl8139 | 8139/810x 快速以太网 | `driver_nic_rtl8139.c` |
+| Realtek rtl8169 | 8168/8125/810x 千兆系列 | `driver_nic_rtl8169.c` |
+| Broadcom BCM57xx | 5708/5709/5714 时代 | `driver_nic_bcm57xx.c` |
 
-## The stack
+## 协议栈
 
-ARP, IPv4, ICMP, UDP, DNS, TCP with congestion control
-(`net_tcp_cc.c`), a socket API for user programs, and a stateful
-firewall. Every layer is visible through commands: `arp`,
-`route`, `tcpstats`, `firewall`, `nicstat`.
+ARP、IPv4、ICMP、UDP、DNS、拥塞控制 TCP（`net_tcp_cc.c`）、面向用户程序的套接字 API，以及有状态防火墙。每一层都可通过命令查看：`arp`、`route`、`tcpstats`、`firewall`、`nicstat`。
 
-## HTTPS client (TLS 1.2 / 1.3)
+## HTTPS 客户端（TLS 1.2 / 1.3）
 
-`wget https://...` negotiates TLS with RSA and ECDHE key exchange,
-verifies X.509 chains (RFC 6125 hostname policy - IP-literal URLs
-have no reference identity), and rejects tampered certificates. The
-crypto core (AES, SHA-2 family, HMAC, RSA, NIST curves, Ed25519-style
-primitives) is the same code `cryptotest` validates with NIST vectors.
+`wget https://...` 通过 RSA 和 ECDHE 密钥交换协商 TLS，验证 X.509 链（RFC 6125 主机名策略——IP 字面 URL 无参考身份），并拒绝篡改的证书。加密核心（AES、SHA-2 家族、HMAC、RSA、NIST 曲线、Ed25519 风格原语）与 `cryptotest` 用 NIST 向量验证的代码相同。
 
-DH key exchange correctness and timing: `dhtest`.
+DH 密钥交换正确性与时序：`dhtest`。
 
-## SSH: client and server
+## SSH：客户端与服务器
 
-- **Client** (`ssh` command): connect, authenticate, run a remote
-  command - key exchange via curve25519-style primitives.
-- **Server** (`sshd`): a real SSH server *inside the guest*. Host and
-  client keys live on the /etc volume (`host_keygen_etc` seeds them);
-  authorized keys are managed there too. From your host:
+- **客户端**（`ssh` 命令）：连接、认证、运行远程命令——通过 curve25519 风格原语进行密钥交换。
+- **服务器**（`sshd`）：一个真正在客户机内部的 SSH 服务器。主机和客户端密钥存储在 /etc 卷上（`host_keygen_etc` 为其生成）；授权密钥也在那里管理。从你的主机：
 
   ```
   ssh -p <port> root@localhost     (forward a QEMU port to try it)
   ```
 
-  The E2E suite exercises a full paramiko login round-trip against
-  the in-guest sshd.
+  端到端测试套件对客户机内的 sshd 执行完整的 paramiko 登录往返测试。
 
 ## DNS
 
-`dns <name>` resolves through the configured resolver (QEMU's
-user-mode stack forwards to the host). Cached entries are visible
-through the network stats commands.
+`dns <name>` 通过配置的解析器解析（QEMU 的用户模式栈会转发到主机）。缓存的条目可通过网络统计命令查看。
 
-## What is not there (honest list)
+## 缺失功能（诚实清单）
 
-- IPv6 is not implemented.
-- Wi-Fi association: the wireless stack (`wifi` command) covers
-  status/scan/test across the ath/brcm/iwlwifi/rtlwifi families and
-  the SDIO bus - full association on real hardware depends on the
-  card family; in QEMU there is no Wi-Fi device model to attach.
-- NAT traversal/port forwarding are QEMU user-mode properties, not
-  kernel features.
+- 未实现 IPv6。
+- Wi-Fi 关联：无线栈（`wifi` 命令）覆盖 ath/brcm/iwlwifi/rtlwifi 系列和 SDIO 总线上的状态/扫描/测试——真实硬件上的完整关联取决于网卡系列；在 QEMU 中没有可附加的 Wi-Fi 设备模型。
+- NAT 穿越/端口转发是 QEMU 用户模式的特性，而非内核功能。

@@ -1,19 +1,21 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: writing a module, end to end
+> 语言：简体中文 ｜ [[L1-Writing-Modules-EN|English]]
 
-A complete walk: source -> surface calls -> load -> run.
+# L1 指南：从零写一个模块
 
-## Step 1 - pick your loading path
+完整流程：源码 → 接口调用 → 加载 → 运行。
 
-| Path | When | How |
+## 步骤 1 - 选择你的加载路径
+
+| 路径 | 何时 | 如何 |
 |------|------|-----|
-| Compiled-in | your module ships with a kernel build | compile in, call your init from kmain or a shell built-in |
-| Shared object | deploy without rebuilding | build a .so, load through the ld.so surface |
-| Embedded tool | ship an ELF payload | `tool_register(name, elf, size)` then `run name` |
+| 编译进内核 | 你的模块随内核构建一同发布 | 编译进内核，从 kmain 或内置 Shell 调用你的初始化函数 |
+| 共享对象 | 无需重建内核即可部署 | 构建 .so 文件，通过 ld.so 接口面加载 |
+| 嵌入式工具 | 发送 ELF 载荷 | `tool_register(name, elf, size)` 然后 `run name` |
 
-## Step 2 - the surface you build on
+## 步骤 2 - 你所构建的接口面
 
-For a module with a shell command and some work:
+对于一个带有 Shell 命令和部分功能的模块：
 
 ```
 #include "l1_ext.h"          /* shell bridge, config, ... */
@@ -30,30 +32,25 @@ void mymod_init(void) {
 }
 ```
 
-For UI: add `tui_menu_register` / `tui_page_register`. For storage:
-`driver_block_register`. See the family pages.
+对于 UI：添加 `tui_menu_register` / `tui_page_register`。对于存储：
+`driver_block_register`。参见各接口面页面。
 
-## Step 3 - build
+## 步骤 3 - 构建
 
-- Compiled-in: your .c lands in the matching tree directory; the
-  Makefile picks it up by wildcard; register from `mymod_init`.
-- Shared object: build an ELF .so against the surface headers, then
-  in-guest (or from your loader) `so_load(name, flags)` +
-  `symbol_resolve`/`dlsym_impl` for the init symbol - the full
-  mechanics in solib-loader.md.
+- 编译进内核：你的 .c 文件放入对应的目录树；Makefile 通过通配符自动拾取；从 `mymod_init` 注册。
+- 共享对象：针对接口面头文件构建 ELF .so，然后在客户机内（或从你的加载器中）执行 `so_load(name, flags)` +
+  `symbol_resolve`/`dlsym_impl` 获取初始化符号 - 完整机制参见
+  solib-loader.md。
 
-## Step 4 - test it
+## 步骤 4 - 测试
 
-- `run <yourprog>` / invoke your command; check `help -w` shows your
-  tag.
-- The full bar from CONTRIBUTING.md: the
-  build stays 0-warning, the regression suite still passes 28/28,
-  the command count baseline grows by exactly your commands.
-- `l1test` and `l1_ext_self_test()` exercise the surface itself.
+- `run <yourprog>` / 调用你的命令；检查 `help -w` 是否显示你的标签。
+- 完整的检查条目来自 CONTRIBUTING.md：构建保持 0 警告，回归测试仍通过 28/28，
+  命令计数基线正好增加你的命令数。
+- `l1test` 和 `l1_ext_self_test()` 测试接口面本身。
 
-## Rules of the road
+## 规则须知
 
-- ASCII strings only for everything the system prints.
-- Bounded tables get named limit constants + loud refusal.
-- The docs: your command pages regenerate via `make api-docs`; the
-  manual chapter for your domain is part of the PR.
+- 系统输出的所有内容仅使用 ASCII 字符串。
+- 有界表格需命名限制常量 + 明确拒绝越界。
+- 文档：你的命令页面通过 `make api-docs` 自动生成；你所属领域的手册章节是 PR 的一部分。

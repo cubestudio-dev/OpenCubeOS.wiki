@@ -1,41 +1,39 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Open Cube OS documentation
+> 语言：简体中文 ｜ [[Home-EN|English]]
 
-Welcome to the documentation center for Open Cube OS - the
-from-scratch x86_64 kernel with the `oc>` recovery shell.
+# Open Cube OS 文档
 
-Everything here is written against the real tree: command counts,
-interface tables and line statistics are machine-generated
-(`make api-docs` -> `docs/data/*.json`), and the manual pages cite
-the file that implements what they describe.
+欢迎使用 Open Cube OS 文档中心 - 这是一套从头编写的 x86_64 内核，带有 `oc>` 恢复 Shell。
 
-## Start here
+所有内容均基于真实代码库编写：命令计数、接口表和行统计均为机器生成（`make api-docs` -> `docs/data/*.json`），且手册页引用了实现其描述内容的文件。
 
-- New to the system: Getting started
-- Want to build it: Development environment
-    then BUILDING.md
-- Want to extend it: L1 extension overview
-- Architecture questions: ARCHITECTURE.md then
-    the deep dives under [[Architecture-Guide|arch/]]
-- Something broke: Troubleshooting
+## 从这里开始
 
-## The library
+- 系统新手：快速上手
+- 想要构建：开发环境
+    然后 BUILDING.md
+- 想要扩展：L1 扩展指南
+- 架构问题：Open Cube OS 架构 然后
+    查看 [[Architecture-Guide|arch/]] 下的深度解析
+- 遇到问题：故障排查
 
-| Section | Contents |
+## 文档库
+
+| 章节 | 内容 |
 |---------|----------|
-| [[User-Manual|manual/]] | User manual: boot, shell, files, network, TUI, OTA, recovery + all 233 command pages |
-| [[Developer-Handbook|dev/]] | Developer handbook: environment, build, QEMU, debugging, tests, PR bar, portability, style |
-| [[Architecture-Guide|arch/]] | Architecture deep dives: boot flow, memory, scheduler, interrupts, ring 3, VFS, network, drivers, TUI |
-| [[L1-Overview|l1/]] | L1 extension guide: the surface, driver families, writing modules, the solib loader |
-| [[Drivers-Index|drivers/]] | Driver bring-up manuals: 16 families |
-| [[Troubleshooting-Index|troubleshooting/]] | Error catalogues and QEMU debugging |
-| [[Internals-Index|internals/]] | Subsystem internals: watchdog, klog, health, crash dump, crypto seeding, OTA/A-B |
-| [[Release-Index|release/]] | Release engineering: process SOP, versioning, website + wiki sync |
+| [[User-Manual|manual/]] | 用户手册：启动、Shell、文件、网络、TUI、OTA、恢复 + 全部 233 条命令页面 |
+| [[Developer-Handbook|dev/]] | 开发者手册：环境、构建、QEMU、调试、测试、PR 规范、可移植性、风格 |
+| [[Architecture-Guide|arch/]] | 架构深度解析：启动流程、内存、调度器、中断、Ring 3、VFS、网络、驱动、TUI |
+| [[L1-Overview|l1/]] | L1 扩展指南：接口面、驱动家族、编写模块、共享对象加载器 |
+| [[Drivers-Index|drivers/]] | 驱动点亮手册：16 个家族 |
+| [[Troubleshooting-Index|troubleshooting/]] | 错误目录和 QEMU 调试 |
+| [[Internals-Index|internals/]] | 子系统内部机制：看门狗、klog、健康监控、崩溃转储、加密核心、OTA/A-B |
+| [[Release-Index|release/]] | 发布工程：流程 SOP、版本号、官网 + Wiki 同步 |
 
-## Quick facts
+## 快速数据
 
-- 233 shell commands (`help -a` in the guest)
-- 162 numbered L1 extension interfaces (INTERFACES.md)
-- 53 syscalls (`kernel/core/core_syscall.h`)
-- 140,672 lines of original source
-- Apache 2.0, every file SPDX-tagged
+- 233 条 Shell 命令（在访客系统中运行 `help -a`）
+- 162 个编号的 L1 扩展接口（INTERFACES.md）
+- 53 个系统调用（`kernel/core/core_syscall.h`）
+- 140,672 行原始源代码
+- Apache 2.0 许可，每个文件均带有 SPDX 标签

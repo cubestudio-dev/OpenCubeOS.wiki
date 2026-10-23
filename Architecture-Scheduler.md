@@ -1,33 +1,20 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Process scheduling
+> 语言：简体中文 ｜ [[Architecture-Scheduler-EN|English]]
 
-## The model
+# 进程调度
 
-`kernel/core/core_sched.{c,h}`: preemptive, priority-based with
-time-slice round-robin inside a priority level. Task control blocks
-carry state, priority, slices, and the saved frame; the context
-switch (`arch/x86_64/arch_context_switch.S`) is ABI-probe-verified
-(SysV 16-byte stack alignment at the dispatch call - BUG-0137).
+## 模型
 
-## Ticks
+`kernel/core/core_sched.{c,h}`：采用抢占式、基于优先级的调度，同一优先级内采用时间片轮转。任务控制块（TCB）保存状态、优先级、时间片以及保存的帧；上下文切换（`arch/x86_64/arch_context_switch.S`）通过了 ABI 探测验证（在调度调用处保持 SysV 16 字节栈对齐 - BUG-0137）。
 
-The PIT fires IRQ0 at 100 Hz: tick counter, `g_boot_time_ms`, the
-soft-timer wheel, and the scheduler's preemption all hang off it.
-`sched`, `ps`, `nice`, `sleep`, `kill`, `spawn`, `multi` are the
-user-facing commands.
+## 节拍
 
-## Background tasks and the policy watchdog
+PIT 以 100 Hz 的频率触发 IRQ0：节拍计数器、`g_boot_time_ms`、软定时器轮以及调度器的抢占均依赖于此。`sched`、`ps`、`nice`、`sleep`、`kill`、`spawn`、`multi` 是面向用户的命令。
 
-Long-running work (`g6_test &`, spinners) runs as background tasks.
-The watchdog subsystem (`kernel/core/core_watchdog.c`) adds monitored
-slots: a task that must feed its slot and stops doing so is killed -
-with the reason logged - while the kernel itself stays alive. The
-hardware watchdogs (TCO/WDAT) protect the whole machine instead: see
-internals/watchdog.md.
+## 后台任务与策略看门狗
 
-## Signals and processes
+长时间运行的工作（`g6_test &`、自旋任务）作为后台任务运行。看门狗子系统（`kernel/core/core_watchdog.c`）添加了监控槽位：必须为其槽位"喂狗"的任务若停止执行，则会被终止并记录原因，同时内核本身保持存活。硬件看门狗（TCO/WDAT）则保护整个机器：参见 内部机制：看门狗子系统。
 
-Ring-3 processes get signals through the syscall interface; the user
-test programs (`run signal_test`, `run fork_test`, `run exec_test`,
-`run pipe_test`, `run select_test`) demonstrate the full Unix-shaped
-process model: fork, exec, pipes, select, mmap.
+## 信号与进程
+
+Ring-3 进程通过系统调用接口接收信号；用户测试程序（`run signal_test`、`run fork_test`、`run exec_test`、`run pipe_test`、`run select_test`）展示了完整的 Unix 风格进程模型：fork、exec、管道、select、mmap。

@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
+> 语言：简体中文 ｜ [[Drivers-PCI-EN|English]]
+
 # PCI / PCI Express
 
-## The core
+## 核心
 
-`drivers/pci/driver_pci.c` + `driver_pcie.c`: config-space access
-(type 0/1), BAR decoding, bridge handling, capabilities, MSI where
-devices use it.
+`drivers/pci/driver_pci.c` + `driver_pcie.c`：配置空间访问
+（类型 0/1）、BAR 解码、桥接处理、功能、以及设备使用 MSI 的情况。
 
-## Discovery from L1
+## L1 层发现
 
-`driver_pci_find_class_exact` / `driver_pci_find_class_mask` - the
-numbered surface every family init consumes (AHCI/NVMe/NIC/sound
-inits take the pci_dev).
+`driver_pci_find_class_exact` / `driver_pci_find_class_mask` - 各个
+家族初始化所使用的编号接口面（AHCI/NVMe/NIC/声卡初始化会接收 pci_dev）。
 
-## Commands
+## 命令
 
 ```
 oc> lspci           (device list)
@@ -23,10 +23,8 @@ oc> pcie            (PCIe capabilities/links)
 oc> msitest         (MSI paths)
 ```
 
-## Bring-up notes
+## 点亮笔记
 
-- QEMU q35 exposes a richer PCIe topology than the default i440fx -
-  both are supported; hotplug ports behave through the normal probe
-  path.
-- 64-bit BARs: high-word reads are validated (an xHCI probe refusal
-  path exercises exactly this).
+- QEMU q35 暴露的 PCIe 拓扑比默认的 i440fx 更丰富 - 两者都受支持；
+  热插拔端口通过常规的探测路径工作。
+- 64 位 BAR：高位字读取会被验证（一个 xHCI 探测拒绝路径恰好测试了这一点）。

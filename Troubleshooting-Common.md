@@ -1,37 +1,39 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Common errors and their fixes
+> 语言：简体中文 ｜ [[Troubleshooting-Common-EN|English]]
 
-## Build
+# 常见错误与修复
 
-| Symptom | Cause | Fix |
+## 构建
+
+| 症状 | 原因 | 修复方法 |
 |---------|-------|-----|
-| `grub-mkimage: cannot open ... unicode.pf2` | font lives in `grub-common` | install it / point OC_TOOLS at a tree with `usr/share/grub/unicode.pf2` |
-| `src-zip: not a git checkout` | no git metadata | build from a clone or use `make dist` |
-| `error: operand size mismatch for 'setc'` | pre-fix tree on new GAS | update past commit fc4e5a5 (u8 flag) |
-| packed-member warnings on new GCC | pre-fix tree | update past fc4e5a5 (packed tag types) |
-| `embed_grub: missing /usr/usr/lib/grub...` | pre-fix script | update past fc4e5a5 (dual-layout probe) |
+| `grub-mkimage: cannot open ... unicode.pf2` | 字体文件位于 `grub-common` 中 | 安装它 / 将 OC_TOOLS 指向包含 `usr/share/grub/unicode.pf2` 的目录树 |
+| `src-zip: not a git checkout` | 没有 git 元数据 | 从克隆版本构建或使用 `make dist` |
+| `error: operand size mismatch for 'setc'` | 新版 GAS 上的前缀树 | 更新到 fc4e5a5 提交之后（u8 标志） |
+| 新版 GCC 上的 packed-member 警告 | 前缀树 | 更新到 fc4e5a5 提交之后（packed 标记类型） |
+| `embed_grub: missing /usr/usr/lib/grub...` | 前缀脚本 | 更新到 fc4e5a5 提交之后（双布局探测） |
 
-## Boot
+## 启动
 
-| Symptom | Meaning | Next step |
+| 症状 | 含义 | 下一步 |
 |---------|---------|-----------|
-| No `multiboot2 handshake OK` | GRUB didn't hand off a valid mbi | check the ISO booted the right entry; capture serial |
-| Boot stops at a non-OK line | that subsystem failed | the file implementing it - read its init error path |
-| Triple-fault/reset loop | early exception before the dump path works | `-d int,cpu_reset -D qemu.log` + gdb via `-s -S` |
-| GRUB menu boots wrong slot | stale A/B flag | force the other slot from the menu, then `update rollback` |
+| 没有 `multiboot2 handshake OK` | GRUB 没有传递有效的 mbi | 检查 ISO 是否启动了正确的条目；捕获串口输出 |
+| 启动停在非 OK 行 | 该子系统失败 | 实现它的文件 - 阅读其初始化错误路径 |
+| 三重故障/复位循环 | 在转储路径工作前出现早期异常 | `-d int,cpu_reset -D qemu.log` + 通过 `-s -S` 使用 gdb |
+| GRUB 菜单启动了错误的槽位 | 过期的 A/B 标志 | 从菜单强制选择另一个槽位，然后执行 `update rollback` |
 
-## Runtime
+## 运行时
 
-| Symptom | Meaning | Next step |
+| 症状 | 含义 | 下一步 |
 |---------|---------|-----------|
-| `mount` refuses a valid FAT32 volume | BPB check failed | `fatstat <dev>` shows the parsed BPB; wrong device? |
-| NIC silent | driver didn't bind | `lspci` + the family command (`e1000`...) |
-| TCP connects then stalls | checksum/refactor regression | `tcpstats`, `tcptest` |
-| `usda` missing | USB MSC didn't bind | `usb`, `usb_storage_test` |
-| fsck reports dirty after clean unmount | FSINFO/FAT mirror regression | report it - this class is a bug |
+| `mount` 拒绝有效的 FAT32 卷 | BPB 检查失败 | `fatstat <dev>` 显示解析的 BPB；设备错误？ |
+| 网卡静默 | 驱动未绑定 | `lspci` + 家族命令（`e1000`...） |
+| TCP 连接后停滞 | 校验和/重构回归 | `tcpstats`, `tcptest` |
+| `usda` 缺失 | USB MSC 未绑定 | `usb`, `usb_storage_test` |
+| fsck 报告在干净卸载后仍为脏 | FSINFO/FAT 镜像回归 | 报告此问题 - 这属于一类错误 |
 
-## Testing
+## 测试
 
-- SSH E2E needs the seeded /etc volume (`host_keygen_etc`).
-- HTTPS E2E needs the reference server reachable.
-- The regression suite needs pexpect; the SSH suite paramiko.
+- SSH E2E 需要预置的 /etc 卷（`host_keygen_etc`）。
+- HTTPS E2E 需要可访问的参考服务器。
+- 回归测试套件需要 pexpect；SSH 套件需要 paramiko。

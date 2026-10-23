@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Internals: the health monitor
+> 语言：简体中文 ｜ [[Internals-Health-EN|English]]
 
-`kernel/core/core_health.{c,h}` - 8 declarations; the numbered 5:
+# 内部机制：健康监控
+
+`kernel/core/core_health.{c,h}` - 8 个声明；编号为 5 的：
 
 ```
 health_get_cpu(out)
@@ -11,27 +13,21 @@ health_get_io(out)
 health_export(path)
 ```
 
-## What the metrics see
+## 指标监控内容
 
-- **CPU**: per-core busy accounting over a 1 s window - three
-  spinner tasks measurably pin the core (100% observed live; >= 90%
-  sustained across 10 consecutive samples is the alarm threshold).
-- **Memory**: PMM/heap state.
-- **Tasks**: process table census.
-- **IO**: block/net counters.
+- **CPU**：每个核心在 1 秒窗口内的忙碌度统计 - 三个自旋任务会明显占用核心（实时观测到 100%；连续 10 次采样中维持 >= 90% 即为告警阈值）。
+- **内存**：PMM/堆状态。
+- **任务**：进程表普查。
+- **IO**：块设备/网络计数器。
 
-## Alarms
+## 告警
 
-Threshold crossings write to the kernel log: `CPU-LOCKED` when a
-core stays pinned (the E2E S11 runs 3 spinners and asserts the alarm
-while the kernel responds), memory pressure, IO stall.
+阈值越界时会写入内核日志：当某个核心持续被占用时写入 `CPU-LOCKED`（E2E S11 运行 3 个自旋任务并在内核响应时触发告警），内存压力，IO 阻塞。
 
-## Export
+## 导出
 
-`health export` writes valid JSON to `/var/log/health.json` (386-389
-bytes of the standard metric set in the E2E) - parseable by any
-monitoring tool, including from the /etc volume after a reboot.
+`health export` 会将有效的 JSON 写入 `/var/log/health.json`（E2E 中标准指标集的 386-389 字节）- 任何监控工具都可解析，包括重启后从 /etc 卷解析。
 
-## Commands
+## 命令
 
-`health` (summary), `health watch` (1 s live), `health export`.
+`health`（摘要），`health watch`（实时 1 秒），`health export`。

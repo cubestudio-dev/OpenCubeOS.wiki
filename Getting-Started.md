@@ -1,25 +1,25 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Getting started
+> 语言：简体中文 ｜ [[Getting-Started-EN|English]]
 
-From zero to an `oc>` prompt in five minutes.
+# 快速上手
 
-## 1. Download
+五分钟内从零到 `oc>` 提示符。
 
-Grab the current release ISO from the
-[downloads page](https://cubestudio-dev.github.io/OpenCubeOS/) or the
-[GitHub releases](https://github.com/cubestudio-dev/OpenCubeOS/releases):
+## 1. 下载
 
-- `opencube-<version>.iso` - hybrid BIOS+UEFI bootable image
-  (about 12 MiB)
+从[下载页面](https://cubestudio-dev.github.io/OpenCubeOS/)或
+[GitHub 发布页](https://github.com/cubestudio-dev/OpenCubeOS/releases)获取当前发布的 ISO：
 
-Verify the SHA256 against the value printed on the download page and
-in the release note:
+- `opencube-<version>.iso` - 支持 BIOS+UEFI 混合启动的镜像
+  (约 12 MiB)
+
+对照下载页面和发布说明中打印的 SHA256 值进行验证：
 
 ```
 sha256sum opencube-<version>.iso
 ```
 
-## 2. Boot it in QEMU
+## 2. 在 QEMU 中启动
 
 ```
 qemu-system-x86_64 -m 512 -cdrom opencube-<version>.iso \
@@ -27,17 +27,14 @@ qemu-system-x86_64 -m 512 -cdrom opencube-<version>.iso \
     -serial mon:stdio
 ```
 
-What you will see:
+你将看到：
 
-1. The GRUB menu: *Open Cube OS (slot ISO)* plus force-slot entries
-   (A / B) - see boot-modes. It auto-boots in 5 s.
-2. The kernel boot log: one `OK` line per subsystem as it comes up
-   (multiboot2 handshake, long mode, framebuffer, IDT, PIT, keyboard,
-   serial, PMM, VMM, heap, drivers, VFS, network, shell).
-3. The banner: `Open Cube OS <version> ready. Type 'help' for commands.`
-4. The prompt: `oc> `
+1. GRUB 菜单：*Open Cube OS (slot ISO)* 加上强制槽位条目（A / B）- 参见 boot-modes。它会在 5 秒后自动启动。
+2. 内核启动日志：子系统每启动完成一行 `OK`（multiboot2 握手、长模式、帧缓冲、IDT、PIT、键盘、串口、PMM、VMM、堆、驱动、VFS、网络、Shell）。
+3. 横幅：`Open Cube OS <version> ready. Type 'help' for commands.`
+4. 提示符：`oc> `
 
-UEFI instead of legacy BIOS:
+使用 UEFI 而非传统 BIOS：
 
 ```
 qemu-system-x86_64 -m 512 -machine q35 \
@@ -45,7 +42,7 @@ qemu-system-x86_64 -m 512 -machine q35 \
     -cdrom opencube-<version>.iso -display none -serial mon:stdio
 ```
 
-## 3. First commands
+## 3. 首个命令
 
 ```
 oc> help              (short command list)
@@ -61,23 +58,18 @@ oc> health            (CPU / memory / tasks / IO at a glance)
 oc> dmesg             (kernel ring buffer)
 ```
 
-The full reference with every command on its own page:
-commands.
+包含每条命令的完整参考文档：
+commands。
 
-## 4. Keyboard
+## 4. 键盘
 
-- The shell line editor supports history (up/down), `Ctrl+U` line kill,
-  and editing within the line.
-- On real hardware a PS/2 keyboard is driven directly; over serial
-  (COM1) every keystroke you type into `-serial mon:stdio` lands in the
-  same input queue.
-- The TUI layer (`tui` command) is keyboard-driven: menus, forms and
-  the desktop launcher - see tui-guide.
+- Shell 行编辑器支持历史记录（上下键）、`Ctrl+U` 行删除和行内编辑。
+- 在真实硬件上，PS/2 键盘直接驱动；通过串口（COM1）输入到 `-serial mon:stdio` 的每个按键都会进入同一个输入队列。
+- TUI 层（`tui` 命令）是键盘驱动的：菜单、表单和桌面启动器 - 参见 tui-guide。
 
-## 5. Files
+## 5. 文件
 
-The boot system ships a `ramfs` (in-memory filesystem). Files you
-create vanish on reboot unless you put them on a mounted volume:
+启动系统自带一个 `ramfs`（内存文件系统）。你创建的文件在重启后会消失，除非将它们放在已挂载的卷上：
 
 ```
 oc> dskstat                    (list devices: ata0, usda..., nvme0...)
@@ -87,16 +79,13 @@ oc> write /mnt/hello.txt "hi"  (a persistent file)
 oc> cat /mnt/hello.txt
 ```
 
-The `/etc` volume is a small persistent FAT32 image the system mounts
-automatically when present - it carries `opencube.conf`, SSH host
-keys, the kernel log and crash dumps.
+`/etc` 卷是一个小的持久化 FAT32 镜像，系统在存在时会自动挂载 - 它包含 `opencube.conf`、SSH 主机密钥、内核日志和崩溃转储。
 
-## 6. Where to go next
+## 6. 下一步去哪
 
-- shell-basics - pipes, redirection, env, aliases,
-  scripting
-- network - the full networking walk-through
-- boot-modes - A/B slots and what the GRUB menu does
-- update-ota - updating a running system
-- recovery - the WinRE-style recovery workflow
-- Building from source: ../dev/build.md
+- shell-basics - 管道、重定向、环境变量、别名、脚本
+- network - 完整的网络使用指南
+- boot-modes - A/B 槽位和 GRUB 菜单功能
+- update-ota - 更新运行中的系统
+- recovery - WinRE 风格的恢复工作流
+- 从源码构建：../dev/build.md

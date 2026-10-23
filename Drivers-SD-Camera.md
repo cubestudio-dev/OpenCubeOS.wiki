@@ -1,21 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# SD and cameras
+> 语言：简体中文 ｜ [[Drivers-SD-Camera-EN|English]]
+
+# SD 卡与摄像头
 
 ## SD/SDHCI
 
-`drivers/sd/driver_sdhci.c` - the host controller family; cards
-appear as block instances (`sd0`). Board-specific on real hardware.
+`drivers/sd/driver_sdhci.c` - 主控制器系列；卡以块实例（`sd0`）形式出现。在实际硬件上，此部分为板卡特定实现。
 
-## Cameras (UVC + MJPEG)
+## 摄像头（UVC + MJPEG）
 
-`drivers/camera/driver_camera.c` + `driver_camera_uvc.c` (the USB
-Video Class) + `lib_mjpeg.c` (the decoder).
+`drivers/camera/driver_camera.c` + `driver_camera_uvc.c`（USB 视频类）+ `lib_mjpeg.c`（解码器）。
 
 ```
 oc> uvc        (UVC device status)
 oc> uvctest    (frame capture test)
 ```
 
-Frames decode through the in-tree MJPEG decoder - ISO endpoints
-zero-pad tails (no OOB reads), and the capture path is
-`usb_camera_test`-gated.
+帧通过树内 MJPEG 解码器解码 - ISO 末端填充零填充（无 OOB 读取），且捕获路径由 `usb_camera_test` 控制。

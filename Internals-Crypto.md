@@ -1,31 +1,29 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Internals: entropy and the crypto core
+> 语言：简体中文 ｜ [[Internals-Crypto-EN|English]]
 
-`kernel/crypto/crypto_core.c` - the RNG and the hash/MAC/AEAD
-primitives the protocols build on.
+# 内部机制：熵与加密核心
 
-## Seeding
+`kernel/crypto/crypto_core.c` - RNG 以及协议所构建的哈希/MAC/AEAD 原语。
 
-HMAC_DRBG (NIST SP 800-90A) over HMAC-SHA-256, seeded from:
+## 种子
 
-- **RDRAND** (CPU entropy - CPUID-checked),
-- **RDTSC**, re-mixed after EVERY generate call, so a partial state
-  compromise cannot persist.
+基于 HMAC-SHA-256 的 HMAC_DRBG (NIST SP 800-90A)，种子来源：
 
-(The rdrand wrapper's `setc` flag is the u8/"=q" inline-asm that the
-stricter CI assembler forced into correctness - portability note in
-../dev/portability.md.)
+- **RDRAND**（CPU 熵 - 通过 CPUID 验证），
+- **RDTSC**，每次生成调用后重新混合，因此部分状态
+  攻击无法持久。
 
-## The primitive families
+（rdrand 包装器的 `setc` 标志是更严格的 CI 汇编程序强制修正的正确性 - 可移植性说明参见 ../dev/portability.md。）
 
-- AES, SHA-2 family, HMAC - NIST-vector validated (`cryptotest`).
-- RSA, NIST curves, curve25519-style, Ed25519-style - the TLS/SSH
-  key exchanges (`dhtest` times + verifies the group-14 modexp).
-- AEAD (GCM), X.509 parsing + chain verification (RFC 6125 policy).
+## 原语族
 
-## The audit trail that shaped it
+- AES、SHA-2 族、HMAC - NIST 向量验证（`cryptotest`）。
+- RSA、NIST 曲线、curve25519 风格、Ed25519 风格 - TLS/SSH
+  密钥交换（`dhtest` 计时并验证 group-14 模幂）。
+- AEAD (GCM)、X.509 解析 + 链验证（RFC 6125 策略）。
 
-The old LCG was replaced (repetition visible to an observer); the
-TCP RX checksum chain bug (double complement) and the TLS
-mid-handshake hostname bug are the two famous crypto-adjacent fixes
-- both regression-tested now.
+## 形成它的审计轨迹
+
+旧的 LCG 已被替换（对观察者可见重复）；TCP RX 校验和链错误（双补码）和 TLS
+握手中途主机名错误是两个著名的加密相关修复
+- 现在都已通过回归测试。

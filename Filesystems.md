@@ -1,23 +1,25 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Filesystems and storage
+> 语言：简体中文 ｜ [[Filesystems-EN|English]]
 
-## The VFS
+# 文件系统与存储
 
-All file access goes through one VFS (`fs/fs_vfs.c`): a uniform
-open/read/write/seek/close/stat/mkdir/rmdir/readdir/lookup API over
-pluggable filesystem types. Paths walk the global node tree and cross
-mount points transparently. Per-filesystem case sensitivity, enforced
-permission bits, and 64-bit seek offsets are real VFS behaviours.
+## VFS
 
-## Filesystem types
+所有文件访问都通过一个 VFS（`fs/fs_vfs.c`）进行：这是一个统一的
+open/read/write/seek/close/stat/mkdir/rmdir/readdir/lookup API，支持
+可插拔的文件系统类型。路径遍历全局节点树并透明地跨越
+挂载点。每个文件系统的大小写敏感性、强制权限位和
+64 位寻址偏移量都是真实的 VFS 行为。
 
-| Type | Read | Write | Where it lives |
+## 文件系统类型
+
+| 类型 | 读取 | 写入 | 存储位置 |
 |------|------|-------|----------------|
-| ramfs | yes | yes | memory (volatile) - the default root |
-| FAT32 | yes | yes | any block device; LFN supported |
-| exFAT | yes | yes | any block device |
-| ext4 | yes | yes | any block device (extent-based) |
-| /etc volume | yes | yes | a small FAT32 image mounted at /etc |
+| ramfs | 是 | 是 | 内存（易失）- 默认根文件系统 |
+| FAT32 | 是 | 是 | 任何块设备；支持长文件名 |
+| exFAT | 是 | 是 | 任何块设备 |
+| ext4 | 是 | 是 | 任何块设备（基于扩展） |
+| /etc 卷 | 是 | 是 | 挂载在 /etc 的小型 FAT32 镜像 |
 
 ```
 oc> dskstat                     (list block devices)
@@ -28,12 +30,12 @@ oc> fatmount ata0 /mnt          (mount FAT32)
 oc> mount                       (list mounts; umount unmounts)
 ```
 
-Formatting is destructive - every `mkfs.*` requires the literal
-`confirm` argument so a stray Enter does not erase a disk.
+格式化是破坏性操作 - 每个 `mkfs.*` 都需要字面意义的
+`confirm` 参数，以防意外的 Enter 键擦除磁盘。
 
-## The /etc volume
+## /etc 卷
 
-A 32 MiB FAT32 image holding the system's persistent state:
+一个 32 MiB 的 FAT32 镜像，保存系统的持久状态：
 
 ```
 opencube.conf     (key=value system configuration - see `config`)
@@ -42,31 +44,33 @@ kernel.log        (rotated kernel log - see [../internals/klog.md])
 crash dumps       (see recovery)
 ```
 
-Configuration reads/writes go through the `config` command and the
-L1 `l1_ext_config_*` interface family; the /etc volume is mounted
-automatically at boot when present.
+配置的读写通过 `config` 命令和
+L1 `l1_ext_config_*` 接口族进行；/etc 卷在启动时
+如果存在会自动挂载。
 
-## Block devices
+## 块设备
 
-The block layer names instances (`ata0`, `usda`, `nvme0`, `vdisk0`
-for virtio, `sd0` for SD) and provides partition scanning on top:
+块层为实例命名（`ata0`、`usda`、`nvme0`、`vdisk0`
+用于 virtio，`sd0` 用于 SD），并在其上提供
+分区扫描：
 
-- **ATA/ATAPI** PIO and bus-master DMA (PRDT alignment guaranteed by
-  the heap's 32-byte header block)
-- **AHCI** - SATA controllers
-- **NVMe** - PCIe SSDs
-- **virtio-blk** - the fast path under QEMU (`-device virtio-blk-pci`)
-- **USB MSC** - mass-storage sticks through any of the USB stacks
-- **SD/SDHCI** and **SCSI** (LSI 53C8xx family) controllers
+- **ATA/ATAPI** PIO 和总线主控 DMA（PRDT 对齐由
+  堆的 32 字节头块保证）
+- **AHCI** - SATA 控制器
+- **NVMe** - PCIe SSD
+- **virtio-blk** - QEMU 下的快速路径（`-device virtio-blk-pci`）
+- **USB MSC** - 通过任何 USB 栈的
+  大容量存储设备
+- **SD/SDHCI** 和 **SCSI**（LSI 53C8xx 系列）控制器
 
-## Partition tables
+## 分区表
 
-GPT and MBR (msdos) partition tables are scanned; partition devices
-appear alongside whole-disk devices. `fdisk`-style inspection plus
-per-partition mount is available - see the
-commands reference for the disk domain.
+扫描 GPT 和 MBR（msdos）分区表；分区设备
+与整盘设备一起出现。支持 `fdisk` 风格的检查
+和每个分区的挂载 - 请参阅磁盘域的
+命令参考。
 
-## File commands
+## 文件命令
 
 ```
 oc> ls /mnt
@@ -82,12 +86,12 @@ oc> fsck ata0                     (filesystem check)
 oc> fstest                        (VFS + per-fs self-test suite)
 ```
 
-## Limits worth knowing
+## 值得了解的限制
 
-- Long paths and file names: FAT32 LFN is fully supported including
-  alias generation with collision scanning and checksum/sequence
-  validation on read.
-- Dual-FAT mirror maintenance and FSINFO free-cluster hints are
-  maintained on FAT32; exFAT tracks the active FAT.
-- ramfs sparse holes read back as zeros.
-- `umount /` is refused; mount shadowing does not duplicate children.
+- 长路径和文件名：FAT32 LFN 完全支持，包括
+  生成带冲突扫描的别名，以及在读取时进行校验和/序列
+  验证。
+- FAT32 维护双 FAT 镜像和 FSINFO 空闲簇提示；
+  exFAT 跟踪活动的 FAT。
+- ramfs 稀疏空洞读回为零。
+- 拒绝 `umount /`；挂载阴影不会复制子项。

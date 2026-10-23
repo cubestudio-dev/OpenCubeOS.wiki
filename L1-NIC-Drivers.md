@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# L1 guide: NIC drivers
+> 语言：简体中文 ｜ [[L1-NIC-Drivers-EN|English]]
 
-## The surface
+# L1 指南：网卡驱动
 
-`drivers/nic/driver_nic.h` (34 declarations; the numbered 13):
+## 接口面
+
+`drivers/nic/driver_nic.h`（34 个声明；其中编号的 13 个）：
 
 ```
 driver_nic_register(name, ops, ctx)
@@ -13,19 +15,14 @@ driver_nic_link_status(dev)              -> link up/down
 driver_nic_get_mac(dev, out[6])
 ```
 
-Family inits: `driver_nic_e1000e_init`, `_igb_init`, `_ixgbe_init`,
-`_rtl8139_init`, `rtl8168_init`, `rtl8125_init`, `rtl810x_init`,
-`bcm57xx_init`.
+系列初始化函数：`driver_nic_e1000e_init`、`_igb_init`、`_ixgbe_init`、
+`_rtl8139_init`、`rtl8168_init`、`rtl8125_init`、`rtl810x_init`、
+`bcm57xx_init`。
 
-## What the stack expects
+## 协议栈期望
 
-Frames are raw Ethernet; the stack (`net/net_core.c`) owns ARP and
-above. RX can be polled or interrupt-driven per the ops you
-register. `ifconfig`, `nicstat`, the `*_test` commands observe.
+帧为原始以太网帧；协议栈（`net/net_core.c`）拥有 ARP 及以上的协议。RX 可根据你注册的操作选择轮询或中断驱动方式。`ifconfig`、`nicstat`、`*_test` 命令会观察这些操作。
 
-## The reference implementations
+## 参考实现
 
-Read one Intel (e1000e) and one Realtek (rtl8169-family) driver
-before writing yours: descriptor rings, link-state handling, and the
-error paths (bus-master disable, reset on timeout) are laid out
-differently but the contract is identical.
+在编写自己的驱动前，请阅读一个 Intel（e1000e）和一个 Realtek（rtl8169 系列）的驱动：描述符环、链路状态处理以及错误路径（总线主控禁用、超时重置）的布局方式不同，但契约是相同的。

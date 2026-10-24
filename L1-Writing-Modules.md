@@ -40,12 +40,12 @@ void mymod_init(void) {
 - 编译进内核：你的 .c 文件放入对应的目录树；Makefile 通过通配符自动拾取；从 `mymod_init` 注册。
 - 共享对象：针对接口面头文件构建 ELF .so，然后在客户机内（或从你的加载器中）执行 `so_load(name, flags)` +
   `symbol_resolve`/`dlsym_impl` 获取初始化符号 - 完整机制参见
-  solib-loader.md。
+  [[L1-Solib-Loader|solib-loader.md]]。
 
 ## 步骤 4 - 测试
 
 - `run <yourprog>` / 调用你的命令；检查 `help -w` 是否显示你的标签。
-- 完整的检查条目来自 CONTRIBUTING.md：构建保持 0 警告，回归测试仍通过 28/28，
+- 完整的检查条目来自 [[Contributing|CONTRIBUTING.md]]：构建保持 0 警告，回归测试仍通过 28/28，
   命令计数基线正好增加你的命令数。
 - `l1test` 和 `l1_ext_self_test()` 测试接口面本身。
 

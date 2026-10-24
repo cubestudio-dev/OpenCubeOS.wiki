@@ -13,7 +13,7 @@
 - **RDTSC**，每次生成调用后重新混合，因此部分状态
   攻击无法持久。
 
-（rdrand 包装器的 `setc` 标志是更严格的 CI 汇编程序强制修正的正确性 - 可移植性说明参见 ../dev/portability.md。）
+（rdrand 包装器的 `setc` 标志是更严格的 CI 汇编程序强制修正的正确性 - 可移植性说明参见 [[Portability|../dev/portability.md]]。）
 
 ## 原语族
 

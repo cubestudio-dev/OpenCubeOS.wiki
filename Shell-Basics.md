@@ -79,8 +79,8 @@ oc> help -w         (the same commands grouped by the work package
                      that introduced them)
 ```
 
-完整的索引参考（每命令一页）请见 commands/index.md。
+完整的索引参考（每命令一页）请见 [[Command-Reference|commands/index.md]]。
 
 ## 约定
 
-命令可跨版本新增，永不删除；已发布命令的名称和整体行为保持稳定（参见 ../CONTRIBUTING.md）。命令表容量为 256，目前已注册 233 个。
+命令可跨版本新增，永不删除；已发布命令的名称和整体行为保持稳定（参见 [[Contributing|../CONTRIBUTING.md]]）。命令表容量为 256，目前已注册 233 个。

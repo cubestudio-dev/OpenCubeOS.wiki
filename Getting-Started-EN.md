@@ -32,7 +32,7 @@ qemu-system-x86_64 -m 512 -cdrom opencube-<version>.iso \
 What you will see:
 
 1. The GRUB menu: *Open Cube OS (slot ISO)* plus force-slot entries
-   (A / B) - see boot-modes. It auto-boots in 5 s.
+   (A / B) - see [[Boot-Modes-EN|boot-modes]]. It auto-boots in 5 s.
 2. The kernel boot log: one `OK` line per subsystem as it comes up
    (multiboot2 handshake, long mode, framebuffer, IDT, PIT, keyboard,
    serial, PMM, VMM, heap, drivers, VFS, network, shell).
@@ -64,7 +64,7 @@ oc> dmesg             (kernel ring buffer)
 ```
 
 The full reference with every command on its own page:
-commands.
+[[Command-Reference-EN|commands]].
 
 ## 4. Keyboard
 
@@ -74,7 +74,7 @@ commands.
   (COM1) every keystroke you type into `-serial mon:stdio` lands in the
   same input queue.
 - The TUI layer (`tui` command) is keyboard-driven: menus, forms and
-  the desktop launcher - see tui-guide.
+  the desktop launcher - see [[TUI-Guide-EN|tui-guide]].
 
 ## 5. Files
 
@@ -95,10 +95,10 @@ keys, the kernel log and crash dumps.
 
 ## 6. Where to go next
 
-- shell-basics - pipes, redirection, env, aliases,
+- [[Shell-Basics-EN|shell-basics]] - pipes, redirection, env, aliases,
   scripting
-- network - the full networking walk-through
-- boot-modes - A/B slots and what the GRUB menu does
-- update-ota - updating a running system
-- recovery - the WinRE-style recovery workflow
-- Building from source: ../dev/build.md
+- [[Networking-EN|network]] - the full networking walk-through
+- [[Boot-Modes-EN|boot-modes]] - A/B slots and what the GRUB menu does
+- [[Update-and-OTA-EN|update-ota]] - updating a running system
+- [[Recovery-EN|recovery]] - the WinRE-style recovery workflow
+- Building from source: [[Build-System-EN|../dev/build.md]]

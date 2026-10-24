@@ -29,7 +29,7 @@ make test             # host unit tests
 make run-bios         # boot it
 ```
 
-如果这三项全部通过，你的环境就配置正确了。完整的变更标准请参见 CONTRIBUTING.md。
+如果这三项全部通过，你的环境就配置正确了。完整的变更标准请参见 [[Contributing|CONTRIBUTING.md]]。
 
 ## 仓库布局
 

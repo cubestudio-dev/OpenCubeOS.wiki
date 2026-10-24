@@ -54,7 +54,7 @@ asserts the second boot; S13 does the same through ACPI WDAT.
   handshake, certificate verification, body saved, close_notify.
 
 Both suites are release gates; see
-e2e-suites.md for their full mechanics.
+[[E2E-Suites-EN|e2e-suites.md]] for their full mechanics.
 
 ## Screenshots
 

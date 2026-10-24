@@ -32,6 +32,6 @@ application.
 - Certificate failures print the exact verification stage
   (chain/hostname/policy) - read the message; the trust model
   (un-anchored warns, mismatch is fatal for named hosts) is in
-  arch/network-stack.md.
+  [[Architecture-Network-EN|arch/network-stack.md]].
 - sshd needs the /etc volume seeded (`host_keygen_etc`) - the E2E
   suite's prerequisite.

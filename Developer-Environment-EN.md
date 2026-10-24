@@ -38,7 +38,7 @@ make run-bios         # boot it
 ```
 
 If all three pass, your environment is good. The full bar for a
-change is in CONTRIBUTING.md.
+change is in [[Contributing-EN|CONTRIBUTING.md]].
 
 ## Repository layout
 

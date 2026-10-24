@@ -31,7 +31,7 @@ running alongside.)
 - The editor uses the same line discipline as the shell line editor.
 - `tui` apps are reachable both from the desktop launcher and as
   individual commands - see the TUI domain in the
-  commands index.
+  [[Command-Reference-EN|commands index]].
 
 ## TUI commands
 
@@ -60,7 +60,7 @@ oc> lang             (language console switch)
 ```
 
 System strings remain ASCII by contract; the Chinese layer renders
-user content - see chinese-console.
+user content - see [[Chinese-Console-EN|chinese-console]].
 
 ## Extension surface
 
@@ -69,11 +69,11 @@ L1 modules can create TUI windows and widgets through
 panels, text). The TUI command bridge itself is the reference
 implementation: it enumerates the shell command table through the L1
 API and renders it as a launcher. Extension guide:
-../l1/tui-ext.md.
+[[L1-TUI-Extensions-EN|../l1/tui-ext.md]].
 
 ## Building without the TUI
 
 `make CONFIG_TUI=n` drops the TUI (and with `CONFIG_CHINESE=n` the
 Chinese layer) from the image - the boot then registers 216 commands
 (233 - 17). The off-path is real code with ASCII-equivalent routing,
-not a deleted feature. See ../dev/build.md.
+not a deleted feature. See [[Build-System-EN|../dev/build.md]].

@@ -39,9 +39,9 @@ oc> mount                       (list mounts; umount unmounts)
 
 ```
 opencube.conf     (key=value system configuration - see `config`)
-ssh host keys     (sshd identity - see network)
+ssh host keys     (sshd identity - see [[Networking|network]])
 kernel.log        (rotated kernel log - see [../internals/klog.md])
-crash dumps       (see recovery)
+crash dumps       (see [[Recovery|recovery]])
 ```
 
 配置的读写通过 `config` 命令和
@@ -68,7 +68,7 @@ L1 `l1_ext_config_*` 接口族进行；/etc 卷在启动时
 扫描 GPT 和 MBR（msdos）分区表；分区设备
 与整盘设备一起出现。支持 `fdisk` 风格的检查
 和每个分区的挂载 - 请参阅磁盘域的
-命令参考。
+[[Command-Reference|命令参考]]。
 
 ## 文件命令
 

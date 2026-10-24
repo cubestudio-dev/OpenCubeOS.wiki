@@ -37,6 +37,6 @@ alignment, bounds) in seconds.
 2. Count your checks and exit with the number of failures.
 3. `make test` picks it up automatically.
 
-The rule from CONTRIBUTING.md: never weaken
+The rule from [[Contributing-EN|CONTRIBUTING.md]]: never weaken
 a test to make it pass. If a test is wrong, fix the test *and say so
 in the commit*.

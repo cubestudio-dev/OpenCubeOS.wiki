@@ -29,7 +29,7 @@ qemu-system-x86_64 -m 512 -cdrom opencube-<version>.iso \
 
 你将看到：
 
-1. GRUB 菜单：*Open Cube OS (slot ISO)* 加上强制槽位条目（A / B）- 参见 boot-modes。它会在 5 秒后自动启动。
+1. GRUB 菜单：*Open Cube OS (slot ISO)* 加上强制槽位条目（A / B）- 参见 [[Boot-Modes|boot-modes]]。它会在 5 秒后自动启动。
 2. 内核启动日志：子系统每启动完成一行 `OK`（multiboot2 握手、长模式、帧缓冲、IDT、PIT、键盘、串口、PMM、VMM、堆、驱动、VFS、网络、Shell）。
 3. 横幅：`Open Cube OS <version> ready. Type 'help' for commands.`
 4. 提示符：`oc> `
@@ -59,13 +59,13 @@ oc> dmesg             (kernel ring buffer)
 ```
 
 包含每条命令的完整参考文档：
-commands。
+[[Command-Reference|commands]]。
 
 ## 4. 键盘
 
 - Shell 行编辑器支持历史记录（上下键）、`Ctrl+U` 行删除和行内编辑。
 - 在真实硬件上，PS/2 键盘直接驱动；通过串口（COM1）输入到 `-serial mon:stdio` 的每个按键都会进入同一个输入队列。
-- TUI 层（`tui` 命令）是键盘驱动的：菜单、表单和桌面启动器 - 参见 tui-guide。
+- TUI 层（`tui` 命令）是键盘驱动的：菜单、表单和桌面启动器 - 参见 [[TUI-Guide|tui-guide]]。
 
 ## 5. 文件
 
@@ -83,9 +83,9 @@ oc> cat /mnt/hello.txt
 
 ## 6. 下一步去哪
 
-- shell-basics - 管道、重定向、环境变量、别名、脚本
-- network - 完整的网络使用指南
-- boot-modes - A/B 槽位和 GRUB 菜单功能
-- update-ota - 更新运行中的系统
-- recovery - WinRE 风格的恢复工作流
-- 从源码构建：../dev/build.md
+- [[Shell-Basics|shell-basics]] - 管道、重定向、环境变量、别名、脚本
+- [[Networking|network]] - 完整的网络使用指南
+- [[Boot-Modes|boot-modes]] - A/B 槽位和 GRUB 菜单功能
+- [[Update-and-OTA|update-ota]] - 更新运行中的系统
+- [[Recovery|recovery]] - WinRE 风格的恢复工作流
+- 从源码构建：[[Build-System|../dev/build.md]]

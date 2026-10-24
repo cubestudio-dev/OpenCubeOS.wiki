@@ -40,4 +40,4 @@ self-test path uses these), `shell_run` (the interactive loop),
   (`mkfs.fat32`, `health export` are real registrations).
 - Help is one line; argument errors print `usage: ...`.
 - Commands are never removed once shipped
-  (CONTRIBUTING.md).
+  ([[Contributing-EN|CONTRIBUTING.md]]).

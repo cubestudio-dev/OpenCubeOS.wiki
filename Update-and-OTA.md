@@ -58,9 +58,9 @@ OTA 包（`opencube-<version>-update.tar.gz`）携带新的内核 ELF 和一个�
 ## 更新相关命令
 
 `checkupdate`、`checkupdate_test`、`update`（上述流程）、`ab_partition_test`、`abcfg`、`abdisk`、`config`（更新 URL 键）。完整列表每条命令一页：
-命令索引 - "OTA 更新与 A/B 槽位" 领域。
+[[Command-Reference|命令索引]] - "OTA 更新与 A/B 槽位" 领域。
 
 ## 内部机制
 
 有关标志如何存储、安装如何准备非活动槽位、以及与 GRUB 的启动标志握手机制，详见
-../internals/ota-ab.md。
+[[Internals-OTA-AB|../internals/ota-ab.md]]。

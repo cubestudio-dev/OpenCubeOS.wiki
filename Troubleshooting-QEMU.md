@@ -38,4 +38,4 @@ gdb build/opencube_base.elf          # the pre-strip ELF has symbols
 
 ## 一目了然的设备矩阵
 
-点亮各个驱动家族所需的 QEMU 参数在驱动手册中已制表呈现 - 请精确附加你要调试的设备。
+点亮各个驱动家族所需的 QEMU 参数在[[Drivers-Storage|驱动手册]]中已制表呈现 - 请精确附加你要调试的设备。

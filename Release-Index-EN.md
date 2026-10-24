@@ -5,8 +5,8 @@
 
 | Page | What it covers |
 |------|----------------|
-| process | the release SOP, gates and all |
-| versioning | stage names, build numbers, promises |
+| [[Release-Process-EN|process]] | the release SOP, gates and all |
+| [[Versioning-EN|versioning]] | stage names, build numbers, promises |
 | release-notes-template | the mandatory note shape |
 | website-update | update_website.sh mechanics |
 | wiki-sync | sync_wiki.sh mechanics |

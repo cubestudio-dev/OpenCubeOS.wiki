@@ -8,7 +8,7 @@ PR 必须按顺序通过以下审核：
 1. **干净构建**：在本地机器和 CI 上均通过 `make kernel` 且带上 `-Wall -Wextra -Werror` 参数（CI 的工具链通常更严格；multiboot2 打包转换与 rdrand setc 修复的存在，正是因为运行器上的更严格的 GCC/GAS 发现了本地构建所接受的问题）。
 2. **宿主测试**：`make test` - 零失败。
 3. **启动测试**：`make run-bios` 和 `make run-uefi` - 两者都应到达 `oc>` 提示符并显示 `boot complete ... OK`。
-4. **针对你所修改内容的深度测试** - CONTRIBUTING.md 中的矩阵（存储 -> fstest；加密 -> cryptotest + HTTPS E2E；看门狗/klog/健康监控 -> WP-12 E2E；启动路径 -> 28 项回归检查）。
+4. **针对你所修改内容的深度测试** - [[Contributing|CONTRIBUTING.md]] 中的矩阵（存储 -> fstest；加密 -> cryptotest + HTTPS E2E；看门狗/klog/健康监控 -> WP-12 E2E；启动路径 -> 28 项回归检查）。
 5. **可复现性检查**：`make reproducible-check` 输出 PASS。
 6. **文档同步**：新增命令 -> 生成其参考页（`make api-docs` 会刷新 `docs/manual/commands/` 和 `INTERFACES.md`）；新增接口 -> 更新接口面表格；行为变更 -> 更新对应的用户手册页面。
 7. **CI 通过**：工作流在每次 PR 上都会运行构建、ISO 打包、宿主测试和可复现性门禁 - 仅在全部通过时才允许合并。

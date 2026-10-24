@@ -26,5 +26,5 @@ oc> wget 10.0.2.2      (full TCP + HTTP round trip)
 
 ## TLS/SSH 特定事项
 
-- 证书验证失败会打印确切的验证阶段（链/主机名/策略）- 请阅读消息内容；信任模型（非锚定警告、命名主机不匹配是致命的）详见 arch/network-stack.md。
+- 证书验证失败会打印确切的验证阶段（链/主机名/策略）- 请阅读消息内容；信任模型（非锚定警告、命名主机不匹配是致命的）详见 [[Architecture-Network|arch/network-stack.md]]。
 - sshd 需要 /etc 卷已初始化（`host_keygen_etc`）- 这是 E2E 套件的前置条件。

@@ -6,7 +6,7 @@
 ## The boot log is a checklist
 
 The kernel prints one line per subsystem IN BRING-UP ORDER (the
-order is arch/boot-flow.md). Diagnosis:
+order is [[Architecture-Boot-Flow-EN|arch/boot-flow.md]]). Diagnosis:
 
 1. **Nothing at all on serial** - GRUB didn't run or the ISO entry
    is wrong. Boot the ISO's other slot entry; try BIOS vs UEFI.

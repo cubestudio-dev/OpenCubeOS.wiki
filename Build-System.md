@@ -4,7 +4,7 @@
 # 构建与打包
 
 这里是构建系统的开发者视角。用户级指南见仓库根目录的
-BUILDING.md——本页补充开发者工作流的细节。
+[[Building-from-Source|BUILDING.md]]——本页补充开发者工作流的细节。
 
 ## 你真正会用的目标
 
@@ -74,5 +74,5 @@ build_all; build_iso; config_load; cache_lookup; cross_compile ...
 tools/build.sh api-selftest     # verifies the 8 spec'd interfaces
 ```
 
-发布自动化（见 ../release/process.md）
+发布自动化（见 [[Release-Process|../release/process.md]]）
 直接组合这些函数，而不是去解析 make 输出。

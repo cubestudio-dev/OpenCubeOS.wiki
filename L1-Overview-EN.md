@@ -38,7 +38,7 @@ L0  Open Cube OS kernel + oc> shell (this repo)
 | `kernel/lib/lib_klog.h` | the kernel log |
 
 The complete declaration tables (file, line, signature for all 278
-declarations) are generated into INTERFACES.md
+declarations) are generated into [[Interfaces-Reference-EN|INTERFACES.md]]
 by `make api-docs`.
 
 ## The count that matters
@@ -56,18 +56,18 @@ Three paths, all real:
    calls the surface directly (how the TUI command bridge works).
 2. **Shared object at runtime** - `libs/ld_so.c` loads an ELF .so,
    resolves symbols, applies relocations:
-   solib-loader.md.
+   [[L1-Solib-Loader-EN|solib-loader.md]].
 3. **Embedded tools** - `tool_register` embeds an ELF payload the
    shell can `run`.
 
 ## Walk-through order
 
 1. This page.
-2. surface-map.md - the 162 by functional group.
-3. The family pages: driver-block.md,
-   driver-nic.md, driver-snd.md,
-   ota.md, watchdog-health.md,
-   shell-bridge.md.
-4. tui-ext.md - building UI from L1.
-5. writing-modules.md - a complete module,
+2. [[L1-Surface-Map-EN|surface-map.md]] - the 162 by functional group.
+3. The family pages: [[L1-Block-Drivers-EN|driver-block.md]],
+   [[L1-NIC-Drivers-EN|driver-nic.md]], [[L1-Sound-Drivers-EN|driver-snd.md]],
+   [[L1-OTA-EN|ota.md]], [[L1-Watchdog-Health-EN|watchdog-health.md]],
+   [[L1-Shell-Bridge-EN|shell-bridge.md]].
+4. [[L1-TUI-Extensions-EN|tui-ext.md]] - building UI from L1.
+5. [[L1-Writing-Modules-EN|writing-modules.md]] - a complete module,
    from source to `run`.

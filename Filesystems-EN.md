@@ -39,9 +39,9 @@ A 32 MiB FAT32 image holding the system's persistent state:
 
 ```
 opencube.conf     (key=value system configuration - see `config`)
-ssh host keys     (sshd identity - see network)
+ssh host keys     (sshd identity - see [[Networking-EN|network]])
 kernel.log        (rotated kernel log - see [../internals/klog.md])
-crash dumps       (see recovery)
+crash dumps       (see [[Recovery-EN|recovery]])
 ```
 
 Configuration reads/writes go through the `config` command and the
@@ -66,7 +66,7 @@ for virtio, `sd0` for SD) and provides partition scanning on top:
 GPT and MBR (msdos) partition tables are scanned; partition devices
 appear alongside whole-disk devices. `fdisk`-style inspection plus
 per-partition mount is available - see the
-commands reference for the disk domain.
+[[Command-Reference-EN|commands reference]] for the disk domain.
 
 ## File commands
 

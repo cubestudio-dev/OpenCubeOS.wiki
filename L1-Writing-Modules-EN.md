@@ -42,13 +42,13 @@ For UI: add `tui_menu_register` / `tui_page_register`. For storage:
 - Shared object: build an ELF .so against the surface headers, then
   in-guest (or from your loader) `so_load(name, flags)` +
   `symbol_resolve`/`dlsym_impl` for the init symbol - the full
-  mechanics in solib-loader.md.
+  mechanics in [[L1-Solib-Loader-EN|solib-loader.md]].
 
 ## Step 4 - test it
 
 - `run <yourprog>` / invoke your command; check `help -w` shows your
   tag.
-- The full bar from CONTRIBUTING.md: the
+- The full bar from [[Contributing-EN|CONTRIBUTING.md]]: the
   build stays 0-warning, the regression suite still passes 28/28,
   the command count baseline grows by exactly your commands.
 - `l1test` and `l1_ext_self_test()` exercise the surface itself.

@@ -43,5 +43,5 @@ network tests.
 ## Device matrix at a glance
 
 The QEMU flags that light up each driver family are tabulated in the
-driver manuals - attach exactly the device
+[[Drivers-Storage-EN|driver manuals]] - attach exactly the device
 you're debugging.

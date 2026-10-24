@@ -4,7 +4,7 @@
 # Building and packaging
 
 The developer view of the build system. For the user-level guide see
-BUILDING.md at the repository root - this page
+[[Building-from-Source-EN|BUILDING.md]] at the repository root - this page
 adds the developer-workflow details.
 
 ## Targets you will actually use
@@ -80,5 +80,5 @@ build_all; build_iso; config_load; cache_lookup; cross_compile ...
 tools/build.sh api-selftest     # verifies the 8 spec'd interfaces
 ```
 
-Release automation (see ../release/process.md)
+Release automation (see [[Release-Process-EN|../release/process.md]])
 composes these instead of parsing make output.

@@ -16,7 +16,7 @@ HMAC_DRBG (NIST SP 800-90A) over HMAC-SHA-256, seeded from:
 
 (The rdrand wrapper's `setc` flag is the u8/"=q" inline-asm that the
 stricter CI assembler forced into correctness - portability note in
-../dev/portability.md.)
+[[Portability-EN|../dev/portability.md]].)
 
 ## The primitive families
 

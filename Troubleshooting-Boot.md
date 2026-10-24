@@ -5,7 +5,7 @@
 
 ## 启动日志是一份检查单
 
-内核按照点亮顺序（顺序见 arch/boot-flow.md）为每个子系统打印一行。诊断方法：
+内核按照点亮顺序（顺序见 [[Architecture-Boot-Flow|arch/boot-flow.md]]）为每个子系统打印一行。诊断方法：
 
 1. **串口完全无输出** - GRUB 未运行或 ISO 条目错误。尝试启动 ISO 的其他槽位条目；比较 BIOS 与 UEFI 模式。
 2. **在 `long mode entry OK` 之前停止** - boot.S 阶段：multiboot2 握手失败（magic/mbi 错误）- 使用 `-serial file:` 捕获并检查 mbi 标签解析。

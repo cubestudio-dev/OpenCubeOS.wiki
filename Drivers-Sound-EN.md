@@ -24,4 +24,4 @@
 ## The L1 surface
 
 `driver_snd_register` + play/stop/set_rate/set_volume/get_caps; see
-l1/driver-snd.md.
+[[L1-Sound-Drivers-EN|l1/driver-snd.md]].

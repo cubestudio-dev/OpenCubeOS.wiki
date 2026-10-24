@@ -38,7 +38,7 @@ python3 tools/wp12_watchdog_logging_e2e.py build/opencube.iso
 - **SSH E2E**：启动客户机内的 `sshd`，然后通过 paramiko 从主机登录 - 完整密钥交换、会话、命令往返。需要使用主机密钥（`host_keygen_etc`）预置的 /etc 分区。
 - **HTTPS E2E**：对参考 TLS 服务器执行 `wget https://<host>` - 握手、证书验证、正文保存、close_notify。
 
-两个套件都是发布门禁；参见 e2e-suites.md 了解其完整机制。
+两个套件都是发布门禁；参见 [[E2E-Suites|e2e-suites.md]] 了解其完整机制。
 
 ## 截图
 

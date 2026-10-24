@@ -20,7 +20,7 @@
 
 ### 1. 开始构建
 
-遵循 BUILDING.md。在 Linux 上的简短版本：
+遵循 [[Building-from-Source|BUILDING.md]]。在 Linux 上的简短版本：
 
 ```
 ./build.sh iso          # kernel + bootable ISO

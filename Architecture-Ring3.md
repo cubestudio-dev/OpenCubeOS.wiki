@@ -22,7 +22,7 @@ signal、select、mmap 变体，以及动态链接系列。
 `libs/ld_so.c` 是一个共享对象加载器：`run so_test`、`run
 dlsym_test`、`run pie_test`、`run reloc_test`、`run dyn_hello`、
 `run g7mmap` 都在使用它。L1 模块以相同方式在运行时加载 -
-见 ../l1/solib-loader.md。
+见 [[L1-Solib-Loader|../l1/solib-loader.md]]。
 
 ## 用户程序如何运行
 

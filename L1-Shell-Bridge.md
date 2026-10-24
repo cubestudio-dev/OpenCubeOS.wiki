@@ -30,4 +30,4 @@ TUI 命令桥（`tui/tui_cmd.c`）通过完全相同的方式枚举该表格，�
 
 - 名称必须是 ASCII 小写，允许使用点号或多词组合（`mkfs.fat32`、`health export` 是真实注册的例子）。
 - 帮助信息为一行；参数错误时打印 `usage: ...`。
-- 命令一旦发布绝不会被移除（CONTRIBUTING.md）。
+- 命令一旦发布绝不会被移除（[[Contributing|CONTRIBUTING.md]]）。

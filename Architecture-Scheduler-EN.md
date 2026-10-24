@@ -25,7 +25,7 @@ The watchdog subsystem (`kernel/core/core_watchdog.c`) adds monitored
 slots: a task that must feed its slot and stops doing so is killed -
 with the reason logged - while the kernel itself stays alive. The
 hardware watchdogs (TCO/WDAT) protect the whole machine instead: see
-internals/watchdog.md.
+[[Internals-Watchdog-EN|internals/watchdog.md]].
 
 ## Signals and processes
 

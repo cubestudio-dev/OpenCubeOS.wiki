@@ -22,7 +22,7 @@ signal, select, mmap variants, and the dynamic-linking family.
 `libs/ld_so.c` is a shared-object loader: `run so_test`, `run
 dlsym_test`, `run pie_test`, `run reloc_test`, `run dyn_hello`,
 `run g7mmap` all exercise it. L1 modules load the same way at
-runtime - see ../l1/solib-loader.md.
+runtime - see [[L1-Solib-Loader-EN|../l1/solib-loader.md]].
 
 ## How a user program runs
 

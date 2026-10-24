@@ -29,7 +29,7 @@ oc> tui
 - 编辑器使用与 Shell 行编辑器相同的行规。
 - `tui` 应用既可通过桌面启动器访问，也可作为
   单独命令运行 - 参见命令索引中的
-  TUI 域。
+  [[Command-Reference|TUI 域]]。
 
 ## TUI 命令
 
@@ -58,17 +58,17 @@ oc> lang             (language console switch)
 ```
 
 系统字符串按约定保持 ASCII；中文层渲染用户内容 -
-参见 chinese-console。
+参见 [[Chinese-Console|chinese-console]]。
 
 ## 扩展接口面
 
 L1 模块可通过 `tui/tui_ext.h`（37 个可调用声明 - 窗口、菜单、表单、面板、文本）
 创建 TUI 窗口和组件。TUI 命令桥本身就是参考实现：
 它通过 L1 API 遍历 Shell 命令表并将其渲染为启动器。扩展指南：
-../l1/tui-ext.md。
+[[L1-TUI-Extensions|../l1/tui-ext.md]]。
 
 ## 不构建 TUI 进行构建
 
 `make CONFIG_TUI=n` 会从镜像中移除 TUI（同时 `CONFIG_CHINESE=n` 会移除中文层），
 启动后注册 216 个命令（233 - 17）。这个非完整路径是具有 ASCII 等价路由的真实代码，
-而非被删除的功能。参见 ../dev/build.md。
+而非被删除的功能。参见 [[Build-System|../dev/build.md]]。

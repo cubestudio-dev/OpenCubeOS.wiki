@@ -56,4 +56,4 @@ round-trip - the E2E suite logs in with paramiko from the host.
 ## Entropy
 
 HMAC_DRBG (SP 800-90A) seeded from RDRAND + RDTSC, re-mixed every
-generate - see internals/drbg-crypto.md.
+generate - see [[Internals-Crypto-EN|internals/drbg-crypto.md]].

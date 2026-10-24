@@ -9,13 +9,13 @@
 
 ## 从这里开始
 
-- 系统新手：快速上手
-- 想要构建：开发环境
-    然后 BUILDING.md
-- 想要扩展：L1 扩展指南
-- 架构问题：Open Cube OS 架构 然后
+- 系统新手：[[Getting-Started|快速上手]]
+- 想要构建：[[Developer-Environment|开发环境]]
+    然后 [[Building-from-Source|BUILDING.md]]
+- 想要扩展：[[L1-Overview|L1 扩展指南]]
+- 架构问题：[[Architecture-Overview|Open Cube OS 架构]] 然后
     查看 [[Architecture-Guide|arch/]] 下的深度解析
-- 遇到问题：故障排查
+- 遇到问题：[[Troubleshooting-Common|故障排查]]
 
 ## 文档库
 

@@ -33,7 +33,7 @@ L0  Open Cube OS kernel + oc> shell (this repo)
 | `kernel/core/core_watchdog.h`, `core_health.h` | 看门狗槽位与健康指标 |
 | `kernel/lib/lib_klog.h` | 内核日志 |
 
-完整的声明表（包含所有 278 个声明的文件、行号和签名）由 `make api-docs` 生成并输出到 INTERFACES.md。
+完整的声明表（包含所有 278 个声明的文件、行号和签名）由 `make api-docs` 生成并输出到 [[Interfaces-Reference|INTERFACES.md]]。
 
 ## 关键计数
 
@@ -50,18 +50,18 @@ L0  Open Cube OS kernel + oc> shell (this repo)
    （TUI 命令桥的工作方式）。
 2. **运行时的共享对象** - `libs/ld_so.c` 加载 ELF .so 文件，
    解析符号并应用重定位：
-   solib-loader.md。
+   [[L1-Solib-Loader|solib-loader.md]]。
 3. **嵌入式工具** - `tool_register` 嵌入 ELF 负载，
    Shell 可以 `run` 它。
 
 ## 学习顺序
 
 1. 本页面。
-2. surface-map.md - 按 162 个接口的功能分组。
-3. 各系列页面：driver-block.md、
-   driver-nic.md、driver-snd.md、
-   ota.md、watchdog-health.md、
-   shell-bridge.md。
-4. tui-ext.md - 用 L1 构建用户界面。
-5. writing-modules.md - 完整的模块，
+2. [[L1-Surface-Map|surface-map.md]] - 按 162 个接口的功能分组。
+3. 各系列页面：[[L1-Block-Drivers|driver-block.md]]、
+   [[L1-NIC-Drivers|driver-nic.md]]、[[L1-Sound-Drivers|driver-snd.md]]、
+   [[L1-OTA|ota.md]]、[[L1-Watchdog-Health|watchdog-health.md]]、
+   [[L1-Shell-Bridge|shell-bridge.md]]。
+4. [[L1-TUI-Extensions|tui-ext.md]] - 用 L1 构建用户界面。
+5. [[L1-Writing-Modules|writing-modules.md]] - 完整的模块，
    从源码到 `run`。

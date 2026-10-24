@@ -14,7 +14,7 @@
    report.
 3. A crashlog record goes to /etc - survives the reboot.
 4. The machine halts (or the hardware watchdog resets it if one was
-   armed - see watchdog.md).
+   armed - see [[Internals-Watchdog-EN|watchdog.md]]).
 
 ## After reboot
 

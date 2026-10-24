@@ -13,13 +13,13 @@ the file that implements what they describe.
 
 ## Start here
 
-- New to the system: Getting started
-- Want to build it: Development environment
-    then BUILDING.md
-- Want to extend it: L1 extension overview
-- Architecture questions: ARCHITECTURE.md then
+- New to the system: [[Getting-Started-EN|Getting started]]
+- Want to build it: [[Developer-Environment-EN|Development environment]]
+    then [[Building-from-Source-EN|BUILDING.md]]
+- Want to extend it: [[L1-Overview-EN|L1 extension overview]]
+- Architecture questions: [[Architecture-Overview-EN|ARCHITECTURE.md]] then
     the deep dives under [[Architecture-Guide-EN|arch/]]
-- Something broke: Troubleshooting
+- Something broke: [[Troubleshooting-Common-EN|Troubleshooting]]
 
 ## The library
 

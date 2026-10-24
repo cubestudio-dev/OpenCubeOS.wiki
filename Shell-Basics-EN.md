@@ -88,11 +88,11 @@ oc> help -w         (the same commands grouped by the work package
 ```
 
 The complete indexed reference with one page per command is
-commands/index.md.
+[[Command-Reference-EN|commands/index.md]].
 
 ## The contract
 
 Commands may be added across versions, never removed; names and
 overall behaviour of shipped commands are stable (see
-../CONTRIBUTING.md). The command table
+[[Contributing-EN|../CONTRIBUTING.md]]). The command table
 capacity is 256 with 233 registered at present.

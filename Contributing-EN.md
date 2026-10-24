@@ -34,7 +34,7 @@ driver bring-up, bug reports - is welcome.
 
 ### 1. Get a build going
 
-Follow BUILDING.md. The short version on Linux:
+Follow [[Building-from-Source-EN|BUILDING.md]]. The short version on Linux:
 
 ```
 ./build.sh iso          # kernel + bootable ISO

@@ -23,4 +23,4 @@
 ## L1 接口面
 
 `driver_snd_register` + play/stop/set_rate/set_volume/get_caps；详见
-l1/driver-snd.md。
+[[L1-Sound-Drivers|l1/driver-snd.md]]。

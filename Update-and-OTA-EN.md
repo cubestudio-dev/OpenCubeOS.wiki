@@ -69,11 +69,11 @@ switching on a scratch disk without touching your real boot disk.
 `checkupdate`, `checkupdate_test`, `update` (the chain above),
 `ab_partition_test`, `abcfg`, `abdisk`, `config` (update URL keys).
 The full list with one page each:
-commands index - "OTA updates and A/B slots"
+[[Command-Reference-EN|commands index]] - "OTA updates and A/B slots"
 domain.
 
 ## Internals
 
 For how the flags are stored, how install stages the inactive slot,
 and the boot-flag handshake with GRUB, see
-../internals/ota-ab.md.
+[[Internals-OTA-AB-EN|../internals/ota-ab.md]].

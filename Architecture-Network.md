@@ -54,4 +54,4 @@ RSA 和 ECDHE 密钥交换，X.509 链验证（采用 RFC 6125
 
 HMAC_DRBG（SP 800-90A）从 RDRAND + RDTSC 播种，每次生成
 时重新混合 - 参见
-internals/drbg-crypto.md。
+[[Internals-Crypto|internals/drbg-crypto.md]]。

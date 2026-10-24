@@ -9,10 +9,11 @@ full notes live on the
 
 | Version | Date | Build |
 |---------|------|-------|
-| WP-14-docs_release | 2026-10-23 | 274 |
+| 1.0.0 | 2026-10-24 | 278 |
+| WP-14-docs_release | 2026-10-23 | - |
 | WP-13-build_system | 2026-10-22 | - |
 | WP-12-watchdog_logging | 2026-10-21 | - |
 | WP-11-crash_recovery | 2026-10-20 | - |
 
-Current ISO: `opencube-WP-14-docs_release.iso`
-ISO SHA256: `3f876901db0af0b5b1779207e9faef77dc9f00cdb7731a7f47339e1ac0e00328`
+Current ISO: `opencube-1.0.0.iso`
+ISO SHA256: `cee135aa49d2c62f8fce5bd39444867e169bb9ee62419846454d386c297b82e3`

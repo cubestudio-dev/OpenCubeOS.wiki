@@ -3,345 +3,301 @@
 
 > Language: English ｜ [[Command-Reference|简体中文]]
 
-# Shell command reference (233 commands)
+# Shell command reference (285 commands)
 
-Grouped by the source file that registers each command - the
-tree structure is the domain structure. Inside a running system
-use `help -a` (alphabetical) or `help -w` (by work package).
+Grouped by the v2 home that registers each command - the tree
+structure is the domain structure. Inside a running system use
+`help -a` (alphabetical) or `help -w` (by work package).
 
-## Chinese console layer (8)
-<a id="chinese"></a>
+## Other (274)
+<a id="other"></a>
 
-- chinese - chinese support status (font/encoding/render/ime)
-- chinesetest - run the full Chinese support regression suite
-- encoding - encoding codec status (gb2312/utf-8/ascii)
-- encoding-test - quick codec round-trip check (full: chinesetest)
-- font - list registered fonts and the active renderer
-- font-test - render a mixed CJK/ASCII sample row on the console
-- ime - pinyin IME status; "ime -i" opens the interactive console line
-- ime-test - quick IME syllable resolution check
+- ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
+- abcfg - ring-3 half of the v2.2.0 `abcfg` command
+- abdisk - ring-3 half of the v2.2.0 `abdisk` command
+- ac97 - ring-3 half of the v2.2.0 `ac97` command
+- ac97_test - ring-3 half of the v2.2.0 `ac97_test` command
+- acpi - ring-3 half of the v2.2.0 `acpi` command
+- acpidev - ring-3 half of the v2.2.0 `acpidev` command
+- acpipow - ring-3 half of the v2.2.0 `acpipow` command
+- acpitest - ring-3 half of the v2.2.0 `acpitest` command
+- ahci - ring-3 half of the v2.2.0 `ahci` command
+- ahci_test - ring-3 half of the v2.2.0 `ahci_test` command
+- arp - ring-3 half of the v2.2.0 `arp` command
+- ata - ring-3 half of the v2.2.0 `ata` command
+- ata_dma_test - ring-3 half of the v2.2.0 `ata_dma_test` command
+- audio_rw_test - ring-3 half of the v2.2.0 `audio_rw_test` command
+- awk - ring-3 L1 app
+- badapp - legacy flat L1 program
+- bcm57xx - ring-3 half of the v2.2.0 `bcm57xx` command
+- bcm57xx_test - ring-3 half of the v2.2.0 `bcm57xx_test` command
+- bt - ring-3 half of the v2.2.0 `bt` command
+- cat - ring-3 L1 app
+- checkupdate - ring-3 half of the v2.2.0 `checkupdate` command
+- checkupdate_test - ring-3 half of the v2.2.0 `checkupdate_test` command
+- chinese - ring-3 half of the v2.2.0 `chinese` command
+- chinesetest - ring-3 half of the v2.2.0 `chinesetest` command
+- chmod - ring-3 L1 app
+- chown - ring-3 L1 app
+- clear - ring-3 half of the v2.2.0 `clear` command
+- config - ring-3 half of the v2.2.0 `config` command
+- config_test - ring-3 half of the v2.2.0 `config_test` command
+- cp - ring-3 L1 app
+- cr3test - ring-3 half of the v2.2.0 `cr3test` command
+- crashlog - ring-3 L1 app
+- crashtest - ring-3 L1 app
+- cryptotest - ring-3 half of the v2.2.0 `cryptotest` command
+- date - ring-3 L1 app
+- df - ring-3 L1 app
+- dhcp - ring-3 half of the v2.2.0 `dhcp` command
+- dhtest - ring-3 half of the v2.2.0 `dhtest` command
+- disk_rw_test - ring-3 half of the v2.2.0 `disk_rw_test` command
+- dlsym_test - legacy flat L1 program
+- dmesg - ring-3 L1 app
+- dns - ring-3 half of the v2.2.0 `dns` command
+- dnstest - ring-3 half of the v2.2.0 `dnstest` command
+- dskstat - ring-3 half of the v2.2.0 `dskstat` command
+- du - ring-3 L1 app
+- dumpinfo - ring-3 L1 app
+- dyn_hello - legacy flat L1 program
+- e1000e - ring-3 half of the v2.2.0 `e1000e` command
+- e1000e_test - ring-3 half of the v2.2.0 `e1000e_test` command
+- echo - ring-3 L1 app
+- edit - ring-3 L1 app
+- encoding - ring-3 half of the v2.2.0 `encoding` command
+- encoding-test - ring-3 half of the v2.2.0 `encoding-test` command
+- es1370 - ring-3 half of the v2.2.0 `es1370` command
+- es1370_test - ring-3 half of the v2.2.0 `es1370_test` command
+- exc - ring-3 half of the v2.2.0 `exc` command
+- exec_test - legacy flat L1 program
+- fatmount - ring-3 half of the v2.2.0 `fatmount` command
+- fatstat - ring-3 half of the v2.2.0 `fatstat` command
+- fdref_test - legacy flat L1 program
+- firewall - ring-3 half of the v2.2.0 `firewall` command
+- font - ring-3 half of the v2.2.0 `font` command
+- font-test - ring-3 half of the v2.2.0 `font-test` command
+- fork_test - legacy flat L1 program
+- frag - ring-3 L1 app
+- free - ring-3 L1 app
+- fs_mount_test - ring-3 half of the v2.2.0 `fs_mount_test` command
+- fsck - ring-3 half of the v2.2.0 `fsck` command
+- fstest - ring-3 half of the v2.2.0 `fstest` command
+- g6_exec_a - legacy flat L1 program
+- g6_exec_b - legacy flat L1 program
+- g6_oom - legacy flat L1 program
+- g6_test - legacy flat L1 program
+- g7mmap - legacy flat L1 program
+- gameport - ring-3 half of the v2.2.0 `gameport` command
+- gameporttest - ring-3 half of the v2.2.0 `gameporttest` command
+- grep - ring-3 L1 app
+- grub-install - ring-3 half of the v2.2.0 `grub-install` command
+- halt - ring-3 half of the v2.2.0 `halt` command
+- halt_test - ring-3 half of the v2.2.0 `halt_test` command
+- hda - ring-3 half of the v2.2.0 `hda` command
+- hda_test - ring-3 half of the v2.2.0 `hda_test` command
+- head - ring-3 L1 app
+- health - ring-3 L1 app
+- heap - ring-3 L1 app
+- heapbounds - ring-3 half of the v2.2.0 `heapbounds` command
+- heaptest - ring-3 half of the v2.2.0 `heaptest` command
+- hello - legacy flat L1 program
+- help - ring-3 L1 app
+- help_a_test - ring-3 L1 app
+- help_default_test - ring-3 L1 app
+- help_wp_test - ring-3 L1 app
+- hpet - ring-3 half of the v2.2.0 `hpet` command
+- i2cdetect - ring-3 half of the v2.2.0 `i2cdetect` command
+- i2cget - ring-3 half of the v2.2.0 `i2cget` command
+- i2cset - ring-3 half of the v2.2.0 `i2cset` command
+- i2ctest - ring-3 half of the v2.2.0 `i2ctest` command
+- ifconfig - ring-3 L1 app
+- igb - ring-3 half of the v2.2.0 `igb` command
+- igb_test - ring-3 half of the v2.2.0 `igb_test` command
+- ime - ring-3 half of the v2.2.0 `ime` command
+- ime-test - ring-3 half of the v2.2.0 `ime-test` command
+- install - ring-3 half of the v2.2.0 `install` command
+- int3_user - legacy flat L1 program
+- ip - ring-3 half of the v2.2.0 `ip` command
+- ir - ring-3 half of the v2.2.0 `ir` command
+- irqabitest - ring-3 half of the v2.2.0 `irqabitest` command
+- irtest - ring-3 half of the v2.2.0 `irtest` command
+- ixgbe - ring-3 half of the v2.2.0 `ixgbe` command
+- ixgbe_test - ring-3 half of the v2.2.0 `ixgbe_test` command
+- kill - ring-3 L1 app
+- l1test - ring-3 L1 app
+- lang - ring-3 half of the v2.2.0 `lang` command
+- ld_so - legacy flat L1 program
+- ldd - ring-3 L1 app
+- ln - ring-3 L1 app
+- logcat - ring-3 L1 app
+- logctl - ring-3 L1 app
+- loop - legacy flat L1 program
+- ls - ring-3 L1 app
+- lsblk - ring-3 half of the v2.2.0 `lsblk` command
+- lspci - ring-3 half of the v2.2.0 `lspci` command
+- main_dyn - legacy flat L1 program
+- mem - ring-3 L1 app
+- memtest - ring-3 half of the v2.2.0 `memtest` command
+- mkdir - ring-3 L1 app
+- mkfs.exfat - ring-3 half of the v2.2.0 `mkfs.exfat` command
+- mkfs.ext4 - ring-3 half of the v2.2.0 `mkfs.ext4` command
+- mkfs.fat32 - ring-3 half of the v2.2.0 `mkfs.fat32` command
+- mmap_multi - legacy flat L1 program
+- mmap_test - legacy flat L1 program
+- mount - ring-3 half of the v2.2.0 `mount` command
+- mounts - ring-3 half of the v2.2.0 `mounts` command
+- mprotect_test - legacy flat L1 program
+- msitest - ring-3 half of the v2.2.0 `msitest` command
+- multi - ring-3 half of the v2.2.0 `multi` command
+- mv - ring-3 L1 app
+- nano - ring-3 L1 app
+- netstat - ring-3 L1 app
+- nf_test - ring-3 half of the v2.2.0 `nf_test` command
+- nic_rw_test - ring-3 half of the v2.2.0 `nic_rw_test` command
+- nice - ring-3 half of the v2.2.0 `nice` command
+- nvme - ring-3 half of the v2.2.0 `nvme` command
+- nvme_test - ring-3 half of the v2.2.0 `nvme_test` command
+- other_nic_test - ring-3 half of the v2.2.0 `other_nic_test` command
+- p3_test - legacy flat L1 program
+- parallel - ring-3 half of the v2.2.0 `parallel` command
+- paralleltest - ring-3 half of the v2.2.0 `paralleltest` command
+- parted - ring-3 half of the v2.2.0 `parted` command
+- partition_test - ring-3 half of the v2.2.0 `partition_test` command
+- pcibars - ring-3 half of the v2.2.0 `pcibars` command
+- pcidump - ring-3 half of the v2.2.0 `pcidump` command
+- pcie - ring-3 half of the v2.2.0 `pcie` command
+- pf_test - legacy flat L1 program
+- pftest - ring-3 half of the v2.2.0 `pftest` command
+- pie_test - legacy flat L1 program
+- ping - ring-3 L1 app
+- pipe_test - legacy flat L1 program
+- play - ring-3 half of the v2.2.0 `play` command
+- pmmrace - ring-3 half of the v2.2.0 `pmmrace` command
+- pmtimer - ring-3 half of the v2.2.0 `pmtimer` command
+- poweroff - ring-3 half of the v2.2.0 `poweroff` command
+- poweroff_test - ring-3 half of the v2.2.0 `poweroff_test` command
+- priv_test - legacy flat L1 program
+- ps - ring-3 L1 app
+- pwd - ring-3 L1 app
+- real_hw_test - ring-3 half of the v2.2.0 `real_hw_test` command
+- real_update_test - ring-3 half of the v2.2.0 `real_update_test` command
+- reboot - ring-3 half of the v2.2.0 `reboot` command
+- reboot_test - ring-3 half of the v2.2.0 `reboot_test` command
+- reloc_test - legacy flat L1 program
+- rm - ring-3 L1 app
+- rmdir - ring-3 L1 app
+- rollback - ring-3 half of the v2.2.0 `rollback` command
+- route - ring-3 half of the v2.2.0 `route` command
+- rtc - ring-3 half of the v2.2.0 `rtc` command
+- rtl810x - ring-3 half of the v2.2.0 `rtl810x` command
+- rtl810x_test - ring-3 half of the v2.2.0 `rtl810x_test` command
+- rtl8125 - ring-3 half of the v2.2.0 `rtl8125` command
+- rtl8125_test - ring-3 half of the v2.2.0 `rtl8125_test` command
+- rtl8139 - ring-3 half of the v2.2.0 `rtl8139` command
+- rtl8139_test - ring-3 half of the v2.2.0 `rtl8139_test` command
+- rtl8168 - ring-3 half of the v2.2.0 `rtl8168` command
+- rtl8168_test - ring-3 half of the v2.2.0 `rtl8168_test` command
+- run - ring-3 L1 app
+- sample_rate_test - ring-3 half of the v2.2.0 `sample_rate_test` command
+- sb16 - ring-3 half of the v2.2.0 `sb16` command
+- sb16_test - ring-3 half of the v2.2.0 `sb16_test` command
+- sched - ring-3 L1 app
+- scsi - ring-3 half of the v2.2.0 `scsi` command
+- scsitest - ring-3 half of the v2.2.0 `scsitest` command
+- sed - ring-3 L1 app
+- select_test - legacy flat L1 program
+- select_zero_test - legacy flat L1 program
+- shutdown - ring-3 half of the v2.2.0 `shutdown` command
+- signal_test - legacy flat L1 program
+- sigsegv_test - legacy flat L1 program
+- sleep - ring-3 half of the v2.2.0 `sleep` command
+- smbus - ring-3 half of the v2.2.0 `smbus` command
+- smbustest - ring-3 half of the v2.2.0 `smbustest` command
+- so_test - legacy flat L1 program
+- sort - ring-3 L1 app
+- sound - ring-3 half of the v2.2.0 `sound` command
+- spawn - ring-3 half of the v2.2.0 `spawn` command
+- sse_test - legacy flat L1 program
+- ssh - ring-3 L1 app
+- sshd - ring-3 L1 app
+- stackovf - legacy flat L1 program
+- stat - ring-3 L1 app
+- stats - ring-3 half of the v2.2.0 `stats` command
+- suspend_test - ring-3 half of the v2.2.0 `suspend_test` command
+- sync - ring-3 half of the v2.2.0 `sync` command
+- syncstat - ring-3 L1 app
+- synctest - ring-3 half of the v2.2.0 `synctest` command
+- tail - ring-3 L1 app
+- tcpcc_test - ring-3 half of the v2.2.0 `tcpcc_test` command
+- tcpstats - ring-3 half of the v2.2.0 `tcpstats` command
+- tcptest - ring-3 half of the v2.2.0 `tcptest` command
+- timer - ring-3 half of the v2.2.0 `timer` command
+- top - ring-3 L1 app
+- touch - ring-3 L1 app
+- touchpad - ring-3 half of the v2.2.0 `touchpad` command
+- touchtest - ring-3 half of the v2.2.0 `touchtest` command
+- tree - ring-3 half of the v2.2.0 `tree` command
+- tsc - ring-3 half of the v2.2.0 `tsc` command
+- tui - ring-3 half of the v2.2.0 `tui` command
+- tui-drv - ring-3 half of the v2.2.0 `tui-drv` command
+- tui-ext - ring-3 half of the v2.2.0 `tui-ext` command
+- tui-hw - ring-3 half of the v2.2.0 `tui-hw` command
+- tui-net - ring-3 half of the v2.2.0 `tui-net` command
+- tui-sys - ring-3 half of the v2.2.0 `tui-sys` command
+- tui-sysinfo - ring-3 half of the v2.2.0 `tui-sysinfo` command
+- tui-test - ring-3 half of the v2.2.0 `tui-test` command
+- tui-time - ring-3 half of the v2.2.0 `tui-time` command
+- umount - ring-3 half of the v2.2.0 `umount` command
+- uname - ring-3 half of the v2.2.0 `uname` command
+- uniq - ring-3 L1 app
+- update - ring-3 half of the v2.2.0 `update` command
+- update_check_test - ring-3 half of the v2.2.0 `update_check_test` command
+- update_download_test - ring-3 half of the v2.2.0 `update_download_test` command
+- update_install_test - ring-3 half of the v2.2.0 `update_install_test` command
+- update_local_test - ring-3 half of the v2.2.0 `update_local_test` command
+- update_pkg_test - ring-3 half of the v2.2.0 `update_pkg_test` command
+- update_rollback_test - ring-3 half of the v2.2.0 `update_rollback_test` command
+- update_status_test - ring-3 half of the v2.2.0 `update_status_test` command
+- update_verify_test - ring-3 half of the v2.2.0 `update_verify_test` command
+- usb - ring-3 half of the v2.2.0 `usb` command
+- usb_audio_test - ring-3 half of the v2.2.0 `usb_audio_test` command
+- usb_core_test - ring-3 half of the v2.2.0 `usb_core_test` command
+- usb_hotplug_test - ring-3 half of the v2.2.0 `usb_hotplug_test` command
+- usb_hub_test - ring-3 half of the v2.2.0 `usb_hub_test` command
+- usb_kbd_test - ring-3 half of the v2.2.0 `usb_kbd_test` command
+- usb_mouse_test - ring-3 half of the v2.2.0 `usb_mouse_test` command
+- usb_serial_test - ring-3 half of the v2.2.0 `usb_serial_test` command
+- usb_storage_test - ring-3 half of the v2.2.0 `usb_storage_test` command
+- usbaudio - ring-3 half of the v2.2.0 `usbaudio` command
+- usbdev - ring-3 half of the v2.2.0 `usbdev` command
+- ush - ring-3 L1 app
+- uvc - ring-3 half of the v2.2.0 `uvc` command
+- uvctest - ring-3 half of the v2.2.0 `uvctest` command
+- vi - ring-3 L1 app
+- virtio_blk_test - ring-3 half of the v2.2.0 `virtio_blk_test` command
+- virtio_snd_test - ring-3 half of the v2.2.0 `virtio_snd_test` command
+- virtiosnd - ring-3 half of the v2.2.0 `virtiosnd` command
+- vmkernelpt - ring-3 half of the v2.2.0 `vmkernelpt` command
+- vmmap - ring-3 half of the v2.2.0 `vmmap` command
+- vmtest - ring-3 half of the v2.2.0 `vmtest` command
+- volume - ring-3 half of the v2.2.0 `volume` command
+- watchdog - ring-3 L1 app
+- wc - ring-3 L1 app
+- wget - ring-3 L1 app
+- wifi - ring-3 half of the v2.2.0 `wifi` command
+- write - ring-3 L1 app
 
-## Kernel core commands (55)
-<a id="kernel-core"></a>
+## ush (ring-3 shell: SVC rows + built-ins) (11)
+<a id="ush"></a>
 
-- ahci - AHCI controller/port status
-- ata - ATA (PIO + Bus-Master DMA) status
-- checkupdate - check for updates via /etc/opencube.conf (http/https)
-- checkupdate_test - update check self-test (URL/JSON units + live probe)
-- clear - clear screen
-- config - read/write system config (config list|get|set|restore|path)
-- config_test - config subsystem self-test (write/read/get_all/delete/restore)
-- cr3test - test CR3 switching
-- cryptotest - test AES/SHA-256/HMAC with NIST vectors
-- dhtest - DH modexp 1024-bit (Oakley Group 1) timing + correctness
-- dskstat - show block devices
-- echo - echo the text back
-- exc - run exception self-test (#DE/#UD/#PF)
-- fatmount - mount FAT32 (fatmount &lt;dev&gt; &lt;path&gt;)
-- fatstat - show FAT32 stats
-- frag - show memory fragmentation
-- fstest - run VFS self-test (mkdir/write/read/ls)
-- halt - halt the kernel
-- heap - show kernel heap stats
-- heapbounds - heap bounds regression (BUG-0140 wrap / BUG-0141 ceiling)
-- heaptest - test heap overhead with 100 allocs
-- help - show this message
-- irqabitest - IRQ-entry ABI regression (BUG-0137 align / BUG-0138 DF)
-- kill - kill a task (kill &lt;tid&gt;)
-- l1test - test L1 job_create/job_list/job_control with running process
-- lang - show or set the shell output language (lang [en|zh])
-- ldd - list dynamic dependencies (ldd &lt;program&gt;)
-- mem - show physical memory stats
-- memtest - run memory test (PMM + heap)
-- mounts - list VFS mount table (alias for mount)
-- multi - spawn 3 tasks with interleaved output
-- nice - change priority (nice &lt;tid&gt; &lt;prio&gt;)
-- nvme - NVMe controller/queue status
-- pftest - test page fault handling
-- pmmrace - BUG-0043 repro: PMM bitmap race thread-vs-IRQ
-- poweroff - alias of shutdown
-- ps - list all tasks
-- reboot - reboot the machine (reboot)
-- rollback - roll back to slot A (rollback)
-- run - run a user program (hello/badapp/loop/fork_test/.../dyn_test/so_test/dyn_hello/
-- sched - show scheduler stats
-- shutdown - power off (flush + ACPI/Bochs/APM ports)
-- sleep - delay for N seconds (sleep &lt;sec&gt;)
-- spawn - spawn a test kernel thread
-- ssh - SSH client connect (ssh &lt;ip&gt; [port] [user] [password])
-- sshd - SSH server (sshd [port=22] [user=oc] [password=oc])
-- stats - show interrupt/timer stats
-- syncstat - show sync primitive stats
-- synctest - test sync primitives (spinlock/mutex/sem)
-- timer - register a 500ms one-shot timer
-- uname - print OS name (uname [-a|-s|-r|-m])
-- update - check + install system update (update [local &lt;pkg&gt; | --local &lt;pkg&gt; | --status])
-- vmkernelpt - VMM PT-ownership regression (BUG-0136)
-- vmmap - show address space mappings
-- vmtest - run virtual memory test
-
-## Networking (16)
-<a id="network"></a>
-
-- arp - show ARP cache
-- dhcp - get IP via DHCP
-- dns - resolve domain name (dns &lt;name&gt; [aaaa|cname|mx|txt|ns|srv])
-- dnstest - DNS record-type self-test (A/AAAA/MX/TXT/NS/SRV live)
-- firewall - show/add/del firewall rules (chains, states, policies, conntrack)
-- ifconfig - show network interface info
-- ip - show/set IP address
-- lspci - list PCI devices
-- netstat - show network statistics and sockets
-- nf_test - netfilter self-test (rules, conntrack, policies, real-path)
-- ping - send ICMP echo (ping &lt;host&gt;)
-- route - show/add/del routing table (route add &lt;dst&gt; &lt;mask&gt; &lt;gw&gt;)
-- tcpcc_test - CUBIC congestion control self-test vectors
-- tcpstats - show TCP reliability stats (cwnd, rto, etc.)
-- tcptest - TCP option negotiation self-test (MSS/WScale/SACK/TS live)
-- wget - download file via HTTP (wget &lt;host&gt; [port] [path])
-
-## Bluetooth (1)
-<a id="shell-bt"></a>
-
-- bt - bluetooth: status/usb/uart/test (HCI/L2CAP/RFCOMM/SDP/SPP/HID)
-
-## Cameras (UVC) (2)
-<a id="shell-camera"></a>
-
-- uvc - camera subsystem status (UVC devices, formats, frames)
-- uvctest - camera self test (JPEG decode, UVC descriptor parse, core)
-
-## Chipset (ACPI/PCI/i2c) (16)
-<a id="shell-chipset"></a>
-
-- acpi - dump ACPI tables (RSDP/FADT/DSDT/MCFG)
-- acpidev - list ACPI namespace devices (AML)
-- acpipow - ACPI power status (S1-S5/SCI/GPE/FACS)
-- acpitest - AML interpreter self-test + DSDT checks
-- i2cdetect - scan I2C/SMBus buses for devices
-- i2cget - read I2C byte (i2cget &lt;bus&gt; &lt;addr&gt; [reg])
-- i2cset - write I2C byte (i2cset &lt;bus&gt; &lt;addr&gt; &lt;reg&gt; &lt;val&gt;)
-- i2ctest - I2C core/controller self-test
-- msitest - LAPIC self-IPI + MSI/MSI-X device fire test
-- pcibars - list PCI devices with sized BARs
-- pcidump - dump PCI config space (pcidump &lt;b:d.f&gt;)
-- pcie - PCIe MMCONFIG state + capability walk
-- smbus - list SMBus devices from the scan
-- smbustest - SMBus protocol test (byte/word/block)
-- touchpad - touchpad status + pending gesture events
-- touchtest - multitouch pipeline self-test (tap/scroll/pinch/swipe)
-
-## Shell core (built-ins) (6)
-<a id="shell-core"></a>
-
-- alias - set/show aliases
-- export - set env var (export NAME=value)
-- nano - nano-style editor (nano &lt;file&gt;; ^O save ^X exit)
-- set - list env vars
-- unalias - remove an alias
-- vi - vi editor, two-mode (hjkl move, i/a/o insert, ESC, :w :q :wq :q!)
-
-## Crash recovery and dumps (3)
-<a id="shell-crash"></a>
-
-- crashlog - show last exception crashes
-- crashtest - trigger kernel crash tests (panic/exc/pf/assert/wd/dump/policy)
-- dumpinfo - show core dump status (size/persisted/header)
-
-## Disks, partitions, filesystems (7)
-<a id="shell-disk"></a>
-
-- fsck - filesystem check
-- lsblk - list block devices
-- mkfs.exfat - format exFAT (mkfs.exfat &lt;dev&gt; confirm)
-- mkfs.ext4 - format ext4 (mkfs.ext4 &lt;dev&gt; confirm)
-- mkfs.fat32 - format FAT32 (mkfs.fat32 &lt;dev&gt; confirm)
-- parted - show partition table (parted [dev])
-- sync - flush disk cache
-
-## Disk/storage tests (8)
-<a id="shell-disk-test"></a>
-
-- ahci_test - WP-10a: AHCI init/ports/read-write test
-- ata_dma_test - WP-10a: ATA Bus-Master DMA test + PIO timing
-- disk_rw_test - WP-10a: rw round-trip on one device (disk_rw_test &lt;dev&gt;)
-- fs_mount_test - WP-10a: mkfs+mount FAT32 file round-trip (fs_mount_test &lt;dev&gt;)
-- nvme_test - WP-10a: NVMe init/queues/read-write test
-- partition_test - WP-10a: MBR+GPT parse test (partition_test [dev])
-- real_hw_test - WP-10a: real-hardware detection report
-- virtio_blk_test - WP-10a: virtio-blk capacity + read/write test
-
-## Files and the editor (18)
-<a id="shell-file"></a>
-
-- cat - print file contents (cat &lt;file&gt;)
-- cd - change directory (cd [path])
-- cp - copy file (cp &lt;src&gt; &lt;dst&gt;)
-- df - show disk/mount usage
-- du - directory usage (du [path])
-- edit - line editor (edit &lt;file&gt;; :i :d :p :w :q :wq)
-- grep - filter lines matching pattern (grep &lt;pattern&gt; [file])
-- ls - list directory (ls [path])
-- mkdir - make directory (mkdir &lt;path&gt;)
-- mount - list mounts, or mount a fs: mount &lt;type&gt; &lt;device&gt; &lt;path&gt;
-- mv - move/rename file (mv &lt;src&gt; &lt;dst&gt;)
-- pwd - print working directory
-- rm - delete file (rm &lt;file&gt;)
-- rmdir - remove directory (rmdir &lt;path&gt;)
-- touch - create empty file (touch &lt;path&gt;)
-- tree - tree view of directory (tree [path])
-- umount - unmount (umount &lt;path&gt;)
-- write - write text to file (write &lt;path&gt; &lt;text&gt;)
-
-## Health monitoring (3)
-<a id="shell-health"></a>
-
-- health - system health monitor (health [watch|export])
-- health export - write health JSON to /var/log/health.json
-- health watch - live health monitor, 1 s refresh (ENTER exits)
-
-## Infrared (2)
-<a id="shell-ir"></a>
-
-- ir - infrared status (CIR/SIR devices, carrier, counters)
-- irtest - infrared self test (NEC/RC5/RC6/SIRC round trips)
-
-## Kernel log (klog) (3)
-<a id="shell-log"></a>
-
-- dmesg - show the kernel log ring (dmesg [N])
-- logcat - filter the kernel log (logcat -l lvl -m mod -k key -t sec -n N [-f])
-- logctl - control the kernel log (logctl status|level|enable|disable|clear|flush|rotate|e
-
-## Network interface tests (18)
-<a id="shell-nic-test"></a>
-
-- bcm57xx - BCM57xx NIC status
-- bcm57xx_test - WP-10b: BCM57xx presence/link/send-recv test
-- e1000e - e1000e NIC status
-- e1000e_test - WP-10b: e1000e init/link/send-recv test
-- igb - igb NIC status
-- igb_test - WP-10b: igb init/link/send-recv test
-- ixgbe - ixgbe NIC status
-- ixgbe_test - WP-10b: ixgbe presence/link/send-recv test
-- nic_rw_test - WP-10b: send/recv correctness on all NICs
-- other_nic_test - WP-10b: legacy NICs (3c59x/nForce/AR81xx/Yukon)
-- rtl810x - RTL810x NIC status
-- rtl810x_test - WP-10b: RTL810x presence/link/send-recv test
-- rtl8125 - RTL8125 NIC status
-- rtl8125_test - WP-10b: RTL8125 presence/link/send-recv test
-- rtl8139 - RTL8139 NIC status
-- rtl8139_test - WP-10b: RTL8139 init/link/send-recv test
-- rtl8168 - RTL8168 NIC status
-- rtl8168_test - WP-10b: RTL8168 presence/link/send-recv test
-
-## Parallel port (4)
-<a id="shell-pargame"></a>
-
-- gameport - game port status (axes, buttons, calibration)
-- gameporttest - game port self test (axis reads, buttons, calibration)
-- parallel - parallel port status (IEEE 1284 modes, counters)
-- paralleltest - parallel self test (SPP write, EPP cycles, ECP probe)
-
-## Power management tests (6)
-<a id="shell-power-test"></a>
-
-- halt_test - verify halt path (live halt via 'halt')
-- help_a_test - verify help -a A-Z ordering
-- help_default_test - verify default help A-Z ordering
-- help_wp_test - verify help -w group ordering
-- poweroff_test - real power-off attempt (QEMU exits)
-- reboot_test - verify reboot path (live reset via 'reboot')
-
-## SCSI (2)
-<a id="shell-scsi"></a>
-
-- scsi - SCSI status (HBAs, targets, capacity, blk names)
-- scsitest - SCSI self test (CDB goldens, parsers, live target)
-
-## Sound tests (17)
-<a id="shell-snd-test"></a>
-
-- ac97 - AC'97 status
-- ac97_test - AC'97 init/play test
-- audio_rw_test - play/stop round-trip on every card
-- es1370 - ES1370/1371 status
-- es1370_test - ES1370 init/play test
-- hda - Intel HDA status
-- hda_test - Intel HDA init/codec/play test
-- play - play a test tone (play [rate])
-- sample_rate_test - 44100/48000 rate configuration test
-- sb16 - Sound Blaster 16 status
-- sb16_test - SB16 init/play test
-- sound - list registered sound cards
-- usb_audio_test - USB audio init/play test
-- usbaudio - USB audio status
-- virtio_snd_test - virtio-snd init/play test
-- virtiosnd - virtio-snd status
-- volume - get/set volume (volume [0-100])
-
-## Time sources (4)
-<a id="shell-timer"></a>
-
-- hpet - HPET: caps + counter + one-shot/periodic IRQ8 tests
-- pmtimer - ACPI PM timer: read + PIT calibration + wrap tests
-- rtc - CMOS RTC: time + status + UIE/PIE/alarm interrupt tests
-- tsc - TSC: reads + PIT/HPET/PMTimer calibration + delay test
-
-## OTA update tests (10)
-<a id="shell-update-test"></a>
-
-- ab_partition_test - A/B disk discovery + slots + flags (WP-10u)
-- real_update_test - end-to-end update phase 1 (WP-10u)
-- update_check_test - update manifest check with package fields (WP-10u)
-- update_download_test - download the update package (WP-10u)
-- update_install_test - install the package into slot B (WP-10u)
-- update_local_test - offline update flow via cmd_update --local (WP-10u)
-- update_pkg_test - gzip/DEFLATE + tar unit tests (WP-10u)
-- update_rollback_test - boot flags + rollback (WP-10u)
-- update_status_test - ota_update_get_status coverage (WP-10u)
-- update_verify_test - SHA256 verification of the package (WP-10u)
-
-## USB tests (9)
-<a id="shell-usb-test"></a>
-
-- usb - USB hosts/devices + class driver status
-- usb_core_test - USB core invariants + live transfers
-- usb_hotplug_test - USB hot-plug (usb_hotplug_test [wait-new N|wait-leave N])
-- usb_hub_test - USB external hub + children
-- usb_kbd_test - USB HID keyboard presence + injection
-- usb_mouse_test - USB HID mouse presence + event drain
-- usb_serial_test - USB serial TX/RX round
-- usb_storage_test - USB MSC drive capacity/rw/partitions
-- usbdev - USB device detail (usbdev [slot])
-
-## Watchdog (1)
-<a id="shell-wd"></a>
-
-- watchdog - watchdog status/control (hw TCO/WDAT + monitored slots + policy tests)
-
-## Wireless (1)
-<a id="shell-wireless"></a>
-
-- wifi - wireless: status/scan/test/sdio (802.11 families + SDIO bus)
-
-## Storage and block devices (4)
-<a id="storage"></a>
-
-- abcfg - show the grub.cfg files abdisk/install write
-- abdisk - create a bootable A/B update disk (abdisk &lt;dev&gt;; destroys data)
-- grub-install - write the GRUB BIOS boot loader (grub-install &lt;dev&gt;)
-- install - install the running system to a disk (install &lt;dev&gt;; destroys data)
-
-## TUI (terminal UI) (9)
-<a id="tui"></a>
-
-- tui - full-screen TUI main menu (arrows/Tab/Enter/Esc)
-- tui-drv - driver setup TUI (alias of tui-hw; page name optional)
-- tui-ext - TUI L1 extension lab: selftest + registries
-- tui-hw - hardware configuration TUI (optional: page name)
-- tui-net - wireless network TUI (WiFi + Bluetooth)
-- tui-sys - system settings TUI (host/net/storage/user/security/update/log/tui)
-- tui-sysinfo - system information TUI (optional: page name)
-- tui-test - run the TUI self-test suite (input/expected/actual/verdict)
-- tui-time - time TUI: clock/sources/set RTC/timezone
+- alias - name=val  set command alias
+- bg - send a job to the background
+- cd - [dir]  change directory (shell state)
+- env - show environment variables
+- exit - not available (use shutdown / reboot)
+- export - VAR=val  set environment variable
+- fg - [job]  bring a job to the foreground
+- history - show command history
+- jobs - list background jobs
+- set - show a variable
+- unalias - name  remove alias

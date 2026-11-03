@@ -1,203 +1,175 @@
 
 > Language: English ｜ [[Architecture-Overview|简体中文]]
 
-This document describes L0 as it exists in the tree - every component
-named below is a real file you can open. Line counts and per-directory
-detail live in `docs/data/stats.json` (regenerate: `make api-docs`).
+This document describes the tree as it exists in 3.0.0-WP06c - every
+component named below is a real file you can open. Line counts and
+per-directory detail live in `docs/data/stats.json` (regenerate:
+`make api-docs`).
 
-## The big picture
+## The two rings
+
+Open Cube OS is a two-ring system:
+
+- **L0 - provides services.** A pure service kernel: the core
+  mechanisms, the drivers, the root services and the interface
+  surface. 3.0.0-WP03 deleted the L0 user plane entirely - the `oc>`
+  shell, every shell command, the TUI framework and the input method
+  engine are gone; L0 finishes boot at `L0 ready, waiting for L1`
+  and hands the machine to the default ring-3 entry.
+- **L1 - uses services.** Ring-3 user applications that reach L0
+  capability through the extension surface (the `SYS_L1SVC` op
+  table and the classic syscall ABI). 3.0.0-WP04 moved every command
+  into L1: **275 programs under `src/L1/`** (242 app folders + 8 flat
+  `.c` + 25 flat `.asm`) - one command = one app = one folder. The
+  default boot entry is the ring-3 `ush` shell (`OC_L1_APP_DECL("ush",
+  ..., dflt=1)` in `src/L0/boot/l1_launcher.c`); **285 commands = 274
+  registry apps + 11 ush built-ins, zero in L0**.
 
 ```
-                       GRUB 2.12 (hybrid BIOS + UEFI ISO)
-                                     |  multiboot2 + kernel-as-module
-        +----------------------------+----------------------------+
-        |                 boot/boot.S                            |
-        |   32-bit entry -> GDT -> 2 MiB identity map of the      |
-        |   first 4 GiB -> PAE+LME+PGE -> long mode -> kmain      |
-        +----------------------------+----------------------------+
-                                     |
-   kernel/main.c  (kmain: bring-up order = the boot log you see)
-        |
-   +----+------------+------------+-------------+------------+
-   |                 |            |             |            |
- kernel/arch/x86_64 kernel/core  kernel/mem   kernel/lib   kernel/crypto
-   IDT/GDT/TSS      scheduler    PMM/VMM/heap string/tar  RSA/EC/AEAD/
-   exceptions       syscalls 53   4 KiB pages  gzip/config  X.509/SHA
-   IRQ 8259 remap   ring3+ELF    free-list     klog
-   LAPIC/timers     signals      kmalloc
-   context switch   soft timers
-        |
-   +----------------+----------------+---------------+
-   |                |                |               |
- drivers/*        fs/              net/            shell/
- 16 families      VFS + ramfs      e1000-family    parser/executor
- block NVME AHCI  FAT32 exFAT      ARP IPv4 ICMP   233 commands
- ATA DMA virtio   ext4             UDP DNS TCP     pipes/redirection
- USB xHCI/EHCI/   node cache       sockets TLS     env/aliases
- OHCI UHCI MSC    mount crossing   SSH client      line editor
- HID audio serial congestion       sshd server    script lang
- PCI PCIe ACPI    /etc volume      firewall        editor
- I2C SMBus HPET                    tcp cc          TUI bridge
- RTC TSC PM timer
- wireless bt SD   tui/            chinese/        l1/
- camera UVC IR    desktop,        CN console      162-numbered
- gameport parallel menus, forms,  font 16x16      extension surface
- SCSI LSI 53C8xx  editor, apps    pinyin IME      + solib loader
+              OCBL - the in-tree bootloader (hybrid BIOS + UEFI ISO)
+              512-byte real-mode stage 1 (El Torito / MBR) or the EFI
+              entry -> 16 -> 32 -> 64-bit long mode, dynamic disk scan,
+              boot menu with a 10 s countdown (no GRUB in the chain)
+        +-------------------------+-------------------------+
+        |              src/L0/boot/boot.S                  |
+        |  32-bit entry -> GDT -> 2 MiB identity map of    |
+        |  the first 4 GiB -> PAE+LME+PGE -> long mode     |
+        +---------------------------------------------------+
+                               |  kmain (src/L0/boot/kmain.c)
+        +-------------------------+-------------------------+
+        |  PHASE 1  kernel core mechanisms                  |
+        |    core/console (serial/fb platform text layer),  |
+        |    IDT/PIC/exceptions, PIT, PMM/VMM/heap,         |
+        |    scheduler/sync, userspace, registry,           |
+        |    ACPI/PCIe/watchdog-hw/chipset, RTC/HPET        |
+        |  PHASE 2  drivers + driver-free services          |
+        |    VFS + ramfs (driver-free); block/USB/wireless/ |
+        |    SD/BT/camera/misc driver families              |
+        |  PHASE 3  driver-dependent services               |
+        |    FAT/exFAT/ext4 + config + A/B (after block),   |
+        |    wireless (after fs-mounted firmware),          |
+        |    net (after NIC), snd (after the snd family)    |
+        |  PHASE 4  interfaces ready                        |
+        |    crash dump/crashlog/soft wdt, health monitor,  |
+        |    update check, the OCIRE embed confirmation     |
+        +---------------------------------------------------+
+                               |
+                     "L0 ready, waiting for L1"
+                               |
+                    l1 launcher -> ush (ring 3)
+                               |
+          exit / failure -> L0 halts honestly (reboot or the
+          OCBL menu; the 2.x oc> recovery fallback is gone)
 ```
 
-## Boot flow (what the serial log shows, in order)
+(The boot prints `boot chain N/4` markers for the middle phases;
+`tools/check_deps.py` gates the layer directions below.)
 
-1. GRUB loads `boot/opencube.elf` (the kernel is also attached as a
-   multiboot2 module tagged `self` - the installer pattern, so
-   `install`/`abdisk` can copy the *exact* running kernel onto a disk).
-2. `boot/boot.S`: 32-bit entry point, own GDT, identity-map the first
-   4 GiB with 2 MiB pages, PAE + LME + PGE, switch to 64-bit long
-   mode, call `kmain`.
-3. `kernel/arch/x86_64/arch_multiboot2.c` parses the multiboot2 info
-   (framebuffer, memory map, command line, ACPI RSDP tags) - with
-   full malformed-input hardening: per-tag minimums, NUL-termination
-   checks, truncated-tag rejection.
-4. `kmain` brings up, in boot-log order: framebuffer console and font,
-   IDT/GDT/TSS (256 gates, IST stacks for #DF/#MC and debug),
-   8259 PIC remap, PIT @ 100 Hz, PS/2 keyboard, COM1 serial RX,
-   line editor, exceptions (with a live #DE/#UD/#PF self-test),
-   PMM, VMM, heap, then the driver domains, VFS, network, shell.
-5. Shell registers its 233 commands (`shell command system (233
-   commands)` line), crash recovery arms, and the `oc>` prompt appears.
+## The L0 tree (3.0.0-WP03 layout)
 
-## Memory management
+```
+src/L0/
+  boot/     the composition root: boot.S, long mode entry, the
+            multiboot2 header/stub, kmain.c, the L1 launcher and the
+            boot self-tests. May depend on every layer.
+  core/     kernel mechanisms: scheduling, sync, timers, usermode,
+            the panic slots (arch_exceptions), the declaration
+            registry, the captured-output primitive, mem/, lib/
+            (string/log/klog-ring/config-kv), console/ (the mb2
+            framebuffer platform text layer), arch/{x86_64,arm64,
+            riscv} and generated/.  Depends on nothing above it.
+  drivers/  hardware drivers, one folder per family (block, nic,
+            snd, usb, input, pci, acpi, i2c, time, wireless,
+            bluetooth, sd, camera, misc, scsi).  No services
+            dependencies.
+  services/ root services - the folder is the interface facet:
+            fs block net audio font encoding display loader
+            selfhost ocembed | sysapi ipc klog health crash
+            (+ time power crypto camera usb bodies).  May depend on
+            core/ and drivers/ (and, where a real dependency
+            exists, on other services - fs before selfhost, for
+            example).
+src/L1/     the ring-3 world: 275 programs (242 app folders + 8 flat
+            .c + 25 flat .asm) - ush (the only OC_L1_APP_DECL default
+            entry), the TUI desktop family, the editor, the Chinese
+            console + IME, and one command per app (built by
+            `make l1apps`).
+ocbl/       OCBL, the in-tree bootloader (BIOS stage 1 + EFI entry,
+            the boot menu, the ocbl-install target) - a separate
+            freestanding build (ocbl/ocbl.mk). NOT part of L0.
+ocire/      the independent recovery kernel (a separate freestanding
+            binary, own build in ocire/ocire.mk).  NOT part of L0.
+```
 
-- **PMM** (`kernel/mem/mem_pmm.{c,h}`): bitmap allocator over 4 KiB
-  page frames from the multiboot2 memory map; reserved regions (kernel
-  code, framebuffer, mbi) marked used at init; O(1) alloc/free.
-- **VMM** (`kernel/mem/mem_vmm.{c,h}`): 4-level page tables; the
-  kernel keeps the boot-time identity map of the first 4 GiB; APIs
-  create and manipulate additional address spaces (user processes).
-  Page protection flags map to rw/nx/user bits.
-- **Heap** (`kernel/mem/mem_heap.{c,h}`): kmalloc/kfree/krealloc/
-  kzalloc, free-list with first-fit and coalescing, 16-byte aligned
-  blocks (a historical 40-vs-32-byte header bug taught us the hard
-  way), 16 MiB fail-fast ceiling.
-- **#PF growth**: stack-growth and heap-growth page faults are real
-  fault handling in `kmain`'s exception path - illegal accesses
-  escalate to the crash path.
+**The dependency rule** (enforced by `tools/check_deps.py`, run in
+the test matrix): `core/` must not depend on `drivers/` or
+`services/`; `drivers/` must not depend on `services/`.  The inversions
+this required in WP-03 G5: the platform console stack lives in
+`core/console`; the klog ring is a core mechanism with the on-disk
+sink in `services/klog` installed as an emit hook; crash capture
+lives in `services/crash` and installs its handlers into the
+core-owned panic slots; the config store keeps the key-value
+mechanism in core with the fs backend installed from `services/fs`.
 
-## Scheduling and time
+## Extension by adding a file
 
-- **Scheduler** (`kernel/core/core_sched.{c,h}`): preemptive,
-  priority + time-slice round-robin over task control blocks; context
-  switch in `arch/x86_64/arch_context_switch.S`-family assembly with
-  ABI-probe-verified alignment.
-- **Timer** (`kernel/core/core_timer.{c,h}`): PIT at 100 Hz drives
-  ticks, `g_boot_time_ms` and the soft-timer wheel. HPET, the ACPI
-  PM timer and the TSC are supported as *additional* time sources
-  (`drivers/time/`).
-- **Watchdog** (`kernel/core/core_watchdog.{c,h}`): monitored task
-  slots with timeout policy (the `watchdog` command), plus true
-  hardware watchdog bring-up where firmware offers it - Intel TCO
-  (verified live on QEMU q35: PMBASE discovery, armed status,
-  real hard reset + second boot) and ACPI WDAT tables.
+Nothing registers into global tables through runtime calls.  A
+driver, a service or an L1 app declares its identity IN THE FILE
+THAT IMPLEMENTS IT via the `OC_*_DECL` macros (`core_registry.h`);
+each macro places a const descriptor into a dedicated linker section
+(`.oc_drvs`, `.oc_svcs`, `.oc_apps`) and `core_registry_collect()`
+walks the section boundaries at boot.  Adding a new driver or
+service = adding one `.c` file in the right folder plus one
+declaration line - no boot-file edit, no registration call site
+(live-tested in the G3 evidence: one new file with one
+`OC_DRIVER_DECL` was collected at runtime, then removed).
 
-## Interrupts and exceptions
+The register-class L1 interfaces of v1 (`driver_block_register`,
+`driver_nic_register`, ...) died with the section mechanism; their
+operation-class siblings (read/write/send/recv/...) remain the
+surface (see INTERFACES.md for the full table and the v1->v2->v3
+fate record).
 
-`kernel/arch/x86_64/arch_idt.{c,h}` + `arch_irq.c`: 256-entry IDT,
-TSS with IST1 (panic stack for #DF/#MC) and IST2 (dedicated
-exception-exit stack - never a context switch on IST2), 8259 remap to
-vectors 32-47, LAPIC handling, and a full exception frame path that
-feeds crash dump generation. A live 3/3 (#DE/#UD/#PF) self-test runs
-on every boot.
+## The interface surface
 
-## Ring 3, syscalls, processes
+Ring 3 reaches L0 through two doors:
 
-- **Syscall ABI** (`kernel/core/core_syscall.h`): `rax`=number,
-  `rdi/rsi/rdx/r10`=args, `rax`=result. 53 syscall numbers
-  (verify: `grep -c '#define SYS_' kernel/core/core_syscall.h`).
-- **User mode** (`kernel/core/core_usermode.{c,h}`): ELF loader,
-  process table, signals, ring-3 entry/fork in assembly.
-- **User programs** (`userprogs/`): hello, fork/exec/pipe/signal/
-  select/mmap tests, dynamic linking with a real in-tree loader
-  (`libs/ld_so.c`) - shared objects, `dlsym`, PIE and relocation
-  tests all run as shell commands.
+- the classic syscall ABI (`src/L0/services/sysapi/core_syscall.h`,
+  54 syscalls), including `SYS_L1SVC(110)`: `(category, op, arg,
+  out, cap)` routed by the registry to the owning service's
+  `l1_dispatch`.
+- the categories/ops are the frozen ABI table in
+  `src/L0/services/sysapi/l1svc_defs.h`: **20 categories / 190
+  numbered entries** (category number -> the owning services/
+  folder; category 18 "ocire" is the declared exception - the OCIRE
+  log-agent contract's ABI name, implemented by `services/ocembed/`).
+  Ops are plain ASCII text renderers - the ring-3 side formats
+  nothing.
 
-## Filesystems
+## The OCIRE embed (3.0.0-WP03 G4)
 
-- **VFS** (`fs/fs_vfs.{c,h}`): uniform open/read/write/seek/close/
-  stat/mkdir/rmdir/readdir/lookup over registered fs types; the node
-  tree crosses mount points transparently; per-fs case sensitivity;
-  permission bits enforced; i64 seek.
-- **Filesystems**: FAT32 (LFN with alias + collision scan + checksum
-  validation, dual-FAT mirror, FSINFO), exFAT (active FAT), ext4
-  (read/write with extent support), ramfs (sparse holes zeroed).
-- **Block layer** (`drivers/block/driver_block_blk.{c,h}`): register/
-  read/write/flush with per-instance names, partition scanning,
-  AHCI, ATA/ATA-DMA (with PRDT alignment guaranteed by the 32-byte
-  heap header), NVMe, virtio-blk.
-- **/etc volume**: a 32 MiB FAT32 image mounted at /etc holding
-  `opencube.conf`, SSH host keys, kernel logs - so configuration
-  survives reboots (`etc.img` target).
+When the OCIRE recovery supervisor (see `ocire/`) hands the machine
+to OCOS via kexec, it passes boot facts on the command line
+(`oc.mb= oc.log= oc.logsecs= oc.wdt= oc.agent=1`) and attaches its
+log agent as a multiboot2 module.  `services/ocembed/` closes the
+loop on the OCOS side: it parses the facts, writes SIGNAL_OK into
+the recovery mailbox, disarms the i6300esb watchdog inside the
+supervised 60 s window, spawns the agent as the protected
+`ocire_guard` process (kill is refused by sys_kill), serves the
+guard-only `L1SVC_CAT_OCIRE` channel (boot-log append + kernel-log
+snapshot) and arms whole-disk write protection on the recovery disk.
+On a normal OCBL boot no fact is present and the service stays
+dormant.  The five regression properties (partition isolation, boot
+signal, bidirectional interfaces, process protection, whole-disk
+hard protection) are tested end-to-end by
+`tools/run_ocire_supervised_tests.py`.
 
-## Network stack
+## Kernel abilities that stayed
 
-`net/net_core.{c,h}` and friends - a self-contained stack: PCI
-discovery, e1000-family NIC drivers (e1000/e1000e/igb/ixgbe; rtl8139/
-rtl8169-family; BCM57xx), Ethernet + ARP + IPv4 + ICMP + UDP + DNS +
-TCP with congestion control (`net_tcp_cc.c`), a socket API for user
-programs, stateful firewall, `wget`/`dns`/`ping`/`route` commands.
-On top of it: a TLS 1.2/1.3 client with RSA/ECDHE, X.509 chain
-verification (RFC 6125 hostname policy) and a real SSH client +
-SSH server (`net_sshd.c`, key exchange via curve25519/ed-style
-primitives, host keys on /etc). The DRBG seeding is RDRAND +
-re-mixed RDTSC (NIST SP 800-90A HMAC_DRBG).
-
-## Drivers
-
-16 families under `drivers/` - each with its own bring-up manual page
-under `docs/drivers/`. Highlights: UHCI/OHCI/EHCI/xHCI USB stacks
-with MSC (mass storage), HID, serial, audio classes; HDA/AC97/SB16/
-ES1370/virtio sound; i2c + SMBus; wireless (ath/brcm/iwlwifi/rtlwifi
-families) and bluetooth (HCI/L2CAP/RFCOMM/SDP/SPP + HID) layers;
-UVC cameras with MJPEG; SD/SDHCI; SCSI (LSI 53C8xx family); ACPI
-with a real AML namespace walker (FADT/DSDT/MCFG, S3 suspend/resume
-in `arch_acpi_s3*.S`); chipset time sources (HPET/PM timer/TSC/CMOS
-RTC).
-
-## Shell and TUI
-
-- **Shell** (`shell/`): tokeniser, env vars, aliases, pipes,
-  redirection, background jobs, wildcards, command chains
-  (`;` `&&` `||`), cwd, script language, `help -a/-w` two views,
-  233 commands, line editor with history, a text `editor`.
-- **TUI** (`tui/`): the windowing layer on top of the framebuffer -
-  desktop with taskbar/launcher, menus, forms, panels, text widgets,
-  a TUI editor, system monitor apps, and the extension surface
-  `tui/tui_ext.h` (37 callable declarations) that L1 modules use.
-
-## Chinese console layer
-
-`chinese/` adds a 16x16 bitmap font, GB-encoded console rendering,
-pinyin IME, and CN variants of the TUI hardware/net/sysinfo apps -
-selectable at build time (`CONFIG_CHINESE`), ASCII-equivalent fallbacks
-when disabled. System strings remain ASCII by contract.
-
-## L1 extension surface
-
-The numbered 162-interface surface (see `INTERFACES.md`) plus the
-driver/OTA/watchdog/health/klog headers; a shared-object loader
-(`libs/ld_so.c`) lets L1 modules load at runtime. The TUI command
-bridge demonstrates the pattern end-to-end.
-
-## OTA and A/B updates
-
-`kernel/ota/`: update manifest verification (SHA256 + signature),
-download, staged install onto A/B slots (`ota_ab.{c,h}`), rollback,
-boot-slot flags consumed by the GRUB menu (slot ISO / A / B).
-The `update` command chain runs the whole flow; `ab_partition_test`
-exercises slot management on a scratch disk.
-
-## Crash recovery
-
-`kernel/core/core_crash.c` + `shell/shell_cmds_crash.c`: panic path
-with register dump to serial + crashlog on the /etc volume, dump
-inspection via `dumpinfo`, an in-guest `crashtest`, and the WinRE-style
-recovery posture: the system boots into the `oc>` shell by default,
-so "recovery" is the primary interface, not a special mode.
+The kernel log ring (+ the `/var/log/kernel.log` sink), the health
+monitor (1 s sampling + alarms), crash capture (core dump +
+crashlog + the panic path), the soft watchdog slots and the hardware
+watchdog (TCO/WDAT) are all L0-side mechanisms - the L0 COMMAND
+entries that used to drive them died with the user plane; the
+mechanisms themselves boot-armed and testable (the batteries in
+`evidence/3_0_0_wp03_*`).

@@ -16,4 +16,4 @@ Everything an operator needs to run Open Cube OS.
 | [[TUI-Guide-EN|tui-guide]] | the desktop, apps, keyboard model |
 | [[Chinese-Console-EN|chinese-console]] | the CN layer, IME, the ASCII contract |
 | [[Recovery-EN|recovery]] | the WinRE workflow, crash artifacts, rescue kit |
-| [[Command-Reference-EN|commands]] | ALL 233 command reference pages, 26 domains |
+| [[Command-Reference-EN|commands]] | ALL 251 command reference pages, 13 domains (every command home: L0, SVC, built-ins) |

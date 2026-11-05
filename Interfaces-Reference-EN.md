@@ -2,7 +2,7 @@
 
      Do not hand-edit the tables; edit the generator or the
      surface headers instead. -->
-# Open Cube OS Interface Reference (3.0.0-WP06c)
+# Open Cube OS Interface Reference (3.0.0-WP06g3)
 
 Every entry below is extracted from the real tree at generation
 time: the L0 command declarations straight from the OC_SHELL_CMD
@@ -12,15 +12,15 @@ and src/L0/services/sysapi/l1svc_defs.h, the kernel-side
 declarations from the service headers. Regenerate with
 `make api-docs`.
 
-- v1.0.0 commands (compatibility baseline): **233** - all mapped
+- v1.0.0 commands (compatibility baseline): **219** - all mapped
   below, none dropped
-- 3.0.0-WP06c command homes: **285 total** = 0 in the L0 recovery
-  shell + 274 ring-3 registry apps (src/L1/) + 11 ush built-ins
-- L1SVC service surface: **20 categories / 190 numbered ops**
+- 3.0.0-WP06g3 command homes: **0 total** = 0 in the L0 recovery
+  shell + 0 ring-3 registry apps (src/L1/) + 0 ush built-ins
+- L1SVC service surface: **20 categories / 195 numbered ops**
 - Kernel-side declarations across the service headers: **76**
 - Syscalls: 54 (`grep -c '#define SYS_' src/L0/services/sysapi/core_syscall.h`,
   SYS_L1SVC(110) added in 2.0.0)
-- Source lines: **128,890** across 624 files (README verification
+- Source lines: **131,943** across 635 files (README verification
   command; .c/.h/.S, generated data blobs excluded)
 
 2.0.0 is a breaking re-architecture, stated precisely (2.1.0
@@ -54,7 +54,7 @@ start).
 | Command | One-line help | Category |
 |---------|---------------|----------|
 
-### 1b - Ring-3 service commands (ush, 0 SVC rows + 11 built-ins)
+### 1b - Ring-3 service commands (ush, 0 SVC rows + 0 built-ins)
 
 The default boot entry (ush, ring 3) routes these through
 SYS_L1SVC(110) to the owning L0 service; the built-ins run
@@ -76,9 +76,9 @@ unchanged by dual-homing.
 Dual-homed with L0 (listed in Part 1a, reachable from ush
 too): .
 
-Built-ins: `alias`, `bg`, `cd`, `env`, `exit`, `export`, `fg`, `history`, `jobs`, `set`, `unalias`.
+Built-ins: .
 
-## Part 1c - v1.0.0 -> 3.0.0-WP06c command mapping (233 rows)
+## Part 1c - v1.0.0 -> 3.0.0-WP06g3 command mapping (219 rows)
 
 The compatibility contract: every 1.0.0 command and where it
 lives now. `L0` = recovery shell (same name), `SVC` = ring-3
@@ -91,239 +91,225 @@ session classes).
 
 | v1.0.0 command | v2.0.0 home |
 |----------------|-------------|
-| `ab_partition_test` | builtin (ush) |
-| `abcfg` | builtin (ush) |
-| `abdisk` | builtin (ush) |
-| `ac97` | builtin (ush) |
-| `ac97_test` | builtin (ush) |
-| `acpi` | builtin (ush) |
-| `acpidev` | builtin (ush) |
-| `acpipow` | builtin (ush) |
-| `acpitest` | builtin (ush) |
-| `ahci` | builtin (ush) |
-| `ahci_test` | builtin (ush) |
-| `alias` | builtin (ush) |
-| `arp` | builtin (ush) |
-| `ata` | builtin (ush) |
-| `ata_dma_test` | builtin (ush) |
-| `audio_rw_test` | builtin (ush) |
-| `bcm57xx` | builtin (ush) |
-| `bcm57xx_test` | builtin (ush) |
-| `bt` | builtin (ush) |
-| `cat` | builtin (ush) |
-| `cd` | builtin (ush) |
-| `checkupdate` | builtin (ush) |
-| `checkupdate_test` | builtin (ush) |
-| `chinese` | builtin (ush) |
-| `chinesetest` | builtin (ush) |
-| `clear` | builtin (ush) |
-| `config` | builtin (ush) |
-| `config_test` | builtin (ush) |
-| `cp` | builtin (ush) |
-| `cr3test` | builtin (ush) |
-| `crashlog` | builtin (ush) |
-| `crashtest` | builtin (ush) |
-| `cryptotest` | builtin (ush) |
-| `df` | builtin (ush) |
-| `dhcp` | builtin (ush) |
-| `dhtest` | builtin (ush) |
-| `disk_rw_test` | builtin (ush) |
-| `dmesg` | builtin (ush) |
-| `dns` | builtin (ush) |
-| `dnstest` | builtin (ush) |
-| `dskstat` | builtin (ush) |
-| `du` | builtin (ush) |
-| `dumpinfo` | builtin (ush) |
-| `e1000e` | builtin (ush) |
-| `e1000e_test` | builtin (ush) |
-| `echo` | builtin (ush) |
-| `edit` | builtin (ush) |
-| `encoding` | builtin (ush) |
-| `encoding-test` | builtin (ush) |
-| `es1370` | builtin (ush) |
-| `es1370_test` | builtin (ush) |
-| `exc` | builtin (ush) |
-| `export` | builtin (ush) |
-| `fatmount` | builtin (ush) |
-| `fatstat` | builtin (ush) |
-| `firewall` | builtin (ush) |
-| `font` | builtin (ush) |
-| `font-test` | builtin (ush) |
-| `frag` | builtin (ush) |
-| `fs_mount_test` | builtin (ush) |
-| `fsck` | builtin (ush) |
-| `fstest` | builtin (ush) |
-| `gameport` | builtin (ush) |
-| `gameporttest` | builtin (ush) |
-| `grep` | builtin (ush) |
-| `grub-install` | builtin (ush) |
-| `halt` | builtin (ush) |
-| `halt_test` | builtin (ush) |
-| `hda` | builtin (ush) |
-| `hda_test` | builtin (ush) |
-| `health` | builtin (ush) |
-| `health export` | **MISSING** |
-| `health watch` | **MISSING** |
-| `heap` | builtin (ush) |
-| `heapbounds` | builtin (ush) |
-| `heaptest` | builtin (ush) |
-| `help` | builtin (ush) |
-| `help_a_test` | builtin (ush) |
-| `help_default_test` | builtin (ush) |
-| `help_wp_test` | builtin (ush) |
-| `hpet` | builtin (ush) |
-| `i2cdetect` | builtin (ush) |
-| `i2cget` | builtin (ush) |
-| `i2cset` | builtin (ush) |
-| `i2ctest` | builtin (ush) |
-| `ifconfig` | builtin (ush) |
-| `igb` | builtin (ush) |
-| `igb_test` | builtin (ush) |
-| `ime` | builtin (ush) |
-| `ime-test` | builtin (ush) |
-| `install` | builtin (ush) |
-| `ip` | builtin (ush) |
-| `ir` | builtin (ush) |
-| `irqabitest` | builtin (ush) |
-| `irtest` | builtin (ush) |
-| `ixgbe` | builtin (ush) |
-| `ixgbe_test` | builtin (ush) |
-| `kill` | builtin (ush) |
-| `l1test` | builtin (ush) |
-| `lang` | builtin (ush) |
-| `ldd` | builtin (ush) |
-| `logcat` | builtin (ush) |
-| `logctl` | builtin (ush) |
-| `ls` | builtin (ush) |
-| `lsblk` | builtin (ush) |
-| `lspci` | builtin (ush) |
-| `mem` | builtin (ush) |
-| `memtest` | builtin (ush) |
-| `mkdir` | builtin (ush) |
-| `mkfs.exfat` | builtin (ush) |
-| `mkfs.ext4` | builtin (ush) |
-| `mkfs.fat32` | builtin (ush) |
-| `mount` | builtin (ush) |
-| `mounts` | builtin (ush) |
-| `msitest` | builtin (ush) |
-| `multi` | builtin (ush) |
-| `mv` | builtin (ush) |
-| `nano` | builtin (ush) |
-| `netstat` | builtin (ush) |
-| `nf_test` | builtin (ush) |
-| `nic_rw_test` | builtin (ush) |
-| `nice` | builtin (ush) |
-| `nvme` | builtin (ush) |
-| `nvme_test` | builtin (ush) |
-| `other_nic_test` | builtin (ush) |
-| `parallel` | builtin (ush) |
-| `paralleltest` | builtin (ush) |
-| `parted` | builtin (ush) |
-| `partition_test` | builtin (ush) |
-| `pcibars` | builtin (ush) |
-| `pcidump` | builtin (ush) |
-| `pcie` | builtin (ush) |
-| `pftest` | builtin (ush) |
-| `ping` | builtin (ush) |
-| `play` | builtin (ush) |
-| `pmmrace` | builtin (ush) |
-| `pmtimer` | builtin (ush) |
-| `poweroff` | builtin (ush) |
-| `poweroff_test` | builtin (ush) |
-| `ps` | builtin (ush) |
-| `pwd` | builtin (ush) |
-| `real_hw_test` | builtin (ush) |
-| `real_update_test` | builtin (ush) |
-| `reboot` | builtin (ush) |
-| `reboot_test` | builtin (ush) |
-| `rm` | builtin (ush) |
-| `rmdir` | builtin (ush) |
-| `rollback` | builtin (ush) |
-| `route` | builtin (ush) |
-| `rtc` | builtin (ush) |
-| `rtl810x` | builtin (ush) |
-| `rtl810x_test` | builtin (ush) |
-| `rtl8125` | builtin (ush) |
-| `rtl8125_test` | builtin (ush) |
-| `rtl8139` | builtin (ush) |
-| `rtl8139_test` | builtin (ush) |
-| `rtl8168` | builtin (ush) |
-| `rtl8168_test` | builtin (ush) |
-| `run` | builtin (ush) |
-| `sample_rate_test` | builtin (ush) |
-| `sb16` | builtin (ush) |
-| `sb16_test` | builtin (ush) |
-| `sched` | builtin (ush) |
-| `scsi` | builtin (ush) |
-| `scsitest` | builtin (ush) |
-| `set` | builtin (ush) |
-| `shutdown` | builtin (ush) |
-| `sleep` | builtin (ush) |
-| `smbus` | builtin (ush) |
-| `smbustest` | builtin (ush) |
-| `sound` | builtin (ush) |
-| `spawn` | builtin (ush) |
-| `ssh` | builtin (ush) |
-| `sshd` | builtin (ush) |
-| `stats` | builtin (ush) |
-| `sync` | builtin (ush) |
-| `syncstat` | builtin (ush) |
-| `synctest` | builtin (ush) |
-| `tcpcc_test` | builtin (ush) |
-| `tcpstats` | builtin (ush) |
-| `tcptest` | builtin (ush) |
-| `timer` | builtin (ush) |
-| `touch` | builtin (ush) |
-| `touchpad` | builtin (ush) |
-| `touchtest` | builtin (ush) |
-| `tree` | builtin (ush) |
-| `tsc` | builtin (ush) |
-| `tui` | builtin (ush) |
-| `tui-drv` | builtin (ush) |
-| `tui-ext` | builtin (ush) |
-| `tui-hw` | builtin (ush) |
-| `tui-net` | builtin (ush) |
-| `tui-sys` | builtin (ush) |
-| `tui-sysinfo` | builtin (ush) |
-| `tui-test` | builtin (ush) |
-| `tui-time` | builtin (ush) |
-| `umount` | builtin (ush) |
-| `unalias` | builtin (ush) |
-| `uname` | builtin (ush) |
-| `update` | builtin (ush) |
-| `update_check_test` | builtin (ush) |
-| `update_download_test` | builtin (ush) |
-| `update_install_test` | builtin (ush) |
-| `update_local_test` | builtin (ush) |
-| `update_pkg_test` | builtin (ush) |
-| `update_rollback_test` | builtin (ush) |
-| `update_status_test` | builtin (ush) |
-| `update_verify_test` | builtin (ush) |
-| `usb` | builtin (ush) |
-| `usb_audio_test` | builtin (ush) |
-| `usb_core_test` | builtin (ush) |
-| `usb_hotplug_test` | builtin (ush) |
-| `usb_hub_test` | builtin (ush) |
-| `usb_kbd_test` | builtin (ush) |
-| `usb_mouse_test` | builtin (ush) |
-| `usb_serial_test` | builtin (ush) |
-| `usb_storage_test` | builtin (ush) |
-| `usbaudio` | builtin (ush) |
-| `usbdev` | builtin (ush) |
-| `uvc` | builtin (ush) |
-| `uvctest` | builtin (ush) |
-| `vi` | builtin (ush) |
-| `virtio_blk_test` | builtin (ush) |
-| `virtio_snd_test` | builtin (ush) |
-| `virtiosnd` | builtin (ush) |
-| `vmkernelpt` | builtin (ush) |
-| `vmmap` | builtin (ush) |
-| `vmtest` | builtin (ush) |
-| `volume` | builtin (ush) |
-| `watchdog` | builtin (ush) |
-| `wget` | builtin (ush) |
-| `wifi` | builtin (ush) |
-| `write` | builtin (ush) |
+| `ab_partition_test` | **MISSING** |
+| `abcfg` | **MISSING** |
+| `abdisk` | **MISSING** |
+| `ac97` | **MISSING** |
+| `ac97_test` | **MISSING** |
+| `acpi` | **MISSING** |
+| `acpidev` | **MISSING** |
+| `acpipow` | **MISSING** |
+| `acpitest` | **MISSING** |
+| `ahci` | **MISSING** |
+| `ahci_test` | **MISSING** |
+| `alias` | **MISSING** |
+| `arp` | **MISSING** |
+| `ata` | **MISSING** |
+| `ata_dma_test` | **MISSING** |
+| `audio_rw_test` | **MISSING** |
+| `bcm57xx` | **MISSING** |
+| `bcm57xx_test` | **MISSING** |
+| `bt` | **MISSING** |
+| `cat` | **MISSING** |
+| `cd` | **MISSING** |
+| `checkupdate` | **MISSING** |
+| `checkupdate_test` | **MISSING** |
+| `chinese` | **MISSING** |
+| `chinesetest` | **MISSING** |
+| `clear` | **MISSING** |
+| `config` | **MISSING** |
+| `config_test` | **MISSING** |
+| `cp` | **MISSING** |
+| `cr3test` | **MISSING** |
+| `crashlog` | **MISSING** |
+| `crashtest` | **MISSING** |
+| `cryptotest` | **MISSING** |
+| `df` | **MISSING** |
+| `dhcp` | **MISSING** |
+| `dhtest` | **MISSING** |
+| `disk_rw_test` | **MISSING** |
+| `dmesg` | **MISSING** |
+| `dns` | **MISSING** |
+| `dnstest` | **MISSING** |
+| `dskstat` | **MISSING** |
+| `du` | **MISSING** |
+| `dumpinfo` | **MISSING** |
+| `e1000e` | **MISSING** |
+| `e1000e_test` | **MISSING** |
+| `echo` | **MISSING** |
+| `edit` | **MISSING** |
+| `encoding` | **MISSING** |
+| `es1370` | **MISSING** |
+| `es1370_test` | **MISSING** |
+| `exc` | **MISSING** |
+| `export` | **MISSING** |
+| `fatmount` | **MISSING** |
+| `fatstat` | **MISSING** |
+| `firewall` | **MISSING** |
+| `font` | **MISSING** |
+| `frag` | **MISSING** |
+| `fs_mount_test` | **MISSING** |
+| `fsck` | **MISSING** |
+| `fstest` | **MISSING** |
+| `gameport` | **MISSING** |
+| `gameporttest` | **MISSING** |
+| `grep` | **MISSING** |
+| `halt` | **MISSING** |
+| `halt_test` | **MISSING** |
+| `hda` | **MISSING** |
+| `hda_test` | **MISSING** |
+| `health` | **MISSING** |
+| `heap` | **MISSING** |
+| `heapbounds` | **MISSING** |
+| `heaptest` | **MISSING** |
+| `help` | **MISSING** |
+| `help_a_test` | **MISSING** |
+| `help_default_test` | **MISSING** |
+| `help_wp_test` | **MISSING** |
+| `hpet` | **MISSING** |
+| `i2cdetect` | **MISSING** |
+| `i2cget` | **MISSING** |
+| `i2cset` | **MISSING** |
+| `i2ctest` | **MISSING** |
+| `ifconfig` | **MISSING** |
+| `igb` | **MISSING** |
+| `igb_test` | **MISSING** |
+| `ime` | **MISSING** |
+| `install` | **MISSING** |
+| `ip` | **MISSING** |
+| `ir` | **MISSING** |
+| `irqabitest` | **MISSING** |
+| `irtest` | **MISSING** |
+| `ixgbe` | **MISSING** |
+| `ixgbe_test` | **MISSING** |
+| `kill` | **MISSING** |
+| `l1test` | **MISSING** |
+| `lang` | **MISSING** |
+| `ldd` | **MISSING** |
+| `logcat` | **MISSING** |
+| `logctl` | **MISSING** |
+| `ls` | **MISSING** |
+| `lsblk` | **MISSING** |
+| `lspci` | **MISSING** |
+| `mem` | **MISSING** |
+| `memtest` | **MISSING** |
+| `mkdir` | **MISSING** |
+| `mkfs.exfat` | **MISSING** |
+| `mkfs.ext4` | **MISSING** |
+| `mkfs.fat32` | **MISSING** |
+| `mount` | **MISSING** |
+| `mounts` | **MISSING** |
+| `msitest` | **MISSING** |
+| `multi` | **MISSING** |
+| `mv` | **MISSING** |
+| `nano` | **MISSING** |
+| `netstat` | **MISSING** |
+| `nf_test` | **MISSING** |
+| `nic_rw_test` | **MISSING** |
+| `nice` | **MISSING** |
+| `nvme` | **MISSING** |
+| `nvme_test` | **MISSING** |
+| `other_nic_test` | **MISSING** |
+| `parallel` | **MISSING** |
+| `paralleltest` | **MISSING** |
+| `parted` | **MISSING** |
+| `partition_test` | **MISSING** |
+| `pcibars` | **MISSING** |
+| `pcidump` | **MISSING** |
+| `pcie` | **MISSING** |
+| `pftest` | **MISSING** |
+| `ping` | **MISSING** |
+| `play` | **MISSING** |
+| `pmmrace` | **MISSING** |
+| `pmtimer` | **MISSING** |
+| `poweroff` | **MISSING** |
+| `poweroff_test` | **MISSING** |
+| `ps` | **MISSING** |
+| `pwd` | **MISSING** |
+| `real_hw_test` | **MISSING** |
+| `real_update_test` | **MISSING** |
+| `reboot` | **MISSING** |
+| `reboot_test` | **MISSING** |
+| `rm` | **MISSING** |
+| `rmdir` | **MISSING** |
+| `rollback` | **MISSING** |
+| `route` | **MISSING** |
+| `rtc` | **MISSING** |
+| `rtl810x` | **MISSING** |
+| `rtl810x_test` | **MISSING** |
+| `rtl8125` | **MISSING** |
+| `rtl8125_test` | **MISSING** |
+| `rtl8139` | **MISSING** |
+| `rtl8139_test` | **MISSING** |
+| `rtl8168` | **MISSING** |
+| `rtl8168_test` | **MISSING** |
+| `run` | **MISSING** |
+| `sample_rate_test` | **MISSING** |
+| `sb16` | **MISSING** |
+| `sb16_test` | **MISSING** |
+| `sched` | **MISSING** |
+| `scsi` | **MISSING** |
+| `scsitest` | **MISSING** |
+| `set` | **MISSING** |
+| `shutdown` | **MISSING** |
+| `sleep` | **MISSING** |
+| `smbus` | **MISSING** |
+| `smbustest` | **MISSING** |
+| `sound` | **MISSING** |
+| `spawn` | **MISSING** |
+| `ssh` | **MISSING** |
+| `sshd` | **MISSING** |
+| `stats` | **MISSING** |
+| `sync` | **MISSING** |
+| `syncstat` | **MISSING** |
+| `synctest` | **MISSING** |
+| `tcpcc_test` | **MISSING** |
+| `tcpstats` | **MISSING** |
+| `tcptest` | **MISSING** |
+| `timer` | **MISSING** |
+| `touch` | **MISSING** |
+| `touchpad` | **MISSING** |
+| `touchtest` | **MISSING** |
+| `tree` | **MISSING** |
+| `tsc` | **MISSING** |
+| `tui` | **MISSING** |
+| `umount` | **MISSING** |
+| `unalias` | **MISSING** |
+| `uname` | **MISSING** |
+| `update` | **MISSING** |
+| `update_check_test` | **MISSING** |
+| `update_download_test` | **MISSING** |
+| `update_install_test` | **MISSING** |
+| `update_local_test` | **MISSING** |
+| `update_pkg_test` | **MISSING** |
+| `update_rollback_test` | **MISSING** |
+| `update_status_test` | **MISSING** |
+| `update_verify_test` | **MISSING** |
+| `usb` | **MISSING** |
+| `usb_audio_test` | **MISSING** |
+| `usb_core_test` | **MISSING** |
+| `usb_hotplug_test` | **MISSING** |
+| `usb_hub_test` | **MISSING** |
+| `usb_kbd_test` | **MISSING** |
+| `usb_mouse_test` | **MISSING** |
+| `usb_serial_test` | **MISSING** |
+| `usb_storage_test` | **MISSING** |
+| `usbaudio` | **MISSING** |
+| `usbdev` | **MISSING** |
+| `uvc` | **MISSING** |
+| `uvctest` | **MISSING** |
+| `vi` | **MISSING** |
+| `virtio_blk_test` | **MISSING** |
+| `virtio_snd_test` | **MISSING** |
+| `virtiosnd` | **MISSING** |
+| `vmkernelpt` | **MISSING** |
+| `vmmap` | **MISSING** |
+| `vmtest` | **MISSING** |
+| `volume` | **MISSING** |
+| `watchdog` | **MISSING** |
+| `wget` | **MISSING** |
+| `wifi` | **MISSING** |
+| `write` | **MISSING** |
 
 ## Part 2 - L1SVC service surface
 
@@ -418,7 +404,7 @@ Renumber only by appending (see src/L0/services/sysapi/l1svc_defs.h).
 | 8 | `dumpinfo   : core dump status` | `L1SVC_DIAG_DUMPINFO` |
 | 26 | `G10 range (chipset) - reserved, bodies land with the group` | `L1SVC_DIAG_FSTEST` |
 
-### services/display (12 ops)
+### services/display (17 ops)
 
 | Op | Command | Constant |
 |----|---------|----------|
@@ -434,6 +420,11 @@ Renumber only by appending (see src/L0/services/sysapi/l1svc_defs.h).
 | 10 | `encoding-test` | `L1SVC_DISP_ENC_TEST` |
 | 11 | `ime [-i]` | `L1SVC_DISP_IME` |
 | 12 | `ime-test` | `L1SVC_DISP_IME_TEST` |
+| 13 | `ime session open` | `L1SVC_DISP_IME_BEGIN` |
+| 14 | `ime session key feed` | `L1SVC_DISP_IME_KEY` |
+| 15 | `ime session close` | `L1SVC_DISP_IME_END` |
+| 16 | `locale query (en|zh)` | `L1SVC_DISP_LANG_GET` |
+| 17 | `serial_encoding [utf8|gbk] (WP06g3)` | `L1SVC_DISP_SERIAL_ENC` |
 
 ### services/fs (6 ops)
 
@@ -729,341 +720,6 @@ file and declaration order.
 | 22 | `int usb_cmd_usb_serial_test(const char *args);` |
 | 23 | `int usb_cmd_usb_hotplug_test(const char *args);` |
 | 24 | `int usb_cmd_usb_hub_test(const char *args);` |
-
-## Part 2c - v1.0.0 -> 3.0.0-WP06c interface-surface comparison (278 entries)
-
-2.1.0 (P-04): the per-entry truth behind 'the register class
-is gone'. The v1 README formula counted 162 numbered L1
-extension interfaces; the v1 Part 2 tables are the complete
-unfiltered declaration truth of the 13 L1 surface headers -
-**278 callable rows** - and this comparison covers every one
-of them (a superset of any numbered subset; the 2.0.0
-postcheck's 163-row parse was itself incomplete and missed
-three of the deletions below). Their fate in the current
-tree: **263 public + 0 internalized + 15 gone = 278.**
-
-| v1.0.0 entry | v1 header | v2 status | v2 home |
-|---|---|---|---|
-| `driver_block_init` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_register_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_unregister_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_find_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_get_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_read_sectors` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_write_sectors` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_read_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_write_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_register` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_read` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_write` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_flush` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_set_ops` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_list_devices` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_get_stats` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_block_num_devices` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h`, `src/L0/drivers/block/block_svc.h` |
-| `driver_nic_init` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
-| `driver_nic_register` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
-| `driver_nic_send` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_recv` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_link_status` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_get_mac` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_num_devices` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_get_device` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_find_by_type` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_find_first_present` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_list_devices` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_probe_all` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
-| `driver_nic_active` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_e1000e_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_e1000e_resume` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_igb_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_ixgbe_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_rtl8139_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl8168_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl8125_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl810x_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `bcm57xx_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `other_nics_init` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `other_nics_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `shell_cmds_nic_test_register` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
-| `driver_nic_e1000e_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_igb_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_ixgbe_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_rtl8139_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl8168_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl8125_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `rtl810x_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `bcm57xx_print_state` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_nic_resume` | `drivers/nic/driver_nic.h` | public | `src/L0/drivers/nic/nic_svc.h` |
-| `driver_snd_init` | `drivers/snd/driver_snd.h` | **gone** (deleted - Part 2d) | - |
-| `driver_snd_register` | `drivers/snd/driver_snd.h` | **gone** (deleted - Part 2d) | - |
-| `driver_snd_play` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_stop` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_set_rate` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_set_volume` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_get_caps` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_num_devices` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_get_device` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_find_by_type` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_find_first_present` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_list_devices` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_type_name` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_probe_all` | `drivers/snd/driver_snd.h` | **gone** (deleted - Part 2d) | - |
-| `driver_snd_hda_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_hda.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_ac97_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_ac97.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_sb16_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_sb16.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_es1370_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_es1370.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_virtio_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_virtio.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_usb_audio_init` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h`, `src/L0/drivers/usb/driver_usb_audio.h` |
-| `driver_snd_hda_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_hda.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_ac97_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_ac97.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_sb16_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_sb16.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_es1370_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_es1370.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_snd_virtio_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/driver_snd_virtio.h`, `src/L0/drivers/snd/snd_svc.h` |
-| `driver_usb_audio_print_state` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h`, `src/L0/drivers/usb/driver_usb_audio.h` |
-| `shell_cmds_snd_test_register` | `drivers/snd/driver_snd.h` | **gone** (deleted - Part 2d) | - |
-| `driver_snd_make_tone` | `drivers/snd/driver_snd.h` | public | `src/L0/drivers/snd/snd_svc.h` |
-| `health_get_cpu` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_get_mem` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_get_tasks` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_get_io` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_export` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_init` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_last` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `health_sample_count` | `kernel/core/core_health.h` | public | `ocse/kernel/core/core_health.h`, `src/L0/services/health/core_health.h` |
-| `watchdog_register` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_start` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_feed` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_stop` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_set_timeout` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_init` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_count` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_get_info` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_present` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_name` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_start` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_feed` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_stop` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_set_timeout` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_timeout` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_base` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_armed` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `watchdog_hw_gcs_noreboot` | `kernel/core/core_watchdog.h` | public | `ocse/kernel/core/core_watchdog.h`, `src/L0/services/crash/core_watchdog.h` |
-| `klog_write` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_set_level` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_get_level` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_set_level_enabled` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_get_level_enabled` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_flush` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_flush_panic` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_rotate` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_filter_set` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_filter_clear` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_init` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_grow` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_on_mount` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_ring_count` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_ring_get` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_clear` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_record` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_filter_active` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_filter_level` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_filter_module` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_filter_keyword` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_file_bytes` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_file_open` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_dropped` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `klog_set_rotate_bytes` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_set_rotate_keep` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_get_rotate_bytes` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_get_rotate_keep` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/services/klog/klog_file.h` |
-| `klog_level_name` | `kernel/lib/lib_klog.h` | public | `ocse/kernel/lib/lib_klog.h`, `src/L0/core/lib/lib_klog.h` |
-| `ota_ab_init` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_rescan` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_set_boot_slot_arg` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_boot_early` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_confirm_boot` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_current_slot` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_slot_name` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_slot_path` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_disk_name` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_flags_ready` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_ab_read_flags` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_set_boot` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_rollback` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_get_status` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_download` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_verify` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_install` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `ota_update_strerror` | `kernel/ota/ota_ab.h` | public | `src/L0/services/selfhost/ota_ab.h` |
-| `shell_cmd_update` | `kernel/ota/ota_ab.h` | **gone** (deleted - Part 2d) | - |
-| `shell_cmd_rollback` | `kernel/ota/ota_ab.h` | **gone** (deleted - Part 2d) | - |
-| `shell_cmd_reboot` | `kernel/ota/ota_ab.h` | public | `ocse/kernel/core/core_power.h` |
-| `ota_update_check` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_check_async` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_check_strerror` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `shell_cmd_checkupdate` | `kernel/ota/ota_update.h` | **gone** (deleted - Part 2d) | - |
-| `shell_cmd_checkupdate_test` | `kernel/ota/ota_update.h` | **gone** (deleted - Part 2d) | - |
-| `ota_update_check_pkg` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_url_parse` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_json_string` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_json_uint` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_changes_v2_url` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_fetch_changes_v2` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `ota_update_cache_check` | `kernel/ota/ota_update.h` | public | `src/L0/services/selfhost/ota_update.h` |
-| `l1_ext_fb_get_info` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/display/disp_ext.h` |
-| `l1_ext_set_renderer` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/display/disp_ext.h` |
-| `l1_ext_register_font_engine` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/font/font_engine.h` |
-| `l1_ext_font_engine_by_name` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/font/font_engine.h` |
-| `l1_ext_default_font_engine` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/font/font_engine.h` |
-| `l1_ext_set_console_hook` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `l1_ext_console_hook` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `l1_ext_config_read` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/core/lib/lib_config.h` |
-| `l1_ext_config_write` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/core/lib/lib_config.h` |
-| `l1_ext_config_get_all` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/core/lib/lib_config.h` |
-| `l1_ext_check_update` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_check_update_async` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_check_pkg` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_download` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_verify` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_install` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_rollback` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_set_boot` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_update_get_status` | `l1/l1_ext.h` | public | `src/L0/services/selfhost/ota_ext.h` |
-| `l1_ext_power_shutdown` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/power/core_power.h` |
-| `l1_ext_power_suspend` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/power/core_power.h` |
-| `l1_ext_power_halt` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/power/core_power.h` |
-| `l1_ext_power_reboot` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h`, `src/L0/services/power/core_power.h` |
-| `l1_ext_shell_register_command_ex` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `l1_ext_shell_list_commands_a_z` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `l1_ext_shell_list_commands_by_wp` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `l1_ext_self_test` | `l1/l1_ext.h` | public | `ocse/l1/l1_ext.h` |
-| `sys_proc_fork` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_proc_exec` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_proc_wait` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_proc_exit` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_proc_getpid` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_proc_getppid` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `pipe_create` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `fd_dup` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `fd_dup2` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `signal_register` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `signal_send` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `signal_return` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_mem_mmap` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_mem_munmap` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_mem_mprotect` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_mem_brk` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_chdir` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_getcwd` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h`, `src/L1/_shared/l1_lib.h` |
-| `sys_ioctl` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_select` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `sys_poll` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_socket` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_bind` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_connect` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_accept` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_send` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_recv` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `l1_net_close` | `l1/l1_wp8a.h` | public | `src/L0/services/ipc/l1_wp8a.h` |
-| `elf_load_dynamic` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `ldso_run` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `so_load` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `so_unload` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `symbol_resolve` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `dlsym_impl` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `dlopen_impl` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `dlclose_impl` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `reloc_apply` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `elf_get_needed` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `ext_wp8b_selftest` | `l1/l1_wp8b.h` | public | `src/L0/services/loader/l1_wp8b.h` |
-| `shell_run` | `l1/l1_wp8cd.h` | **gone** (deleted - Part 2d) | - |
-| `shell_register_builtin` | `l1/l1_wp8cd.h` | **gone** (deleted - Part 2d) | - |
-| `shell_unregister_builtin` | `l1/l1_wp8cd.h` | **gone** (deleted - Part 2d) | - |
-| `tool_register` | `l1/l1_wp8cd.h` | public | `src/L0/services/ipc/l1_wp8cd.h` |
-| `tool_list` | `l1/l1_wp8cd.h` | public | `src/L0/services/ipc/l1_wp8cd.h` |
-| `job_create` | `l1/l1_wp8cd.h` | public | `src/L0/services/ipc/l1_wp8cd.h` |
-| `job_list` | `l1/l1_wp8cd.h` | public | `src/L0/services/ipc/l1_wp8cd.h` |
-| `job_control` | `l1/l1_wp8cd.h` | public | `src/L0/services/ipc/l1_wp8cd.h` |
-| `tui_menu_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_menu_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_menu_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_menu_sort` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_page_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_page_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_page_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_page_render` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_page_input` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_ext_page_main` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_widget_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_widget_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_widget_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_widget_render` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_widget_event` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_cmd_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_cmd_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_cmd_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_cmd_execute` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_theme_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_theme_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_theme_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_theme_set` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_theme_current` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_key_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_key_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_key_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_key_conflict` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_key_dispatch` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_event_register` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_event_unregister` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_event_list` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_event_dispatch` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_ext_init` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_ext_register_ext_page` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_ext_reset` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-| `tui_ext_selftest` | `tui/tui_ext.h` | public | `src/L0/services/tui/tui_ext.h` |
-
-## Part 2d - Deletion register (declared, complete)
-
-Every v1.0.0 surface-header declaration with NO counterpart
-anywhere in the current tree - the complete declared deletion
-list. There are exactly **15**; nothing else on the v1
-surface was removed (the remaining 263 entries are public or
-internalized per Part 2c). All deletions are *init/probe
-plumbing*, not user-visible capability: the functionality
-was rebuilt inside the v2 service model - each row names
-where.
-
-| v1 entry | v1 header | What it did | Why removed | Rebuilt where |
-|---|---|---|---|---|
-| `void driver_block_init(void);` | `drivers/block/driver_block_blk.h` | hardcoded per-driver block-layer init walk | v2 drivers self-register via OC_DRIVER_DECL and services self-initialize from the collected OC_SERVICE_DECL linker sections - a hardcoded walk contradicts the model | `block_svc_init()` in `services/block/block_svc.c` (OC_SERVICE_DECL_L1 in `services/block/block_l1.c`) |
-| `int driver_nic_init(void);` | `drivers/nic/driver_nic.h` | hardcoded per-family NIC init walk | same self-declaration model | `nic_svc_init()` in `services/nic/nic_svc.c` (`services/nic/nic_svc.h`) |
-| `int driver_nic_probe_all(void);` | `drivers/nic/driver_nic.h` | hardcoded probe list over all NIC families | the probe list is COLLECTED from per-driver OC_DRIVER_DECL identities instead of hardcoded | `nic_svc_probe_all()` in `services/nic/nic_svc.c` (`services/nic/nic_svc.h`) |
-| `void driver_snd_init(void);` | `drivers/snd/driver_snd.h` | hardcoded sound-driver init walk | same self-declaration model | `snd_svc_init()` in `services/snd/snd_svc.c` (`services/snd/snd_svc.h`) |
-| `int driver_snd_probe_all(void);` | `drivers/snd/driver_snd.h` | hardcoded probe list over all sound drivers | same collection model (see `services/snd/snd_svc.c`) | `snd_svc_probe_all()` in `services/snd/snd_svc.c` (OC_SERVICE_DECL_L1 late probe, `services/snd/snd_l1.c`) |
-
-'Register class gone' - the exact statement (2.1.0
-correction):
-
-- The register-class hooks of the three driver families
-  were NOT deleted - they moved from the public v1 L1 headers
-  into the per-family internal headers 'internal since
-  2.0.0' (`driver_block_register` AND the block family's
-  `driver_block_register_device` / `_unregister_device` /
-  `driver_block_set_ops` -> `services/block/drv_internal.h`;
-  `driver_nic_register` -> `services/nic/drv_internal.h`;
-  `driver_snd_register` -> `services/snd/drv_internal.h` -
-  6 entries in Part 2c marked internalized). They are
-  driver-private plumbing now, not an L1 extension surface.
-- Still-public register-class declarations in the current
-  tree: the `tui_*_register` families (`tui/tui_ext.h`),
-  `watchdog_register` (`services/watchdog/core_watchdog.h`),
-  `signal_register` (`services/l1/l1_wp8a.h`),
-  `shell_register_builtin` (`services/l1/l1_wp8cd.h`) and
-  `l1_ext_shell_register_command_ex`
-  (`services/l1/l1_ext.h`).
-- The only true deletions on the v1 surface are the 15 rows
-  above.
 
 ## Part 3 - Syscall surface (54)
 

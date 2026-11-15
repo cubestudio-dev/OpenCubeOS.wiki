@@ -3,13 +3,13 @@
 
 > Language: English ｜ [[Command-Reference|简体中文]]
 
-# Shell command reference (285 commands)
+# Shell command reference (292 commands)
 
 Grouped by the v2 home that registers each command - the tree
 structure is the domain structure. Inside a running system use
 `help -a` (alphabetical) or `help -w` (by work package).
 
-## Other (274)
+## Other (284)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -51,6 +51,7 @@ structure is the domain structure. Inside a running system use
 - df - ring-3 L1 app
 - dhcp - ring-3 half of the v2.2.0 `dhcp` command
 - dhtest - ring-3 half of the v2.2.0 `dhtest` command
+- disk-tool - ring-3 L1 app
 - disk_rw_test - ring-3 half of the v2.2.0 `disk_rw_test` command
 - dlsym_test - legacy flat L1 program
 - dmesg - ring-3 L1 app
@@ -73,6 +74,7 @@ structure is the domain structure. Inside a running system use
 - fatmount - ring-3 half of the v2.2.0 `fatmount` command
 - fatstat - ring-3 half of the v2.2.0 `fatstat` command
 - fdref_test - legacy flat L1 program
+- files - ring-3 L1 app
 - firewall - ring-3 half of the v2.2.0 `firewall` command
 - font - ring-3 half of the v2.2.0 `font` command
 - font-test - ring-3 half of the v2.2.0 `font-test` command
@@ -106,6 +108,7 @@ structure is the domain structure. Inside a running system use
 - help_default_test - ring-3 L1 app
 - help_wp_test - ring-3 L1 app
 - hpet - ring-3 half of the v2.2.0 `hpet` command
+- hwinfo - ring-3 L1 app
 - i2cdetect - ring-3 half of the v2.2.0 `i2cdetect` command
 - i2cget - ring-3 half of the v2.2.0 `i2cget` command
 - i2cset - ring-3 half of the v2.2.0 `i2cset` command
@@ -151,6 +154,7 @@ structure is the domain structure. Inside a running system use
 - multi - ring-3 half of the v2.2.0 `multi` command
 - mv - ring-3 L1 app
 - nano - ring-3 L1 app
+- net-tool - ring-3 L1 app
 - netstat - ring-3 L1 app
 - nf_test - ring-3 half of the v2.2.0 `nf_test` command
 - nic_rw_test - ring-3 half of the v2.2.0 `nic_rw_test` command
@@ -158,6 +162,8 @@ structure is the domain structure. Inside a running system use
 - nvme - ring-3 half of the v2.2.0 `nvme` command
 - nvme_test - ring-3 half of the v2.2.0 `nvme_test` command
 - other_nic_test - ring-3 half of the v2.2.0 `other_nic_test` command
+- p0leak - legacy flat L1 program
+- p2test - ring-3 L1 app
 - p3_test - legacy flat L1 program
 - parallel - ring-3 half of the v2.2.0 `parallel` command
 - paralleltest - ring-3 half of the v2.2.0 `paralleltest` command
@@ -174,6 +180,7 @@ structure is the domain structure. Inside a running system use
 - play - ring-3 half of the v2.2.0 `play` command
 - pmmrace - ring-3 half of the v2.2.0 `pmmrace` command
 - pmtimer - ring-3 half of the v2.2.0 `pmtimer` command
+- power - ring-3 L1 app
 - poweroff - ring-3 half of the v2.2.0 `poweroff` command
 - poweroff_test - ring-3 half of the v2.2.0 `poweroff_test` command
 - priv_test - legacy flat L1 program
@@ -207,6 +214,7 @@ structure is the domain structure. Inside a running system use
 - sed - ring-3 L1 app
 - select_test - legacy flat L1 program
 - select_zero_test - legacy flat L1 program
+- serial_encoding - ring-3 L1 app
 - shutdown - ring-3 half of the v2.2.0 `shutdown` command
 - signal_test - legacy flat L1 program
 - sigsegv_test - legacy flat L1 program
@@ -216,6 +224,7 @@ structure is the domain structure. Inside a running system use
 - so_test - legacy flat L1 program
 - sort - ring-3 L1 app
 - sound - ring-3 half of the v2.2.0 `sound` command
+- sound-tool - ring-3 L1 app
 - spawn - ring-3 half of the v2.2.0 `spawn` command
 - sse_test - legacy flat L1 program
 - ssh - ring-3 L1 app
@@ -227,6 +236,7 @@ structure is the domain structure. Inside a running system use
 - sync - ring-3 half of the v2.2.0 `sync` command
 - syncstat - ring-3 L1 app
 - synctest - ring-3 half of the v2.2.0 `synctest` command
+- sysdiag - ring-3 L1 app
 - tail - ring-3 L1 app
 - tcpcc_test - ring-3 half of the v2.2.0 `tcpcc_test` command
 - tcpstats - ring-3 half of the v2.2.0 `tcpstats` command
@@ -250,7 +260,7 @@ structure is the domain structure. Inside a running system use
 - umount - ring-3 half of the v2.2.0 `umount` command
 - uname - ring-3 half of the v2.2.0 `uname` command
 - uniq - ring-3 L1 app
-- update - ring-3 half of the v2.2.0 `update` command
+- update - ring-3 L1 app
 - update_check_test - ring-3 half of the v2.2.0 `update_check_test` command
 - update_download_test - ring-3 half of the v2.2.0 `update_download_test` command
 - update_install_test - ring-3 half of the v2.2.0 `update_install_test` command
@@ -287,17 +297,14 @@ structure is the domain structure. Inside a running system use
 - wifi - ring-3 half of the v2.2.0 `wifi` command
 - write - ring-3 L1 app
 
-## ush (ring-3 shell: SVC rows + built-ins) (11)
+## ush (ring-3 shell: SVC rows + built-ins) (8)
 <a id="ush"></a>
 
-- alias - name=val  set command alias
-- bg - send a job to the background
-- cd - [dir]  change directory (shell state)
-- env - show environment variables
-- exit - not available (use shutdown / reboot)
-- export - VAR=val  set environment variable
-- fg - [job]  bring a job to the foreground
-- history - show command history
-- jobs - list background jobs
-- set - show a variable
-- unalias - name  remove alias
+- alias - 
+- cd - 
+- env - 
+- exit - 
+- export - 
+- history - 
+- set - 
+- unalias - 

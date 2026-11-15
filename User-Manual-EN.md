@@ -3,17 +3,48 @@
 
 # User manual
 
-Everything an operator needs to run Open Cube OS.
+Everything an operator needs to run Open Cube OS 3.0.0.
+
+The command surface is organized around **eight merged apps** -
+`update`, `disk-tool`, `net-tool`, `sound-tool`, `files`, `sysdiag`,
+`hwinfo`, `power`. Each one is an intent wizard *and* a verbatim
+dispatch for every historical command underneath it. The 284-entry
+program registry keeps all the classic single commands available
+byte-for-byte.
 
 | Page | What it covers |
 |------|----------------|
-| [[Getting-Started-EN|getting-started]] | download, boot in QEMU, first commands, files |
-| [[Boot-Modes-EN|boot-modes]] | BIOS + UEFI, the GRUB A/B slot menu, persistence |
-| [[Shell-Basics-EN|shell-basics]] | pipes, redirection, env, aliases, scripting |
+| [[Getting-Started-EN|getting-started]] | download, boot in QEMU, the first five minutes |
+| [[Mega-Apps-EN|mega-apps]] | the 8 merged apps: wizard / direct / classic contract |
+| [[Shell-Basics-EN|shell-basics]] | ush: pipes, redirection, env, aliases, scripting |
 | [[Filesystems-EN|filesystems]] | VFS types, formatting, mounting, the /etc volume |
-| [[Networking-EN|network]] | dhcp/ping/wget/dns, the NIC families, TLS + SSH |
-| [[Update-and-OTA-EN|update-ota]] | install, checkupdate, the update chain, rollback |
+| [[Networking-EN|network]] | address setup, WiFi/Bluetooth, firewall, TLS + SSH |
+| [[Update-and-OTA-EN|update-ota]] | the 5-step update wizard, install, rollback |
+| [[Boot-Modes-EN|boot-modes]] | BIOS + UEFI, the GRUB A/B slot menu, persistence |
 | [[TUI-Guide-EN|tui-guide]] | the desktop, apps, keyboard model |
 | [[Chinese-Console-EN|chinese-console]] | the CN layer, IME, the ASCII contract |
 | [[Recovery-EN|recovery]] | the WinRE workflow, crash artifacts, rescue kit |
-| [[Command-Reference-EN|commands]] | ALL 251 command reference pages, 13 domains (every command home: L0, SVC, built-ins) |
+| [[Command-Reference-EN|commands]] | ALL 284 command reference pages (every command home: L0, SVC, built-ins) |
+
+## The 8 merged apps at a glance
+
+| App | Intent | Classic ops it wraps |
+|-----|--------|----------------------|
+| `update` | bring the machine to the newest version | the OTA chain: status, checkupdate, install, rollback |
+| `disk-tool` | disks, partitions, filesystems | lsblk, parted, mkfs.*, mount family, fsck, A/B tools |
+| `net-tool` | connectivity and address management | ip, dhcp, dns, route, arp, firewall, wifi, bt, ssh |
+| `sound-tool` | audio devices and playback | sound, volume, play, per-driver status + selftests |
+| `files` | day-to-day file work | ls, tree, df, du, cp, mv, rm, edit, stat, chmod |
+| `sysdiag` | "something feels wrong - look" | health, dmesg, memory/scheduler stats, selftests |
+| `hwinfo` | what hardware is in this machine | uname, clocks, PCI, ACPI, SMBus, USB, cameras |
+| `power` | shutdown / reboot / halt / sleep | the power ops plus their path selftests |
+
+Every app follows the same three-door contract:
+
+```
+ush> <app>              the intent wizard (menus, checks, confirmations)
+ush> <app> direct <op>  explicit verbatim passthrough of one op
+ush> <app> <op> [args]  classic dispatch - identical to the historical command
+```
+
+Details and per-app walkthroughs: [[Mega-Apps-EN|mega-apps]].

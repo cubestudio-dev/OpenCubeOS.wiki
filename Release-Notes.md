@@ -8,7 +8,13 @@
 
 | 版本 | 日期 | 构建 |
 |------|------|------|
-| 2.2.0 | 2026-10-26 | 316 |
+| 3.0.0-WP-boot-stack-vmware-and-nak-rebase | 2026-11-23 | 511 |
+| 3.0.0-WP-runtime-hardening-and-experience-rebase | 2026-11-21 | - |
+| 3.0.0-WP-tui-input-encoding-hardening | 2026-11-20 | - |
+| 3.0.0-WP08-driver-framework | 2026-11-19 | - |
+| 3.0.0-WP-fix-residual-defects | 2026-11-18 | - |
+| 3.0.0-WP-07-ocire-loop-perfect | 2026-11-15 | - |
+| 2.2.0 | 2026-10-26 | - |
 | 3.0.0-WP-fix-p2-p3-cleanup | 2026-11-14 | - |
 | 3.0.0-WP06f | 2026-11-04 | - |
 | 3.0.0-WP07a | 2026-11-04 | - |
@@ -23,5 +29,5 @@
 | WP-12-watchdog_logging | 2026-10-21 | - |
 | WP-11-crash_recovery | 2026-10-20 | - |
 
-当前 ISO：`opencube-2.2.0.iso`
-ISO SHA256：`20f93fee8c791af7ac9ec1b6b53a525bef2ac2d5697b829721b28bbe0fd950f9`
+当前 ISO：`opencube-3.0.0-WP-boot-stack-vmware-and-nak-rebase.iso`
+ISO SHA256：`fb8965f42885088fb9e760a04084ddccba982bc18376480d3d34d5e4df4491a8`

@@ -3,13 +3,13 @@
 
 > Language: English ｜ [[Command-Reference|简体中文]]
 
-# Shell command reference (292 commands)
+# Shell command reference (312 commands)
 
 Grouped by the v2 home that registers each command - the tree
 structure is the domain structure. Inside a running system use
 `help -a` (alphabetical) or `help -w` (by work package).
 
-## Other (284)
+## Other (301)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -48,6 +48,12 @@ structure is the domain structure. Inside a running system use
 - crashtest - ring-3 L1 app
 - cryptotest - ring-3 half of the v2.2.0 `cryptotest` command
 - date - ring-3 L1 app
+- dev - ring-3 L1 app
+- dev_debug - ring-3 L1 app
+- dev_help - ring-3 L1 app
+- dev_info - ring-3 L1 app
+- dev_list - ring-3 L1 app
+- dev_tree - ring-3 L1 app
 - df - ring-3 L1 app
 - dhcp - ring-3 half of the v2.2.0 `dhcp` command
 - dhtest - ring-3 half of the v2.2.0 `dhtest` command
@@ -57,6 +63,16 @@ structure is the domain structure. Inside a running system use
 - dmesg - ring-3 L1 app
 - dns - ring-3 half of the v2.2.0 `dns` command
 - dnstest - ring-3 half of the v2.2.0 `dnstest` command
+- drv - ring-3 L1 app
+- drv_bind - ring-3 L1 app
+- drv_debug - ring-3 L1 app
+- drv_failed - ring-3 L1 app
+- drv_help - ring-3 L1 app
+- drv_info - ring-3 L1 app
+- drv_list - ring-3 L1 app
+- drv_order - ring-3 L1 app
+- drv_reload - ring-3 L1 app
+- drv_unbind - ring-3 L1 app
 - dskstat - ring-3 half of the v2.2.0 `dskstat` command
 - du - ring-3 L1 app
 - dumpinfo - ring-3 L1 app
@@ -214,6 +230,7 @@ structure is the domain structure. Inside a running system use
 - sed - ring-3 L1 app
 - select_test - legacy flat L1 program
 - select_zero_test - legacy flat L1 program
+- serial-probe - ring-3 L1 app
 - serial_encoding - ring-3 L1 app
 - shutdown - ring-3 half of the v2.2.0 `shutdown` command
 - signal_test - legacy flat L1 program
@@ -297,14 +314,17 @@ structure is the domain structure. Inside a running system use
 - wifi - ring-3 half of the v2.2.0 `wifi` command
 - write - ring-3 L1 app
 
-## ush (ring-3 shell: SVC rows + built-ins) (8)
+## ush (ring-3 shell: SVC rows + built-ins) (11)
 <a id="ush"></a>
 
 - alias - 
+- bg - send a job to the background
 - cd - 
 - env - 
 - exit - 
 - export - 
+- fg - [job] - bring a job to the foreground
 - history - 
+- jobs - list background jobs
 - set - 
 - unalias - 

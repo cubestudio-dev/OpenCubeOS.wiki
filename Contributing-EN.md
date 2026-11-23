@@ -1,7 +1,5 @@
-<!-- SPDX-License-Identifier: Apache-2.0 -->
-> Language: English ｜ [[Contributing|简体中文]]
 
-# Contributing to Open Cube OS
+> Language: English ｜ [[Contributing|简体中文]]
 
 Thank you for your interest in contributing! Open Cube OS is a
 from-scratch x86_64 kernel, and every contribution - code, documentation,

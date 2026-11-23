@@ -1,12 +1,15 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 > 语言：简体中文 ｜ [[Troubleshooting-Index-EN|English]]
 
-# 故障排查
+# 排查
 
-| 页面 | 内容概览 |
-|------|----------|
-| [[Troubleshooting-Common|常见错误]] | 构建/启动/运行期错误表及修复方法 |
-| [[Troubleshooting-QEMU|QEMU 调试]] | 日志捕获、monitor 参数、gdb、确定性复现 |
-| [[Troubleshooting-Boot|启动故障]] | 按启动日志位置分类排查 |
-| [[Troubleshooting-Network|网络问题]] | 分层排查、TLS/SSH 前置条件 |
-| [[Troubleshooting-Storage|存储问题]] | 经典问题及其成因 |
+| 页面 | 覆盖内容 |
+|------|----------------|
+| [[Troubleshooting-Common|common-errors]] | 高频的症状→原因→修复表 |
+| error-codes | 全部 61 个 errno 家族代码、11 个 panic 位点、30 个 static assert、日志格式 |
+| error-catalog | 按子系统罗列的每条失败消息 + KNOWN_ISSUES |
+| silent-failures | 不打印任何内容的失败：捕获、如实跳过、OTA 链、串口回显 |
+| [[Troubleshooting-Boot|boot-failures]] | OCBL 六类扫描器、OCIRE 接管、A/B 回滚、/HANGAT |
+| [[Troubleshooting-Network|network-issues]] | DHCP/DNS 链、TLS 自签名拒绝、逐 NIC init failed 模板 |
+| [[Troubleshooting-Storage|storage-issues]] | 挂载拒绝、文件系统能力矩阵、A/B 磁盘、64 槽 LRU 缓存 |
+| [[Troubleshooting-QEMU|qemu-debugging]] | 捕获、monitor、gdb、sendkey、QEMU 勘误清单 |

@@ -5,15 +5,19 @@
 
 | 页面 | 内容概要 |
 |------|----------|
-| [[Architecture-Boot-Flow|boot-flow]] | GRUB -> boot.S -> mb2 -> kmain，两阶段链接 |
-| [[Architecture-Memory|memory]] | PMM、VMM、堆、按缺页增长、DMA 边界 |
-| [[Architecture-Scheduler|scheduler]] | 模型、节拍、策略看门狗、信号 |
-| [[Architecture-Interrupts|interrupts]] | IDT/IST、PIC/LAPIC、异常处理路径 |
-| [[Architecture-Ring3|syscall-ring3]] | ABI、ELF 加载、进程、ld.so |
-| [[Architecture-VFS|vfs]] | VFS 契约 + 各文件系统的实际行为 |
-| [[Architecture-Network|network-stack]] | 分层架构，从网卡驱动到 TLS/SSH |
-| [[Architecture-Driver-Model|driver-model]] | 注册接口面、PCI/USB 核心 |
-| [[Architecture-TUI|tui-engine]] | 窗口、控件、桌面、桥接 |
-| chinese-layer | 字体/编码/IME 组件，兼顾两种环境 |
-| crash-recovery | panic 路径、IST 设计原理、姿态 |
-| [[Architecture-OTA|ota-ab]] | 槽位、标志位、更新链 |
+| system-map | 四个组件（OCBL/OCSE/OCOS/OCIRE）、版本链、物理内存契约、引导模式、A/B |
+| tree-map | 目录树的每个目录：里面有什么、为何存在 |
+| hidden-mechanisms | 横跨文件与组件的十二条承重行为 |
+| private-headers | 逐头文件讲解 `ocos/interface/` 的 ring 3 API 契约 |
+| [[Architecture-Boot-Flow|boot-flow]] | OCBL stage1 -> core -> 扫描器 -> 菜单 -> mb2 交接 -> kmain |
+| [[Architecture-Memory|memory]] | PMM、VMM、堆、按缺页增长、DMA 边界、恒等窗口 |
+| [[Architecture-Scheduler|scheduler]] | task_t、优先级、轮转、上下文切换 |
+| [[Architecture-Interrupts|interrupts]] | IDT/GDT/TSS、IST 纪律、PIC/LAPIC/MSI、异常路径 |
+| [[Architecture-Ring3|syscall-ring3]] | int 0x80 ABI、54 个系统调用的表、SYS_L1SVC、kcap |
+| [[Architecture-VFS|vfs]] | VFS 契约 + 各文件系统的真实行为 |
+| [[Architecture-Network|network-stack]] | 逐层剖析，从网卡轮询到 CUBIC/SACK，再到 TLS 与 SSH |
+| [[Architecture-Driver-Model|driver-model]] | OC_DRIVER_DECL 注册、家族 ops、探测顺序 |
+| [[Architecture-TUI|tui-engine]] | 桌面、各页面，以及它们为何绕开 kcap |
+| chinese-layer | 编码、字体生成、系统 IME 会话协议 |
+| crash-recovery | panic 路径、OCDUMP01、crashlog 环、看门狗、OCIRE 接管 |
+| [[Architecture-OTA|ota-ab]] | 槽位、标志、更新链、8 步安装、回滚 |

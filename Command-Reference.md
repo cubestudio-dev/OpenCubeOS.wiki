@@ -3,11 +3,11 @@
 
 > 语言：简体中文 ｜ [[Command-Reference-EN|English]]
 
-# Shell 命令参考（292 条命令）
+# Shell 命令参考（312 条命令）
 
 按 v2 的注册归属分组——目录结构即领域结构。运行中的系统内使用 `help -a`（字母序）或 `help -w`（按工作包）。
 
-## 其他 (284)
+## 其他 (301)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -46,6 +46,12 @@
 - crashtest - ring-3 L1 app
 - cryptotest - ring-3 half of the v2.2.0 `cryptotest` command
 - date - ring-3 L1 app
+- dev - ring-3 L1 app
+- dev_debug - ring-3 L1 app
+- dev_help - ring-3 L1 app
+- dev_info - ring-3 L1 app
+- dev_list - ring-3 L1 app
+- dev_tree - ring-3 L1 app
 - df - ring-3 L1 app
 - dhcp - ring-3 half of the v2.2.0 `dhcp` command
 - dhtest - ring-3 half of the v2.2.0 `dhtest` command
@@ -55,6 +61,16 @@
 - dmesg - ring-3 L1 app
 - dns - ring-3 half of the v2.2.0 `dns` command
 - dnstest - ring-3 half of the v2.2.0 `dnstest` command
+- drv - ring-3 L1 app
+- drv_bind - ring-3 L1 app
+- drv_debug - ring-3 L1 app
+- drv_failed - ring-3 L1 app
+- drv_help - ring-3 L1 app
+- drv_info - ring-3 L1 app
+- drv_list - ring-3 L1 app
+- drv_order - ring-3 L1 app
+- drv_reload - ring-3 L1 app
+- drv_unbind - ring-3 L1 app
 - dskstat - ring-3 half of the v2.2.0 `dskstat` command
 - du - ring-3 L1 app
 - dumpinfo - ring-3 L1 app
@@ -212,6 +228,7 @@
 - sed - ring-3 L1 app
 - select_test - legacy flat L1 program
 - select_zero_test - legacy flat L1 program
+- serial-probe - ring-3 L1 app
 - serial_encoding - ring-3 L1 app
 - shutdown - ring-3 half of the v2.2.0 `shutdown` command
 - signal_test - legacy flat L1 program
@@ -295,14 +312,17 @@
 - wifi - ring-3 half of the v2.2.0 `wifi` command
 - write - ring-3 L1 app
 
-## ush（ring-3 shell：SVC 行 + 内建） (8)
+## ush（ring-3 shell：SVC 行 + 内建） (11)
 <a id="ush"></a>
 
 - alias - 
+- bg - send a job to the background
 - cd - 
 - env - 
 - exit - 
 - export - 
+- fg - [job] - bring a job to the foreground
 - history - 
+- jobs - list background jobs
 - set - 
 - unalias - 

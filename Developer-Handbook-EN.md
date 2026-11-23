@@ -8,10 +8,17 @@ service kernel, 284 ring-3 programs, the 8 merged mega-apps).
 
 | Page | What it covers |
 |------|----------------|
-| [[Developer-Environment-EN|environment]] | requirements, layout, QEMU recipes |
-| [[Build-System-EN|build]] | targets, the compile cache, determinism, cross builds |
-| [[QEMU-Testing-EN|qemu-testing]] | interactive + automated runs, device matrix |
-| [[Debugging-EN|debugging]] | boot-log method, panic path, gdb, host tests |
+| [[Developer-Environment-EN|environment]] | toolchain contract, dependency gates, no-root sandbox, layout |
+| [[Build-System-EN|build]] | targets, hidden variables, -D macros, the 0x400000 window and -Os/-O0 overrides, two-stage link, determinism |
+| interface-dictionary | the L1SVC surface: protocol rules + all 20 categories / 208 ops |
+| syscall-reference | int 0x80 ABI, all 54 syscalls, SYS_L1SVC details |
+| data-structures | kernel structures verbatim + who reads/writes them when |
+| call-chains | execve, L1SVC, network RX, block IO, crash, OTA - six dissections |
+| writing-services | OC_SERVICE_DECL walkthrough (echo example) + OC_DRIVER_DECL |
+| debug-handbook | the full debug compendium: serial, klog, crash dumps, silent failures |
+| debug-interfaces | the ~93 test programs, diag depth, hidden flags |
+| [[Debugging-EN|debugging]] | the short entry point into the debug pages |
+| [[QEMU-Testing-EN|qemu-testing]] | interactive + automated runs, QEMU errata, sendkey, OVMF |
 | [[Host-Tests-EN|host-tests]] | the `make test` harnesses |
 | [[E2E-Suites-EN|e2e-suites]] | the deep gates: regression 31/31, SSH 5/5, HTTPS 8/8, mega-app smoke |
 | [[PR-Workflow-EN|pr-workflow]] | the PR bar, in order |
@@ -35,4 +42,6 @@ docs/              this documentation (en + zh mirror)
 
 The app-side guide (how programs are written, the L1SVC surface,
 the wizard library) has its own index:
-../l1/index.md.
+../l1/index.md. Subsystem internals (klog,
+crash dumps, health, watchdog, crypto, OTA/A-B, the OCIRE embed)
+live under [[Internals-Index-EN|../internals/index.md]].

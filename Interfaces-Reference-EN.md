@@ -2,7 +2,7 @@
 
      Do not hand-edit the tables; edit the generator or the
      surface headers instead. -->
-# Open Cube OS Interface Reference (3.0.0-NAK)
+# Open Cube OS Interface Reference (3.0.0-WP-11b-realtek-wired-nic)
 
 Every entry below is extracted from the real tree at generation
 time: the L0 command declarations straight from the OC_SHELL_CMD
@@ -14,13 +14,13 @@ declarations from the service headers. Regenerate with
 
 - v1.0.0 commands (compatibility baseline): **233** - all mapped
   below, none dropped
-- 3.0.0-NAK command homes: **311 total** = 0 in the L0 recovery
-  shell + 300 ring-3 registry apps (ocos/l1apps/) + 11 ush built-ins
-- L1SVC service surface: **20 categories / 221 numbered ops**
-- Kernel-side declarations across the service headers: **111**
+- 3.0.0-WP-11b-realtek-wired-nic command homes: **334 total** = 0 in the L0 recovery
+  shell + 323 ring-3 registry apps (ocos/l1apps/) + 11 ush built-ins
+- L1SVC service surface: **20 categories / 237 numbered ops**
+- Kernel-side declarations across the service headers: **117**
 - Syscalls: 54 (`grep -c '#define SYS_' ocos/services/sysapi/interface/svc_sysapi_syscall.h`,
   SYS_L1SVC(110) added in 2.0.0)
-- Source lines: **163,935** across 807 files (README verification
+- Source lines: **205,365** across 897 files (README verification
   command; .c/.h/.S, generated data blobs excluded)
 
 2.0.0 is a breaking re-architecture, stated precisely (2.1.0
@@ -78,7 +78,7 @@ too): .
 
 Built-ins: `alias`, `bg`, `cd`, `env`, `exit`, `export`, `fg`, `history`, `jobs`, `set`, `unalias`.
 
-## Part 1c - v1.0.0 -> 3.0.0-NAK command mapping (233 rows)
+## Part 1c - v1.0.0 -> 3.0.0-WP-11b-realtek-wired-nic command mapping (233 rows)
 
 The compatibility contract: every 1.0.0 command and where it
 lives now. `L0` = recovery shell (same name), `SVC` = ring-3
@@ -354,7 +354,7 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 19 | `services/diag/` | yes |
 | 20 | `services/tui/` | yes |
 
-### services/block (23 ops)
+### services/block (32 ops)
 
 | Op | Command | Constant |
 |----|---------|----------|
@@ -381,6 +381,15 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 21 | `install <dev>` | `L1SVC_BLK_INSTALL` |
 | 22 | `grub-install <dev>` | `L1SVC_BLK_GRUB_INSTALL` |
 | 23 | `abcfg` | `L1SVC_BLK_ABCFG` |
+| 24 | `ahci_status` | `L1SVC_BLK_AHCI_STATUS` |
+| 25 | `ahci_stress [mb] [kb]` | `L1SVC_BLK_AHCI_STRESS` |
+| 26 | `nvme_status` | `L1SVC_BLK_NVME_STATUS` |
+| 27 | `nvme_stress [mb] [kb]` | `L1SVC_BLK_NVME_STRESS` |
+| 28 | `nvme_conc [mb] [kb]` | `L1SVC_BLK_NVME_CONC` |
+| 29 | `nvme_fault` | `L1SVC_BLK_NVME_FAULT` |
+| 30 | `virtio_blk_stress [mb] [kb]` | `L1SVC_BLK_VIRTIO_STRESS` |
+| 31 | `scsi_stress [mb] [kb]` | `L1SVC_BLK_SCSI_STRESS` |
+| 32 | `virtio_blk_conc [mb] [kb] [n]` | `L1SVC_BLK_VIRTIO_CONC` |
 
 ### services/camera (10 ops)
 
@@ -460,7 +469,7 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 50 | `dev info <id|name>` | `L1SVC_DIAG_DEV_INFO` |
 | 51 | `dev debug <on|off>      (debug)` | `L1SVC_DIAG_DEV_DEBUG` |
 
-### services/display (17 ops)
+### services/display (19 ops)
 
 | Op | Command | Constant |
 |----|---------|----------|
@@ -481,6 +490,8 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 15 | `ime session close` | `L1SVC_DISP_IME_END` |
 | 16 | `locale query (en|zh)` | `L1SVC_DISP_LANG_GET` |
 | 17 | `serial_encoding [utf8|gbk] (WP06g3)` | `L1SVC_DISP_SERIAL_ENC` |
+| 18 | `get_text(MSG_ID) -> string (WP-runtime-hardening 4.4)` | `L1SVC_DISP_GETTEXT` |
+| 19 | `serial-probe wizard (WP-runtime-hardening 4.5)` | `L1SVC_DISP_SER_PROBE` |
 
 ### services/fs (6 ops)
 
@@ -524,7 +535,7 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 2 | `l1test (job + wp8b + CPL0 smoke)` | `L1SVC_L1_L1TEST` |
 | 3 | `ldd <program>` | `L1SVC_L1_LDD` |
 
-### services/net (14 ops)
+### services/net (15 ops)
 
 | Op | Command | Constant |
 |----|---------|----------|
@@ -542,8 +553,9 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 12 | `tcptest` | `L1SVC_NET_TCPTEST` |
 | 13 | `ssh <ip> [port] [user] [pass]` | `L1SVC_NET_SSH` |
 | 14 | `sshd [port] [user] [pass]` | `L1SVC_NET_SSHD` |
+| 15 | `nic_thru [ip] [port] [mib] [streams]` | `L1SVC_NET_NIC_THRU` |
 
-### services/nic (20 ops)
+### services/nic (24 ops)
 
 | Op | Command | Constant |
 |----|---------|----------|
@@ -567,6 +579,10 @@ Renumber only by appending (see ocos/services/sysapi/interface/svc_sysapi_l1svc.
 | 18 | `nic_rw_test` | `L1SVC_NIC_RW_TEST` |
 | 19 | `wifi [status|scan|...]` | `L1SVC_NIC_WIFI` |
 | 20 | `bt [status|usb|test]` | `L1SVC_NIC_BT` |
+| 21 | `i40e (X710/XL710)` | `L1SVC_NIC_I40E` |
+| 22 | `ice (E810)` | `L1SVC_NIC_ICE` |
+| 23 | `rtl8126 (WP-11b)` | `L1SVC_NIC_RTL8126` |
+| 24 | `rtl8126_test (WP-11b)` | `L1SVC_NIC_RTL8126_TEST` |
 
 ### services/ocembed (2 ops)
 
@@ -711,46 +727,50 @@ file and declaration order.
 
 | Line | Declaration |
 |------|-------------|
-| 21 | `int disp_cmd_stats(const char *args);` |
-| 22 | `int disp_cmd_uname(const char *args);` |
-| 23 | `int disp_cmd_clear(const char *args);` |
-| 25 | `int disp_cmd_lang(const char *args);` |
-| 27 | `int disp_cmd_chinese(const char *args);` |
-| 28 | `int disp_cmd_chinesetest(const char *args);` |
-| 29 | `int disp_cmd_font(const char *args);` |
-| 30 | `int disp_cmd_font_test(const char *args);` |
-| 31 | `int disp_cmd_encoding(const char *args);` |
-| 32 | `int disp_cmd_encoding_test(const char *args);` |
-| 34 | `int disp_cmd_ime(const char *args);` |
-| 35 | `int disp_cmd_ime_test(const char *args);` |
-| 39 | `int ime_console_compose(u8 *out, int cap);` |
-| 43 | `int inp_cmd_touchpad(const char *args);` |
-| 44 | `int inp_cmd_touchtest(const char *args);` |
+| 23 | `int disp_cmd_stats(const char *args);` |
+| 24 | `int disp_cmd_clear(const char *args);` |
+| 26 | `int disp_cmd_lang(const char *args);` |
+| 28 | `int disp_cmd_chinese(const char *args);` |
+| 29 | `int disp_cmd_chinesetest(const char *args);` |
+| 30 | `int disp_cmd_font(const char *args);` |
+| 31 | `int disp_cmd_font_test(const char *args);` |
+| 32 | `int disp_cmd_encoding(const char *args);` |
+| 33 | `int disp_cmd_encoding_test(const char *args);` |
+| 35 | `int disp_cmd_ime(const char *args);` |
+| 36 | `int disp_cmd_ime_test(const char *args);` |
+| 40 | `int ime_console_compose(u8 *out, int cap);` |
+| 44 | `int inp_cmd_touchpad(const char *args);` |
+| 45 | `int inp_cmd_touchtest(const char *args);` |
 
 ### ocos/services/net/interface/svc_net_drivers.h
 
 | Line | Declaration |
 |------|-------------|
-| 68 | `void nic_svc_init(void);` |
-| 73 | `int driver_nic_send(driver_nic_device_t *dev, const void *buf, int len);` |
-| 74 | `int driver_nic_recv(driver_nic_device_t *dev, void *buf, int maxlen);` |
-| 77 | `int driver_nic_link_status(driver_nic_device_t *dev);` |
-| 80 | `int driver_nic_get_mac(driver_nic_device_t *dev, u8 mac[6]);` |
-| 83 | `int driver_nic_num_devices(void);` |
-| 84 | `driver_nic_device_t *driver_nic_get_device(int idx);` |
-| 85 | `int driver_nic_find_by_type(driver_nic_type_t type);` |
-| 86 | `int driver_nic_find_first_present(void);` |
-| 87 | `void driver_nic_list_devices(void);` |
-| 93 | `int nic_svc_probe_all(void);` |
-| 96 | `driver_nic_device_t *driver_nic_active(void);` |
-| 104 | `void driver_nic_e1000e_print_state(void);` |
-| 105 | `void driver_nic_igb_print_state(void);` |
-| 106 | `void driver_nic_ixgbe_print_state(void);` |
-| 107 | `void driver_nic_rtl8139_print_state(void);` |
-| 108 | `void rtl8168_print_state(void);` |
-| 109 | `void rtl8125_print_state(void);` |
-| 110 | `void rtl810x_print_state(void);` |
-| 111 | `void bcm57xx_print_state(void);` |
+| 70 | `void nic_svc_init(void);` |
+| 75 | `int driver_nic_send(driver_nic_device_t *dev, const void *buf, int len);` |
+| 76 | `int driver_nic_recv(driver_nic_device_t *dev, void *buf, int maxlen);` |
+| 79 | `int driver_nic_link_status(driver_nic_device_t *dev);` |
+| 82 | `int driver_nic_get_mac(driver_nic_device_t *dev, u8 mac[6]);` |
+| 90 | `int driver_nic_set_mac(driver_nic_device_t *dev, const u8 mac[6]);` |
+| 93 | `int driver_nic_num_devices(void);` |
+| 94 | `driver_nic_device_t *driver_nic_get_device(int idx);` |
+| 95 | `int driver_nic_find_by_type(driver_nic_type_t type);` |
+| 96 | `int driver_nic_find_first_present(void);` |
+| 97 | `void driver_nic_list_devices(void);` |
+| 103 | `int nic_svc_probe_all(void);` |
+| 106 | `driver_nic_device_t *driver_nic_active(void);` |
+| 114 | `void driver_nic_e1000e_print_state(void);` |
+| 115 | `void driver_nic_igb_print_state(void);` |
+| 116 | `void driver_nic_ixgbe_print_state(void);` |
+| 117 | `void driver_nic_i40e_print_state(void);` |
+| 118 | `void driver_nic_ice_print_state(void);` |
+| 119 | `void driver_nic_rtl8139_print_state(void);` |
+| 120 | `void rtl8168_print_state(void);` |
+| 121 | `void rtl8125_print_state(void);` |
+| 122 | `void rtl8126_print_state(void);` |
+| 128 | `int rtl8169_set_multiqueue(int enable);` |
+| 129 | `void rtl810x_print_state(void);` |
+| 130 | `void bcm57xx_print_state(void);` |
 
 ### ocos/services/net/src/svc_net_l1_cmds.h
 
@@ -770,10 +790,11 @@ file and declaration order.
 | 30 | `int net_cmd_ssh(const char *args);` |
 | 31 | `int net_cmd_sshd(const char *args);` |
 | 32 | `int net_cmd_tcptest(const char *args);` |
-| 36 | `int net_cmd_ifconfig(const char *args);` |
-| 37 | `int net_cmd_ping(const char *args);` |
-| 38 | `int net_cmd_netstat(const char *args);` |
-| 39 | `int net_cmd_wget(const char *args);` |
+| 33 | `int net_cmd_nic_thru(const char *args);` |
+| 37 | `int net_cmd_ifconfig(const char *args);` |
+| 38 | `int net_cmd_ping(const char *args);` |
+| 39 | `int net_cmd_netstat(const char *args);` |
+| 40 | `int net_cmd_wget(const char *args);` |
 
 ### ocos/services/selfhost/interface/svc_selfhost_ab.h
 
@@ -804,18 +825,19 @@ file and declaration order.
 
 | Line | Declaration |
 |------|-------------|
-| 112 | `int ota_update_check(ota_update_info_t *out);` |
-| 118 | `int ota_update_check_async(void);` |
-| 121 | `const char *ota_update_check_strerror(int rc);` |
-| 124 | `int ota_cmd_checkupdate(const char *args);` |
-| 125 | `int ota_cmd_checkupdate_test(const char *args);` |
-| 153 | `int ota_update_check_pkg(ota_update_pkg_info_t *out);` |
-| 164 | `int ota_update_url_parse(const char *url, ota_update_url_t *out);` |
-| 169 | `int ota_update_json_string(const char *json, const char *key, char *out, int outlen);` |
-| 171 | `int ota_update_json_uint(const char *json, const char *key, u64 *out);` |
-| 187 | `int ota_update_changes_v2_url(const char *body, char *url, int cap);` |
-| 188 | `int ota_update_fetch_changes_v2(const char *v2url, char *out, int outcap);` |
-| 192 | `void ota_update_cache_check(int rc, const char *version);` |
+| 128 | `int ota_update_check(ota_update_info_t *out);` |
+| 134 | `int ota_update_check_async(void);` |
+| 137 | `const char *ota_update_check_strerror(int rc);` |
+| 140 | `int ota_cmd_checkupdate(const char *args);` |
+| 141 | `int ota_cmd_checkupdate_test(const char *args);` |
+| 169 | `int ota_update_check_pkg(ota_update_pkg_info_t *out);` |
+| 180 | `int ota_update_url_parse(const char *url, ota_update_url_t *out);` |
+| 191 | `int ota_update_json_string(const char *json, const char *key, char *out, int outlen);` |
+| 193 | `int ota_update_json_desc(const char *json, const char *lang, char *out, int outlen);` |
+| 195 | `int ota_update_json_uint(const char *json, const char *key, u64 *out);` |
+| 211 | `int ota_update_changes_v2_url(const char *body, char *url, int cap);` |
+| 212 | `int ota_update_fetch_changes_v2(const char *v2url, char *out, int outcap);` |
+| 216 | `void ota_update_cache_check(int rc, const char *version);` |
 
 ### ocos/services/usb/src/svc_usb_cmds.h
 
@@ -831,7 +853,7 @@ file and declaration order.
 | 23 | `int usb_cmd_usb_hotplug_test(const char *args);` |
 | 24 | `int usb_cmd_usb_hub_test(const char *args);` |
 
-## Part 2c - v1.0.0 -> 3.0.0-NAK interface-surface comparison (278 entries)
+## Part 2c - v1.0.0 -> 3.0.0-WP-11b-realtek-wired-nic interface-surface comparison (278 entries)
 
 2.1.0 (P-04): the per-entry truth behind 'the register class
 is gone'. The v1 README formula counted 162 numbered L1
@@ -848,12 +870,12 @@ tree: **263 public + 0 internalized + 15 gone = 278.**
 | `driver_block_init` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_register_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_unregister_device` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_find_device` | `drivers/block/driver_block_blk.h` | public | `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_get_device` | `drivers/block/driver_block_blk.h` | public | `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
+| `driver_block_find_device` | `drivers/block/driver_block_blk.h` | public | `evidence/wp-fs-unification-rebase/fat32-unit/stub/driver_block_blk.h`, `ocire/shim/svc_block_drivers.h`, `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
+| `driver_block_get_device` | `drivers/block/driver_block_blk.h` | public | `evidence/wp-fs-unification-rebase/fat32-unit/stub/driver_block_blk.h`, `ocire/shim/svc_block_drivers.h`, `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_read_sectors` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_write_sectors` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_read_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_write_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
+| `driver_block_read_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `evidence/wp-fs-unification-rebase/fat32-unit/stub/driver_block_blk.h`, `ocire/shim/svc_block_drivers.h`, `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
+| `driver_block_write_sectors_raw` | `drivers/block/driver_block_blk.h` | public | `evidence/wp-fs-unification-rebase/fat32-unit/stub/driver_block_blk.h`, `ocire/shim/svc_block_drivers.h`, `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_register` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_read` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_write` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
@@ -861,7 +883,7 @@ tree: **263 public + 0 internalized + 15 gone = 278.**
 | `driver_block_set_ops` | `drivers/block/driver_block_blk.h` | public | `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_list_devices` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_block_get_stats` | `drivers/block/driver_block_blk.h` | public | `ocos/services/block/interface/svc_block_drivers.h`, `ocse/drivers/block/driver_block_blk.h` |
-| `driver_block_num_devices` | `drivers/block/driver_block_blk.h` | public | `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
+| `driver_block_num_devices` | `drivers/block/driver_block_blk.h` | public | `ocire/shim/svc_block_drivers.h`, `ocos/drivers/storage/drv_storage_api.h`, `ocse/drivers/block/driver_block_blk.h` |
 | `driver_nic_init` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
 | `driver_nic_register` | `drivers/nic/driver_nic.h` | **gone** (deleted - Part 2d) | - |
 | `driver_nic_send` | `drivers/nic/driver_nic.h` | public | `ocos/services/net/interface/svc_net_drivers.h` |
@@ -1056,7 +1078,7 @@ tree: **263 public + 0 internalized + 15 gone = 278.**
 | `sys_mem_mprotect` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
 | `sys_mem_brk` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
 | `sys_chdir` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
-| `sys_getcwd` | `l1/l1_wp8a.h` | public | `ocos/interface/l1_lib.h`, `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
+| `sys_getcwd` | `l1/l1_wp8a.h` | public | `ocos/interface/l1_api_syscall.h`, `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
 | `sys_ioctl` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
 | `sys_select` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |
 | `sys_poll` | `l1/l1_wp8a.h` | public | `ocos/services/ipc/interface/svc_ipc_wp8a.h` |

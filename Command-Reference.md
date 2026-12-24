@@ -3,11 +3,11 @@
 
 > 语言：简体中文 ｜ [[Command-Reference-EN|English]]
 
-# Shell 命令参考（312 条命令）
+# Shell 命令参考（334 条命令）
 
 按 v2 的注册归属分组——目录结构即领域结构。运行中的系统内使用 `help -a`（字母序）或 `help -w`（按工作包）。
 
-## 其他 (301)
+## 其他 (323)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -20,6 +20,8 @@
 - acpipow - ring-3 half of the v2.2.0 `acpipow` command
 - acpitest - ring-3 half of the v2.2.0 `acpitest` command
 - ahci - ring-3 half of the v2.2.0 `ahci` command
+- ahci_status - ring-3 half of the v2.2.0 `ahci_test` command
+- ahci_stress - ring-3 half of the v2.2.0 `ahci_test` command
 - ahci_test - ring-3 half of the v2.2.0 `ahci_test` command
 - arp - ring-3 half of the v2.2.0 `arp` command
 - ata - ring-3 half of the v2.2.0 `ata` command
@@ -29,6 +31,7 @@
 - badapp - legacy flat L1 program
 - bcm57xx - ring-3 half of the v2.2.0 `bcm57xx` command
 - bcm57xx_test - ring-3 half of the v2.2.0 `bcm57xx_test` command
+- boot-ui - ring-3 L1 app
 - bt - ring-3 half of the v2.2.0 `bt` command
 - cat - ring-3 L1 app
 - checkupdate - ring-3 half of the v2.2.0 `checkupdate` command
@@ -85,6 +88,8 @@
 - es1370_test - ring-3 half of the v2.2.0 `es1370_test` command
 - exc - ring-3 half of the v2.2.0 `exc` command
 - exec_test - legacy flat L1 program
+- ext4_joint_stress - ring-3 L1 app
+- ext4_verify - ring-3 L1 app
 - fatmount - ring-3 half of the v2.2.0 `fatmount` command
 - fatstat - ring-3 half of the v2.2.0 `fatstat` command
 - fdref_test - legacy flat L1 program
@@ -127,6 +132,8 @@
 - i2cget - ring-3 half of the v2.2.0 `i2cget` command
 - i2cset - ring-3 half of the v2.2.0 `i2cset` command
 - i2ctest - ring-3 half of the v2.2.0 `i2ctest` command
+- i40e - ring-3 L1 app
+- ice - ring-3 L1 app
 - ifconfig - ring-3 L1 app
 - igb - ring-3 half of the v2.2.0 `igb` command
 - igb_test - ring-3 half of the v2.2.0 `igb_test` command
@@ -140,6 +147,7 @@
 - irtest - ring-3 half of the v2.2.0 `irtest` command
 - ixgbe - ring-3 half of the v2.2.0 `ixgbe` command
 - ixgbe_test - ring-3 half of the v2.2.0 `ixgbe_test` command
+- json_tool - ring-3 L1 app
 - kill - ring-3 L1 app
 - l1test - ring-3 L1 app
 - lang - ring-3 half of the v2.2.0 `lang` command
@@ -158,6 +166,7 @@
 - mkdir - ring-3 L1 app
 - mkfs.exfat - ring-3 half of the v2.2.0 `mkfs.exfat` command
 - mkfs.ext4 - ring-3 half of the v2.2.0 `mkfs.ext4` command
+- mkfs.fat - ring-3 L1 app
 - mkfs.fat32 - ring-3 half of the v2.2.0 `mkfs.fat32` command
 - mmap_multi - legacy flat L1 program
 - mmap_test - legacy flat L1 program
@@ -172,8 +181,13 @@
 - netstat - ring-3 L1 app
 - nf_test - ring-3 half of the v2.2.0 `nf_test` command
 - nic_rw_test - ring-3 half of the v2.2.0 `nic_rw_test` command
+- nic_thru - ring-3 L1 app
 - nice - ring-3 half of the v2.2.0 `nice` command
 - nvme - ring-3 half of the v2.2.0 `nvme` command
+- nvme_conc - ring-3 L1 app
+- nvme_fault - ring-3 L1 app
+- nvme_status - ring-3 L1 app
+- nvme_stress - ring-3 L1 app
 - nvme_test - ring-3 half of the v2.2.0 `nvme_test` command
 - other_nic_test - ring-3 half of the v2.2.0 `other_nic_test` command
 - p0leak - legacy flat L1 program
@@ -214,6 +228,8 @@
 - rtl810x_test - ring-3 half of the v2.2.0 `rtl810x_test` command
 - rtl8125 - ring-3 half of the v2.2.0 `rtl8125` command
 - rtl8125_test - ring-3 half of the v2.2.0 `rtl8125_test` command
+- rtl8126 - ring-3 L1 app
+- rtl8126_test - ring-3 L1 app
 - rtl8139 - ring-3 half of the v2.2.0 `rtl8139` command
 - rtl8139_test - ring-3 half of the v2.2.0 `rtl8139_test` command
 - rtl8168 - ring-3 half of the v2.2.0 `rtl8168` command
@@ -224,6 +240,7 @@
 - sb16_test - ring-3 half of the v2.2.0 `sb16_test` command
 - sched - ring-3 L1 app
 - scsi - ring-3 half of the v2.2.0 `scsi` command
+- scsi_stress - ring-3 L1 app
 - scsitest - ring-3 half of the v2.2.0 `scsitest` command
 - sed - ring-3 L1 app
 - select_test - legacy flat L1 program
@@ -256,7 +273,10 @@
 - tcpcc_test - ring-3 half of the v2.2.0 `tcpcc_test` command
 - tcpstats - ring-3 half of the v2.2.0 `tcpstats` command
 - tcptest - ring-3 half of the v2.2.0 `tcptest` command
+- test_bss - ring-3 L1 app
+- test_min - ring-3 L1 app
 - timer - ring-3 half of the v2.2.0 `timer` command
+- tm-vm - ring-3 L1 app
 - top - ring-3 L1 app
 - touch - ring-3 L1 app
 - touchpad - ring-3 half of the v2.2.0 `touchpad` command
@@ -299,6 +319,8 @@
 - uvc - ring-3 half of the v2.2.0 `uvc` command
 - uvctest - ring-3 half of the v2.2.0 `uvctest` command
 - vi - ring-3 L1 app
+- virtio_blk_conc - ring-3 L1 app
+- virtio_blk_stress - ring-3 L1 app
 - virtio_blk_test - ring-3 half of the v2.2.0 `virtio_blk_test` command
 - virtio_snd_test - ring-3 half of the v2.2.0 `virtio_snd_test` command
 - virtiosnd - ring-3 half of the v2.2.0 `virtiosnd` command

@@ -18,7 +18,8 @@
 
 ## Release notes
 
-- 3.0.0-WP-boot-stack-vmware-and-nak-rebase（最新）
+- 3.0.0-WP-severe-fix-and-closure（最新）
+- 3.0.0-WP-boot-stack-vmware-and-nak-rebase
 - 3.0.0-WP-runtime-hardening-and-experience-rebase
 - 3.0.0-WP-tui-input-encoding-hardening - the TUI input and
   encoding hardening: the OCIRE space fix, the cross-write UTF-8

@@ -8,7 +8,26 @@
 
 | 版本 | 日期 | 构建 |
 |------|------|------|
-| 3.0.0-WP-boot-stack-vmware-and-nak-rebase | 2026-11-23 | 511 |
+| 3.0.0-WP-11b-realtek-wired-nic | 2026-12-23 | 634 |
+| 3.0.0-WP-11a-intel-wired-nic | 2026-12-18 | - |
+| 3.0.0-WP-10d-storage-sd-mmc-and-partition | 2026-12-14 | - |
+| 3.0.0-WP-10c-storage-scsi-sas-virtio-blk-fix1 | 2026-12-14 | - |
+| 3.0.0-WP-10c-storage-scsi-sas-virtio-blk | 2026-12-13 | - |
+| 3.0.0-WP-10b-storage-nvme | 2026-12-09 | - |
+| 3.0.0-WP-10a-storage-ata-ahci | 2026-12-09 | - |
+| 3.0.0-WP-legacy-tech-debt-cleanup | 2026-12-06 | - |
+| 3.0.0-WP-vfs-real-root-and-l1-elf-loading | 2026-12-06 | - |
+| 3.0.0-WP-lapic-and-iso9660-fix | 2026-12-06 | - |
+| 3.0.0-WP-happy-new-year-2027 | 2026-12-05 | - |
+| 3.0.0-WP-09b-peripheral-controllers-implementation | 2026-12-04 | - |
+| 3.0.0-WP-09b-acpi-smbios-and-peripheral-buses | 2026-12-04 | - |
+| 3.0.0-WP-09a-pci-pcie-bus | 2026-12-04 | - |
+| 3.0.0-WP-gpfault-language-switch-fix | 2026-12-03 | - |
+| 3.0.0-WP-i18n-rebase-and-json-tool | 2026-12-03 | - |
+| 3.0.0-WP-vmware-input-fix-and-ocse-sync | 2026-11-29 | - |
+| 3.0.0-WP-severe-fix-and-closure | 2026-11-28 | - |
+| 3.0.0-WP-compat-and-security-hardening | 2026-11-25 | - |
+| 3.0.0-WP-boot-stack-vmware-and-nak-rebase | 2026-11-23 | - |
 | 3.0.0-WP-runtime-hardening-and-experience-rebase | 2026-11-21 | - |
 | 3.0.0-WP-tui-input-encoding-hardening | 2026-11-20 | - |
 | 3.0.0-WP08-driver-framework | 2026-11-19 | - |
@@ -29,5 +48,5 @@
 | WP-12-watchdog_logging | 2026-10-21 | - |
 | WP-11-crash_recovery | 2026-10-20 | - |
 
-当前 ISO：`opencube-3.0.0-WP-boot-stack-vmware-and-nak-rebase.iso`
-ISO SHA256：`fb8965f42885088fb9e760a04084ddccba982bc18376480d3d34d5e4df4491a8`
+当前 ISO：`opencube-3.0.0-WP-11b-realtek-wired-nic.iso`
+ISO SHA256：`6f5c5c31547b4d696305623cd4e5f2c25a7c3852b7de52dafcb7467cb221da8b`

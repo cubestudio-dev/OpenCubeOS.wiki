@@ -3,13 +3,13 @@
 
 > Language: English ｜ [[Command-Reference|简体中文]]
 
-# Shell command reference (334 commands)
+# Shell command reference (336 commands)
 
 Grouped by the v2 home that registers each command - the tree
 structure is the domain structure. Inside a running system use
 `help -a` (alphabetical) or `help -w` (by work package).
 
-## Other (323)
+## Other (325)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -182,8 +182,10 @@ structure is the domain structure. Inside a running system use
 - net-tool - ring-3 L1 app
 - netstat - ring-3 L1 app
 - nf_test - ring-3 half of the v2.2.0 `nf_test` command
+- nic_offload - ring-3 L1 app
 - nic_rw_test - ring-3 half of the v2.2.0 `nic_rw_test` command
 - nic_thru - ring-3 L1 app
+- nic_vlan - ring-3 L1 app
 - nice - ring-3 half of the v2.2.0 `nice` command
 - nvme - ring-3 half of the v2.2.0 `nvme` command
 - nvme_conc - ring-3 L1 app

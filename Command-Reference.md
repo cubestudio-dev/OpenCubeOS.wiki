@@ -3,11 +3,11 @@
 
 > 语言：简体中文 ｜ [[Command-Reference-EN|English]]
 
-# Shell 命令参考（334 条命令）
+# Shell 命令参考（336 条命令）
 
 按 v2 的注册归属分组——目录结构即领域结构。运行中的系统内使用 `help -a`（字母序）或 `help -w`（按工作包）。
 
-## 其他 (323)
+## 其他 (325)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -180,8 +180,10 @@
 - net-tool - ring-3 L1 app
 - netstat - ring-3 L1 app
 - nf_test - ring-3 half of the v2.2.0 `nf_test` command
+- nic_offload - ring-3 L1 app
 - nic_rw_test - ring-3 half of the v2.2.0 `nic_rw_test` command
 - nic_thru - ring-3 L1 app
+- nic_vlan - ring-3 L1 app
 - nice - ring-3 half of the v2.2.0 `nice` command
 - nvme - ring-3 half of the v2.2.0 `nvme` command
 - nvme_conc - ring-3 L1 app

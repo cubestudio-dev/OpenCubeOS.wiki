@@ -4,19 +4,19 @@
 # Developer handbook
 
 From a fresh machine to merged PRs - the 3.0.0 tree (the ocos/
-service kernel, 284 ring-3 programs, the 8 merged mega-apps).
+service kernel, 316 ring-3 programs, the 8 merged mega-apps).
 
 | Page | What it covers |
 |------|----------------|
 | [[Developer-Environment-EN|environment]] | toolchain contract, dependency gates, no-root sandbox, layout |
 | [[Build-System-EN|build]] | targets, hidden variables, -D macros, the 0x400000 window and -Os/-O0 overrides, two-stage link, determinism |
-| interface-dictionary | the L1SVC surface: protocol rules + all 20 categories / 208 ops |
+| interface-dictionary | the L1SVC surface: protocol rules + all 20 categories / 239 ops |
 | syscall-reference | int 0x80 ABI, all 54 syscalls, SYS_L1SVC details |
 | data-structures | kernel structures verbatim + who reads/writes them when |
 | call-chains | execve, L1SVC, network RX, block IO, crash, OTA - six dissections |
 | writing-services | OC_SERVICE_DECL walkthrough (echo example) + OC_DRIVER_DECL |
 | debug-handbook | the full debug compendium: serial, klog, crash dumps, silent failures |
-| debug-interfaces | the ~93 test programs, diag depth, hidden flags |
+| debug-interfaces | the 119 test programs and probes, diag depth, hidden flags |
 | [[Debugging-EN|debugging]] | the short entry point into the debug pages |
 | [[QEMU-Testing-EN|qemu-testing]] | interactive + automated runs, QEMU errata, sendkey, OVMF |
 | [[Host-Tests-EN|host-tests]] | the `make test` harnesses |
@@ -34,7 +34,7 @@ ocos/services/     one folder per service facet (block, net, ...)
 ocos/drivers/      one folder per hardware class
 ocos/interface/    the ring-3 headers (l1_lib, l1svc_ops, i18n,
                    wizard_lib, fs_lib, editor_core)
-ocos/l1apps/       one command = one app = one folder (284 programs)
+ocos/l1apps/       one command = one app = one folder (316 programs)
 ocire/             the independent recovery kernel
 tools/             build / test / docs generators
 docs/              this documentation (en + zh mirror)

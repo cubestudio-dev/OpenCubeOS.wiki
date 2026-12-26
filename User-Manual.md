@@ -5,7 +5,7 @@
 
 操作员运行 Open Cube OS 3.0.0 所需的一切。
 
-命令操作面围绕**八个大应用**组织——`update`、`disk-tool`、`net-tool`、`sound-tool`、`files`、`sysdiag`、`hwinfo`、`power`。每个应用既是一个意图向导，*又*是其下每条历史命令的逐字分发入口。284 项的程序注册表让所有经典单命令逐字节原样可用。
+命令操作面围绕**八个大应用**组织——`update`、`disk-tool`、`net-tool`、`sound-tool`、`files`、`sysdiag`、`hwinfo`、`power`。每个应用既是一个意图向导，*又*是其下每条历史命令的逐字分发入口。316 项的程序注册表让所有经典单命令逐字节原样可用。
 
 | 页面 | 内容概要 |
 |------|----------|
@@ -19,7 +19,7 @@
 | [[TUI-Guide|tui-guide]] | 桌面、应用、键盘模型 |
 | [[Chinese-Console|chinese-console]] | 中文层、输入法、ASCII 契约 |
 | [[Recovery|recovery]] | WinRE 工作流、崩溃产物、救援工具包 |
-| [[Command-Reference|commands]] | 全部 284 条命令参考页（每个命令归属：L0、SVC、内建） |
+| [[Command-Reference|commands]] | 全部 327 条命令参考页（每个命令归属：L0、SVC、内建） |
 
 ## 8 个大应用一览
 

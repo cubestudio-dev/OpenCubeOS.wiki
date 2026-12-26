@@ -9,7 +9,8 @@ full notes live on the
 
 | Version | Date | Build |
 |---------|------|-------|
-| 3.0.0-WP-11b-realtek-wired-nic-fix2 | 2026-12-25 | 660 |
+| 3.0.0-WP-11b-realtek-wired-nic-fix3 | 2026-12-25 | 677 |
+| 3.0.0-WP-11b-realtek-wired-nic-fix2 | 2026-12-25 | - |
 | 3.0.0-WP-11b-realtek-wired-nic-fix1 | 2026-12-24 | - |
 | 3.0.0-WP-11b-realtek-wired-nic | 2026-12-23 | - |
 | 3.0.0-WP-11a-intel-wired-nic | 2026-12-18 | - |
@@ -51,5 +52,5 @@ full notes live on the
 | WP-12-watchdog_logging | 2026-10-21 | - |
 | WP-11-crash_recovery | 2026-10-20 | - |
 
-Current ISO: `opencube-3.0.0-WP-11b-realtek-wired-nic-fix2.iso`
-ISO SHA256: `8aa10745e365fbdfaf88a4f39792e8c0c1788dddd530808ae59ad8e1c44b42c5`
+Current ISO: `opencube-3.0.0-WP-11b-realtek-wired-nic-fix3.iso`
+ISO SHA256: `5aad523d315edf7d5299adb53dc57dd11520e6a622e13279565a1176e43dad55`

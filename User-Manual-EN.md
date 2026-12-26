@@ -8,7 +8,7 @@ Everything an operator needs to run Open Cube OS 3.0.0.
 The command surface is organized around **eight merged apps** -
 `update`, `disk-tool`, `net-tool`, `sound-tool`, `files`, `sysdiag`,
 `hwinfo`, `power`. Each one is an intent wizard *and* a verbatim
-dispatch for every historical command underneath it. The 284-entry
+dispatch for every historical command underneath it. The 316-entry
 program registry keeps all the classic single commands available
 byte-for-byte.
 
@@ -24,7 +24,7 @@ byte-for-byte.
 | [[TUI-Guide-EN|tui-guide]] | the desktop, apps, keyboard model |
 | [[Chinese-Console-EN|chinese-console]] | the CN layer, IME, the ASCII contract |
 | [[Recovery-EN|recovery]] | the WinRE workflow, crash artifacts, rescue kit |
-| [[Command-Reference-EN|commands]] | ALL 284 command reference pages (every command home: L0, SVC, built-ins) |
+| [[Command-Reference-EN|commands]] | ALL 327 command reference pages (every command home: L0, SVC, built-ins) |
 
 ## The 8 merged apps at a glance
 

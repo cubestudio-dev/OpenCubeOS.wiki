@@ -3,11 +3,11 @@
 
 > 语言：简体中文 ｜ [[Command-Reference-EN|English]]
 
-# Shell 命令参考（336 条命令）
+# Shell 命令参考（327 条命令）
 
 按 v2 的注册归属分组——目录结构即领域结构。运行中的系统内使用 `help -a`（字母序）或 `help -w`（按工作包）。
 
-## 其他 (325)
+## 其他 (316)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -285,15 +285,6 @@
 - touchtest - ring-3 half of the v2.2.0 `touchtest` command
 - tree - ring-3 half of the v2.2.0 `tree` command
 - tsc - ring-3 half of the v2.2.0 `tsc` command
-- tui - ring-3 half of the v2.2.0 `tui` command
-- tui-drv - ring-3 half of the v2.2.0 `tui-drv` command
-- tui-ext - ring-3 half of the v2.2.0 `tui-ext` command
-- tui-hw - ring-3 half of the v2.2.0 `tui-hw` command
-- tui-net - ring-3 half of the v2.2.0 `tui-net` command
-- tui-sys - ring-3 half of the v2.2.0 `tui-sys` command
-- tui-sysinfo - ring-3 half of the v2.2.0 `tui-sysinfo` command
-- tui-test - ring-3 half of the v2.2.0 `tui-test` command
-- tui-time - ring-3 half of the v2.2.0 `tui-time` command
 - umount - ring-3 half of the v2.2.0 `umount` command
 - uname - ring-3 half of the v2.2.0 `uname` command
 - uniq - ring-3 L1 app

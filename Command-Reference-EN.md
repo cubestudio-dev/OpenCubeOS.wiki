@@ -3,13 +3,13 @@
 
 > Language: English ｜ [[Command-Reference|简体中文]]
 
-# Shell command reference (336 commands)
+# Shell command reference (327 commands)
 
 Grouped by the v2 home that registers each command - the tree
 structure is the domain structure. Inside a running system use
 `help -a` (alphabetical) or `help -w` (by work package).
 
-## Other (325)
+## Other (316)
 <a id="other"></a>
 
 - ab_partition_test - ring-3 half of the v2.2.0 `ab_partition_test` command
@@ -287,15 +287,6 @@ structure is the domain structure. Inside a running system use
 - touchtest - ring-3 half of the v2.2.0 `touchtest` command
 - tree - ring-3 half of the v2.2.0 `tree` command
 - tsc - ring-3 half of the v2.2.0 `tsc` command
-- tui - ring-3 half of the v2.2.0 `tui` command
-- tui-drv - ring-3 half of the v2.2.0 `tui-drv` command
-- tui-ext - ring-3 half of the v2.2.0 `tui-ext` command
-- tui-hw - ring-3 half of the v2.2.0 `tui-hw` command
-- tui-net - ring-3 half of the v2.2.0 `tui-net` command
-- tui-sys - ring-3 half of the v2.2.0 `tui-sys` command
-- tui-sysinfo - ring-3 half of the v2.2.0 `tui-sysinfo` command
-- tui-test - ring-3 half of the v2.2.0 `tui-test` command
-- tui-time - ring-3 half of the v2.2.0 `tui-time` command
 - umount - ring-3 half of the v2.2.0 `umount` command
 - uname - ring-3 half of the v2.2.0 `uname` command
 - uniq - ring-3 L1 app

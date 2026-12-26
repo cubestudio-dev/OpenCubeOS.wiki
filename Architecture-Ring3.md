@@ -120,7 +120,7 @@ ush 内建命令（ifconfig/ping/netstat/wget）留在同一套被捕获的函�
   且 out 为空）才返回 -1。其余情况把 NUL 终止的文本拷回并返回 0。
 
 路由按类别字符串对照 `.oc_svcs` 表（链接段注册表——见
-hidden-mechanisms.md）。**20 个类别、208 个
+hidden-mechanisms.md）。**20 个类别、239 个
 op**，编号只增不改，经 `tools/gen_l1svc_ops.py` 逐字节镜像进
 ring 3：
 
@@ -173,10 +173,10 @@ hidden-mechanisms.md）。
   路径——PT_INTERP 探测、ld.so 映射于 0x10000000、由用户态 ld.so
   完成 `.dynamic`/GOT/PLT 重定位、DT_NEEDED 对照内嵌 solib 表解析
   （见 [[L1-Solib-Loader|../l1/solib-loader.md]]）。
-- **程序注册表**：`core_userprog_lookup(name, &size)` 找到 284 个
-  gzip 内嵌程序之一（见
-  hidden-mechanisms.md）；`SYS_EXECVE` 在
-  首次使用时解压。
+- **程序查找**：`core_userprog_lookup(name, &size)` 先从真实介质读取
+  `/l1apps/<name>.elf`（`services/l1/svc_l1_disk.c`）；316 条目的
+  `OC_USERPROGS[]` 注册表只在介质上没有 `/l1apps` 时应答
+  （见hidden-mechanisms.md 机制 5）。
 - **信号**：SIGHUP 1、SIGINT 2、SIGQUIT 3、SIGKILL 9、SIGUSR1 10、
   SIGSEGV 11、SIGUSR2 12、SIGTERM 15、SIGCHLD 17、NSIG 32；在
   系统调用返回时挂起投递；ring 3 异常的 SIGSEGV 投递带 3 次乒乓

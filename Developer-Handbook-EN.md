@@ -24,6 +24,7 @@ service kernel, 316 ring-3 programs, the 8 merged mega-apps).
 | [[PR-Workflow-EN|pr-workflow]] | the PR bar, in order |
 | [[Portability-EN|portability]] | the stricter-toolchain classes + flag contract |
 | [[Coding-Style-EN|coding-style]] | C, assembly, naming, limits discipline |
+| naming-nak | the NAK naming conventions: files, symbols, packages, releases, and the issue naming (`WP-…-P<level>-<number>-<slug>-<status>`), the status vocabulary, the issue ledger |
 | ocire | the independent recovery kernel (second L0) |
 
 ## Where things are

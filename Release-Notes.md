@@ -8,7 +8,8 @@
 
 | 版本 | 日期 | 构建 |
 |------|------|------|
-| 3.0.0-WP-11b-realtek-wired-nic-fix3 | 2026-12-25 | 677 |
+| 3.0.0-WP-11b-realtek-wired-nic-fix4 | 2026-12-26 | 688 |
+| 3.0.0-WP-11b-realtek-wired-nic-fix3 | 2026-12-25 | - |
 | 3.0.0-WP-11b-realtek-wired-nic-fix2 | 2026-12-25 | - |
 | 3.0.0-WP-11b-realtek-wired-nic-fix1 | 2026-12-24 | - |
 | 3.0.0-WP-11b-realtek-wired-nic | 2026-12-23 | - |
@@ -51,5 +52,5 @@
 | WP-12-watchdog_logging | 2026-10-21 | - |
 | WP-11-crash_recovery | 2026-10-20 | - |
 
-当前 ISO：`opencube-3.0.0-WP-11b-realtek-wired-nic-fix3.iso`
-ISO SHA256：`5aad523d315edf7d5299adb53dc57dd11520e6a622e13279565a1176e43dad55`
+当前 ISO：`opencube-3.0.0-WP-11b-realtek-wired-nic-fix4.iso`
+ISO SHA256：`3247cee3bf4d3e698c664e56ae8c5b1d7eb1cbdc7dedbb0ba8d2b253061885bf`
